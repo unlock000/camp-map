@@ -7,7 +7,7 @@
 <meta name="description" content="キャンプ場902件を、口コミの4観点スコア・最安料金・写真で探せる個人用マップ（静的版）。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500;700;800&family=Yomogi&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light dark;
@@ -22,8 +22,8 @@
 }
 *{box-sizing:border-box}
 body{margin:0;color:var(--text);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
-.font-display{font-family:"Kaisei Decol","M PLUS Rounded 1c","Hiragino Maru Gothic ProN",serif;letter-spacing:.02em}
-.font-round{font-family:"M PLUS Rounded 1c","Zen Kaku Gothic New",sans-serif}
+.font-display{font-family:"Kaisei Decol","Zen Kaku Gothic New",sans-serif;letter-spacing:.02em}
+.font-sign{font-family:"Kaisei Decol","Zen Kaku Gothic New",sans-serif}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 a{color:var(--accent)}
 .wrap{max-width:48rem;margin:0 auto;padding:0 1rem}
@@ -48,7 +48,7 @@ a{color:var(--accent)}
   }
 }
 /* ---- Header: original hanging wooden sign board (スペース版 CampLogo / theme.css と同一) ---- */
-/* ヘッダーのタイトル・英字はすべて .font-round（M PLUS Rounded 1c）。Kaisei Decol / Yomogi はヘッダーでは不使用 */
+/* フォント統一（スペース版と同一）：ヘッダーのタイトル・英字は .font-sign、見出し系（.font-display＝施設名・見出し・順位バッジ・スコア数字・料金表示）／タブ／スコアタグ／地図リストのスコア丸／採点基準の見出しも Kaisei Decol 系スタック。本文は Zen Kaku Gothic New */
 header.site-head{margin:0 auto;width:100%;max-width:48rem;padding:.25rem 1rem 0}
 .ropes{position:relative;z-index:10;margin:0 16% -.25rem;display:flex;justify-content:space-between}
 .rope{display:block;width:9px;height:1.75rem;border-radius:999px;background:repeating-linear-gradient(45deg,#b98d54 0 5px,#8a6535 5px 10px);box-shadow:inset 0 0 3px rgba(40,22,6,.55),0 1px 2px rgba(40,22,6,.3)}
@@ -59,7 +59,7 @@ header.site-head{margin:0 auto;width:100%;max-width:48rem;padding:.25rem 1rem 0}
 .logo-emblem{width:33%;max-width:148px;flex-shrink:0}
 .logo-emblem svg{display:block;width:100%;height:auto}
 .logo-text{min-width:0;flex:1;text-align:center}
-.logo-en{margin:0;font-family:"M PLUS Rounded 1c","Zen Kaku Gothic New",sans-serif;font-size:11px;font-weight:700;letter-spacing:.42em;color:#eec987}
+.logo-en{margin:0;font-size:11px;font-weight:800;letter-spacing:.42em;color:#eec987}
 .site-logo{margin:.375rem 0 0;font-weight:800;line-height:1.12;text-shadow:0 2px 0 rgba(40,20,4,.45),0 3px 7px rgba(40,20,4,.35)}
 .site-logo span{display:block;font-size:2.25rem;line-height:2.5rem}
 .site-logo .cream{color:#fdf3dd}.site-logo .ember{color:#f6a04d}
@@ -71,7 +71,7 @@ p.site-sub{margin:.6rem 0 0;font-size:.75rem;color:var(--dim);text-align:center}
 header.top{position:sticky;top:0;z-index:30;margin-top:1rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(247,239,219,.92);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(59,42,16,.08);padding-top:env(safe-area-inset-top)}
 @media (prefers-color-scheme: dark){header.top{background:rgba(22,36,22,.92)}}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem;background:color-mix(in srgb,var(--surface-alt) 80%,transparent);border:1px solid var(--border);border-radius:999px;padding:.25rem;margin:.6rem 0 .5rem}
-.tabs button{padding:.5rem;border-radius:999px;font-weight:700;font-size:.9rem;min-height:2rem}
+.tabs button{padding:.5rem;border-radius:999px;font-weight:700;font-size:.9rem;min-height:2rem;font-family:"Kaisei Decol","Zen Kaku Gothic New",sans-serif}
 .tabs button[aria-selected="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(59,42,16,.18)}
 .filters{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:.75rem;margin-bottom:.75rem}
 .filters label{font-size:.8rem;font-weight:700;color:var(--dim);display:block;margin:.5rem 0 .25rem}
@@ -123,7 +123,7 @@ ul.master{gap:.75rem}
 .score-block{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
 .score-num{font-size:1.875rem;font-weight:700;line-height:1}
 .score-num.large{font-size:3rem}
-.score-tag{margin-top:.25rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);padding:.1rem .5rem;font-size:11px;font-weight:700}
+.score-tag{margin-top:.25rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);padding:.1rem .5rem;font-size:11px;font-weight:700;font-family:"Kaisei Decol","Zen Kaku Gothic New",sans-serif}
 /* ---- Overall rank badge (スペース版 theme.css と同一) ---- */
 .rank-badge{display:inline-flex;align-items:center;gap:.3rem;border-radius:999px;background:linear-gradient(180deg,var(--accent-strong),var(--accent));color:#fff8e2;border:1px solid rgba(30,64,40,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 3px rgba(30,50,25,.25);font-weight:800;white-space:nowrap;padding:.25rem .625rem;font-size:.75rem;line-height:1.25}
 .rank-badge svg{width:.875rem;height:.875rem;flex-shrink:0}
@@ -151,7 +151,7 @@ ul.master{gap:.75rem}
 .map-sel{margin-top:.75rem;display:flex;width:100%;align-items:center;gap:.75rem;background:var(--surface);border:1px solid var(--ember);border-radius:var(--radius);padding:.75rem 1rem;text-align:left;box-shadow:0 1px 3px rgba(59,42,16,.12)}
 .map-list{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-direction:column;gap:.5rem}
 .map-list button{display:flex;width:100%;align-items:center;gap:.75rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.6rem 1rem;text-align:left}
-.dot{width:1.75rem;height:1.75rem;border-radius:50%;color:#fff;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dot{width:1.75rem;height:1.75rem;border-radius:50%;color:#fff;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:"Kaisei Decol","Zen Kaku Gothic New",sans-serif}
 /* detail */
 .detail{position:fixed;inset:0;z-index:50;overflow-y:auto}
 .detail .bar{position:sticky;top:0;background:rgba(247,239,219,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:.75rem 0}
@@ -173,7 +173,7 @@ section.blk h3{font-size:1rem;margin:0 0 .5rem}
 .note-box{margin-top:.75rem;background:var(--surface-alt);border-radius:var(--radius);padding:.75rem 1rem}
 /* ---- Scoring guide (スペース版 ScoringGuide と同一文言・初期状態は閉) ---- */
 .scoring-guide{max-width:48rem;margin:.75rem auto 0;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
-.scoring-guide summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;list-style:none;cursor:pointer;padding:.7rem .9rem;font-weight:700;font-size:.92rem}
+.scoring-guide summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;list-style:none;cursor:pointer;padding:.7rem .9rem;font-weight:700;font-size:.92rem;font-family:"Kaisei Decol","Zen Kaku Gothic New",sans-serif}
 .scoring-guide summary::-webkit-details-marker{display:none}
 .scoring-guide summary .toggle{font-size:.8rem;font-weight:700;color:var(--accent);white-space:nowrap}
 .scoring-guide summary .toggle .close{display:none}
@@ -215,8 +215,8 @@ footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.25rem 0 2.5r
         </svg>
       </div>
       <div class="logo-text">
-        <p class="logo-en font-round">CAMP SITE MAP</p>
-        <h1 class="site-logo font-round"><span class="cream">キャンプ場</span><span class="ember">マップ</span></h1>
+        <p class="logo-en font-sign">CAMP SITE MAP</p>
+        <h1 class="site-logo font-sign"><span class="cream">キャンプ場</span><span class="ember">マップ</span></h1>
         <div class="logo-chips"><span class="logo-chip" id="logo-total">全902件</span></div>
       </div>
     </div>
