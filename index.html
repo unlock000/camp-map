@@ -49,6 +49,7 @@ a{color:var(--accent)}
 }
 /* ---- Header: original hanging wooden sign board (スペース版 CampLogo / theme.css と同一) ---- */
 /* フォント統一（スペース版と同一）：ヘッダーのタイトル・英字は .font-sign、見出し系（.font-display＝施設名・見出し・順位バッジ・スコア数字・料金表示）／タブ／スコアタグ／地図リストのスコア丸／採点基準の見出しも Kaisei Decol 系スタック。本文は Zen Kaku Gothic New */
+/* 施設名の視認性（スペース版と同一）：フォントは Kaisei Decol のまま、施設名は全表示箇所で最太ウェイト800。サイズはカード（ランキング／地図カード／地図リスト）16px、マスタ20px、詳細見出し24px */
 header.site-head{margin:0 auto;width:100%;max-width:48rem;padding:.25rem 1rem 0}
 .ropes{position:relative;z-index:10;margin:0 16% -.25rem;display:flex;justify-content:space-between}
 .rope{display:block;width:9px;height:1.75rem;border-radius:999px;background:repeating-linear-gradient(45deg,#b98d54 0 5px,#8a6535 5px 10px);box-shadow:inset 0 0 3px rgba(40,22,6,.55),0 1px 2px rgba(40,22,6,.3)}
@@ -96,13 +97,12 @@ ul.master{gap:.75rem}
 .ph.small{height:72px;width:104px;border-radius:10px;flex-shrink:0}
 .ph.detail{height:auto;aspect-ratio:16/9;width:100%;border-radius:var(--radius);font-size:.95rem}
 .ph svg{opacity:.9}
-.rank-body{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem}
-.rank-num{width:2.75rem;flex-shrink:0;padding-top:.15rem;text-align:center;display:flex;flex-direction:column;align-items:center}
-.rank-num .lab{font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--dim)}
-.rank-num .num{font-size:1.5rem;font-weight:700;line-height:1.05}
-.rank-num .tot{font-size:10px;font-weight:700;color:var(--dim)}
-.rank-name{font-size:1rem;font-weight:700;line-height:1.35;word-break:break-word}
+.rank-body{display:block;padding:.75rem 1rem;container-type:inline-size}
+.rank-name{font-size:1rem;font-weight:800;line-height:1.35;word-break:break-word}
+ul.master .rank-name{font-size:1.25rem}
 .meta{font-size:.75rem;color:var(--dim);margin-top:.15rem;display:flex;flex-wrap:wrap;gap:.3rem .5rem;align-items:center}
+.loc1{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loc1n{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bath{font-weight:700;color:var(--accent)}
 .stars-grid{margin-top:.6rem;display:grid;grid-template-columns:1fr;gap:.25rem .75rem}
 @media(min-width:420px){.stars-grid{grid-template-columns:1fr 1fr}}
@@ -115,11 +115,11 @@ ul.master{gap:.75rem}
 .vp .val{font-size:.75rem;font-weight:700}
 .vp .val.big{font-size:.875rem}
 .unrated{font-size:.75rem;color:var(--dim)}
-.fee-box{flex-shrink:0;text-align:right}
-.fee-box .lab{display:block;font-size:11px;font-weight:700;color:var(--dim)}
-.fee-big{font-size:1.875rem;font-weight:700;line-height:1}
+.fee-box{display:block;margin-top:.35rem;text-align:left}
+.fee-box .lab{display:inline-block;margin-right:.5rem;font-size:11px;font-weight:700;color:var(--dim);vertical-align:middle}
+.fee-big{font-size:2rem;font-weight:700;line-height:1}
 .fee-big .tilde{font-size:.45em}
-.fee-note{display:block;width:6rem;word-break:break-word;text-align:right;font-size:.875rem;font-weight:700;line-height:1.3;color:var(--dim)}
+.fee-note{display:block;word-break:break-word;text-align:left;font-size:.875rem;font-weight:700;line-height:1.3;color:var(--dim)}
 .score-block{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
 .score-num{font-size:1.875rem;font-weight:700;line-height:1}
 .score-num.large{font-size:3rem}
@@ -157,7 +157,7 @@ ul.master{gap:.75rem}
 .detail .bar{position:sticky;top:0;background:rgba(247,239,219,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:.75rem 0}
 @media (prefers-color-scheme: dark){.detail .bar{background:rgba(22,36,22,.92)}}
 .back-btn{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:.4rem .8rem;font-size:.9rem;font-weight:700}
-.detail h2{font-size:1.5rem;line-height:1.35;margin:.6rem 0 0}
+.detail h2{font-size:1.5rem;font-weight:800;line-height:1.35;margin:.6rem 0 0}
 .detail-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);display:block;background:var(--surface-alt)}
 .photo-cap{margin-top:.4rem;font-size:.75rem;color:var(--dim)}
 .nap{display:inline-block;margin-top:.5rem;background:var(--surface-alt);border-radius:8px;padding:.25rem .5rem;font-size:.75rem;color:var(--dim)}
@@ -302,7 +302,8 @@ function bandColor(score){ if(score==null) return "#8a8a7a"; if(score>=90) retur
       最もバランスの取れる候補を選んで2行に分割（単語の途中では切らない）。最大2行。
    3. 短い名前は1行のまま。フォントサイズは縮小しない。
    自然な区切りが無い長名は1行のまま返し、従来の CSS 折り返し（word-break）にフォールバックする。
-   maxUnits はスペース版の各表示箇所と同一：ランキング／マスタ／地図選択カード=14、地図リスト=16、詳細=18。 */
+   maxUnits はスペース版の各表示箇所と同一：マスタ／地図選択カード=14、地図リスト=16、詳細=18。
+   ランキングは maxUnits を使わず、下記の名前ごとの自動サイズ調整（rankingNameHTML）を使う。 */
 function nameWidth(s){ let w=0; for(const ch of String(s)){ const cp=ch.codePointAt(0) ?? 0; w += (cp<0x100 || (cp>=0xff61 && cp<=0xff9f)) ? 0.55 : 1; } return w; }
 const NAME_BREAK_PHRASES = ["オートキャンプ場","キャンプフィールド","キャンプヴィレッジ","キャンプグラウンド","キャンピンググラウンド","キャンピングパーク","キャンプパーク","キャンプ場","キャンプサイト","キャンプベース","テントサイト","野外活動センター","青少年キャンプセンター","キャンプセンター","グランピング","ヴィレッジ","ファミリー","フォレスト","自然の家","キャンプ"];
 function splitCampName(name, maxUnits){
@@ -347,6 +348,46 @@ function splitCampName(name, maxUnits){
 }
 function campNameHTML(name, maxUnits){
   return splitCampName(name, maxUnits).map(function(line){ return '<span style="display:block">' + esc(line) + '</span>'; }).join("");
+}
+/* ランキングカードの施設名：名前ごとの自動サイズ調整（スペース版 RankingName と同一実装）。
+   フォントサイズは、カード本文の幅（.rank-body の container-type による 100cqw）を
+   名前の表示幅（fitNameUnits：Kaisei Decol の実測グリフ幅ベースの em 単位）で割り、
+   下限12px・上限20px にクランプする。これにより短い名前は最大20pxまで大きく、
+   長い名前は1行に収まるまで自動で小さくなる（最太800は維持）。
+   括弧のある名前は従来どおり括弧の手前で改行して括弧から2行目にし、より長い行に合わせてサイズを決める。
+   12pxでも1行に収まらない名前（全902件中6件）だけは、従来のキリの良い区切りでの2行分割にフォールバックする。 */
+function fitNameUnits(line){
+  let w = 0;
+  for(const ch of String(line)){
+    const cp = ch.codePointAt(0) ?? 0;
+    if(cp < 0x100){
+      if(ch >= "A" && ch <= "Z") w += 0.78;
+      else if(ch >= "a" && ch <= "z") w += 0.6;
+      else if(ch >= "0" && ch <= "9") w += 0.62;
+      else if(ch === " ") w += 0.3;
+      else w += 0.55;
+    } else if(cp >= 0xff61 && cp <= 0xff9f){
+      w += 0.6;
+    } else {
+      w += 1;
+    }
+  }
+  return (w + 0.02 * String(line).length) * 1.02;
+}
+const RANKING_NAME_MAX_PX = 20;
+const RANKING_NAME_MIN_PX = 12;
+const RANKING_NAME_REF_WIDTH = 324;
+function rankingNameHTML(name){
+  let lines = splitCampName(name, Number.MAX_SAFE_INTEGER);
+  let units = Math.max.apply(null, lines.map(fitNameUnits));
+  if(units > RANKING_NAME_REF_WIDTH / RANKING_NAME_MIN_PX){
+    lines = splitCampName(name);
+    units = Math.max.apply(null, lines.map(fitNameUnits));
+  }
+  const style = 'font-size:clamp(' + RANKING_NAME_MIN_PX + 'px, calc(100cqw / ' + units.toFixed(2) + '), ' + RANKING_NAME_MAX_PX + 'px)';
+  return '<span class="rank-name font-display" style="' + style + '">'
+    + lines.map(function(line){ return '<span style="display:block">' + esc(line) + '</span>'; }).join("")
+    + '</span>';
 }
 function starsHTML(value, big){
   if(value==null) return '<span class="unrated">未評価</span>';
@@ -410,18 +451,17 @@ function filtered(){
 function renderRanking(list){
   if(!list.length) return '<p class="empty">条件に合うキャンプ場がありません。</p>';
   /* 見出し・注釈・スコア帯セクションは置かず、カードが一続きに並ぶフラットなリスト（スペース版と同一）。
-     左端の数字は表示順の連番（絞り込みで振り直し）、全体順位は写真上のバッジのみ。 */
+     「表示順」の数字列は置かず、全体順位は写真上のバッジのみ。 */
   let html = '<div style="padding-top:1rem"><ol class="rank">';
-  list.forEach(function(c, idx){
+  list.forEach(function(c){
     const rank = GLOBAL_RANK[c.id];
-    const seq = idx + 1;
-    html += '<li><button type="button" class="card" data-open="'+c.id+'" aria-label="表示順'+seq+'番目（総合'+rank+'位） '+esc(c.name)+'の詳細を開く">'
+    html += '<li><button type="button" class="card" data-open="'+c.id+'" aria-label="（総合'+rank+'位） '+esc(c.name)+'の詳細を開く">'
       + '<span class="photo-wrap">' + photoHTML(c, "rank-photo") + rankBadgeHTML(c) + '</span>'
-      + '<span class="rank-body"><span class="rank-num"><span class="lab">表示順</span><span class="num font-display" style="color:var(--text)">'+seq+'</span><span class="tot">/ '+list.length+'件</span></span>'
-      + '<span style="flex:1;min-width:0"><span class="rank-name font-display">'+campNameHTML(c.name)+'</span>'
-      + '<span class="meta"><span>'+esc(c.pref)+'・'+esc(c.area)+'</span>'+(c.recommended ? badgeHTML() : '')+(c.hasBath ? '<span class="bath">サウナ・風呂あり</span>' : '')+'</span>'
-      + '<span class="stars-grid">'+vpRows(c, false)+'</span></span>'
-      + '<span class="fee-box"><span class="lab">最安</span>'+bigFee(c)+'</span></span></button></li>';
+      + '<span class="rank-body">'
+      + '<span style="display:block;min-width:0">'+rankingNameHTML(c.name)
+      + '<span class="fee-box"><span class="lab">最安</span>'+bigFee(c)+'</span>'
+      + '<span class="meta"><span class="loc1">'+esc(c.pref)+'・'+esc(c.area)+'</span>'+(c.recommended ? badgeHTML() : '')+(c.hasBath ? '<span class="bath">サウナ・風呂あり</span>' : '')+'</span>'
+      + '<span class="stars-grid">'+vpRows(c, false)+'</span></span></span></button></li>';
   });
   return html + '</ol></div>';
 }
@@ -433,7 +473,7 @@ function renderList(list){
       + '<span style="display:flex;align-items:flex-start;gap:.75rem">'
       + (PHOTOS[c.id] ? '<img class="thumb" src="'+esc(PHOTOS[c.id])+'" alt="'+esc(c.name)+'の写真" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=window.__ph(\'ph small\')">' : placeholderHTML("ph small"))
       + '<span style="flex:1;min-width:0;word-break:break-word" class="rank-name font-display" >'+campNameHTML(c.name)+'</span>' + scoreBlock(c,false) + '</span>'
-      + '<span class="meta" style="margin-top:.6rem"><span class="chip">'+esc(c.pref)+'</span>'+rankBadgeHTML(c, "sm")+(c.recommended ? badgeHTML() : '')+'<span>'+esc(c.area)+'</span>'
+      + '<span class="meta" style="margin-top:.6rem"><span class="chip">'+esc(c.pref)+'</span>'+rankBadgeHTML(c, "sm")+(c.recommended ? badgeHTML() : '')+'<span class="loc1">'+esc(c.area)+'</span>'
       + (c.hasBath ? '<span class="chip bath">サウナ・風呂あり</span>' : '')
       + ((c.season||"").includes("通年") ? '<span class="chip">通年営業</span>' : '') + '</span>'
       + '<span class="fee-line" style="display:block"><b>料金　</b>'+esc(c.fee)+'</span>'
@@ -465,12 +505,12 @@ function renderMap(list){
   if(sel){
     html += '<button type="button" class="map-sel" data-open="'+sel.id+'">'
       + (PHOTOS[sel.id] ? '<img class="thumb" style="height:56px;width:80px" src="'+esc(PHOTOS[sel.id])+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=window.__ph(\'ph small\')">' : placeholderHTML("ph small"))
-      + '<span style="flex:1;min-width:0"><span class="rank-name font-display" style="display:block">'+campNameHTML(sel.name)+'</span><span class="meta">'+esc(sel.pref)+'・'+esc(sel.area)+'／'+esc(sel.fee)+'</span><span style="display:block;margin-top:.3rem">'+rankBadgeHTML(sel, "sm")+'</span></span>'
+      + '<span style="flex:1;min-width:0"><span class="rank-name font-display" style="display:block">'+campNameHTML(sel.name)+'</span><span class="meta"><span class="loc1">'+esc(sel.pref)+'・'+esc(sel.area)+'</span><span style="flex-shrink:0">／'+esc(sel.fee)+'</span></span><span style="display:block;margin-top:.3rem">'+rankBadgeHTML(sel, "sm")+'</span></span>'
       + (sel.recommended ? badgeHTML() : '') + scoreBlock(sel,false) + '</button>';
   }
   html += '<ul class="map-list">';
   pinned.forEach(function(c){
-    html += '<li><button type="button" data-open="'+c.id+'"><span class="dot" style="background:'+bandColor(c.scoreOverall)+'">'+(c.scoreOverall ?? "—")+'</span><span style="flex:1;min-width:0"><span class="rank-name font-display" style="display:block">'+campNameHTML(c.name, 16)+'</span><span style="display:block;margin-top:.3rem">'+rankBadgeHTML(c, "sm")+'</span></span><span style="font-size:.75rem;color:var(--dim)">'+esc(c.pref)+'・'+esc(c.area)+'</span></button></li>';
+    html += '<li><button type="button" data-open="'+c.id+'"><span class="dot" style="background:'+bandColor(c.scoreOverall)+'">'+(c.scoreOverall ?? "—")+'</span><span style="flex:1;min-width:0"><span class="rank-name font-display" style="display:block">'+campNameHTML(c.name, 16)+'</span><span style="display:block;margin-top:.3rem">'+rankBadgeHTML(c, "sm")+'</span></span><span class="loc1n" style="font-size:.75rem;color:var(--dim)">'+esc(c.pref)+'・'+esc(c.area)+'</span></button></li>';
   });
   html += '</ul></div>';
   return html;
