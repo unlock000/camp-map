@@ -23,8 +23,6 @@
 *{box-sizing:border-box}
 body{margin:0;color:var(--text);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
 .font-display{font-family:"Kaisei Decol","Zen Maru Gothic","Hiragino Maru Gothic ProN",serif;letter-spacing:.02em}
-.font-logo{font-family:"Kaisei Decol","Zen Maru Gothic",serif;letter-spacing:.04em}
-.font-hand{font-family:"Yomogi","Zen Maru Gothic",cursive}
 .font-round{font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 a{color:var(--accent)}
@@ -49,50 +47,25 @@ a{color:var(--accent)}
     background-size:auto,auto,280px 280px;
   }
 }
-/* ---- Wooden sign board logo (スペース版 theme.css と同一) ---- */
-.ropes{display:flex;justify-content:center;gap:5rem}
-.rope{width:3px;height:18px;background:repeating-linear-gradient(45deg,#b99a67 0 3px,#8a6d42 3px 6px);border-radius:2px;opacity:.9}
-.rope--short{height:12px}
-.rope--long{height:23px}
-.wood-board{
-  position:relative;border-radius:26px 20px 28px 22px;padding:1rem;transform:rotate(-.5deg);
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
-    repeating-linear-gradient(0deg, rgba(0,0,0,.055) 0 1px, transparent 1px 11px),
-    repeating-linear-gradient(93deg, rgba(255,255,255,.045) 0 2px, transparent 2px 18px),
-    linear-gradient(175deg,#7d4f2a 0%,#6b4226 38%,#59371f 72%,#4a2c17 100%);
-  border:3px solid #3a2312;
-  box-shadow:inset 0 1px 0 rgba(255,235,190,.35), inset 0 -10px 22px rgba(0,0,0,.28), 0 10px 24px rgba(43,32,12,.28), 0 2px 0 rgba(58,35,18,.9);
-}
-@media (prefers-color-scheme: dark){
-  .wood-board{
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
-      repeating-linear-gradient(0deg, rgba(0,0,0,.12) 0 1px, transparent 1px 11px),
-      repeating-linear-gradient(93deg, rgba(255,255,255,.05) 0 2px, transparent 2px 18px),
-      linear-gradient(175deg,#5d3c20 0%,#4a2f18 45%,#3a2312 100%);
-    border-color:#241608;
-  }
-}
-.wood-board::before,.wood-board::after{
-  content:"";position:absolute;top:50%;width:11px;height:11px;margin-top:-6px;border-radius:999px;
-  background:radial-gradient(circle at 35% 30%, #e8c98a, #8a6535 58%, #4a3016);
-  box-shadow:inset 0 -1px 2px rgba(0,0,0,.55), 0 1px 1px rgba(255,240,200,.25);
-}
-.wood-board::before{left:10px}
-.wood-board::after{right:10px}
-.wood-inner{position:relative;z-index:1;display:flex;align-items:center;gap:1rem;padding:0 .75rem}
-.logo-mark{width:80px;height:80px;flex-shrink:0;transform:rotate(-2deg)}
-@media(min-width:640px){.wood-board{padding:1.25rem 1.5rem}.wood-inner{gap:1.25rem}.logo-mark{width:94px;height:94px}}
-.logo-text{flex:1;min-width:0;text-align:center}
-@media(min-width:640px){.logo-text{text-align:left}}
-.logo-catch{display:inline-block;margin:0;transform:rotate(-1.3deg);font-size:15px;line-height:1.25;color:#ffdf9e;text-shadow:0 1px 0 rgba(0,0,0,.4)}
-@media(min-width:640px){.logo-catch{font-size:16px}}
-h1.site-logo{margin:.125rem 0 0;font-size:34px;font-weight:700;line-height:1.05;color:#fff6da;text-shadow:0 2px 0 rgba(0,0,0,.45),0 4px 14px rgba(0,0,0,.35)}
-@media(min-width:640px){h1.site-logo{font-size:44px}}
-h1.site-logo .accent-word{color:#ffb35c}
-.logo-wave{display:block;height:10px;width:160px;margin:.25rem auto 0}
-@media(min-width:640px){.logo-wave{width:176px;margin-left:0}}
+/* ---- Header: original hanging wooden sign board (スペース版 CampLogo / theme.css と同一) ---- */
+/* ヘッダーのタイトル・英字はすべて .font-round（Zen Maru Gothic）。Kaisei Decol / Yomogi はヘッダーでは不使用 */
+header.site-head{margin:0 auto;width:100%;max-width:48rem;padding:.25rem 1rem 0}
+.ropes{position:relative;z-index:10;margin:0 16% -.25rem;display:flex;justify-content:space-between}
+.rope{display:block;width:9px;height:1.75rem;border-radius:999px;background:repeating-linear-gradient(45deg,#b98d54 0 5px,#8a6535 5px 10px);box-shadow:inset 0 0 3px rgba(40,22,6,.55),0 1px 2px rgba(40,22,6,.3)}
+.wood-board{position:relative;border-radius:26px;border:3px solid #38200e;background:repeating-linear-gradient(90deg,rgba(30,16,4,.16) 0 2px,transparent 2px 52px),repeating-linear-gradient(0deg,rgba(255,220,170,.035) 0 3px,transparent 3px 9px),linear-gradient(180deg,#7d4c27 0%,#6f421f 42%,#5d3517 72%,#4c2a10 100%);box-shadow:inset 0 2px 0 rgba(255,226,180,.35),inset 0 -10px 22px rgba(20,10,2,.45),inset 0 0 0 5px rgba(46,25,8,.35),0 14px 30px rgba(59,42,16,.35),0 3px 8px rgba(59,42,16,.3);padding:1.25rem 1.5rem}
+@media(min-width:640px){.wood-board{padding:1.5rem 2rem}}
+.wood-inner{display:flex;align-items:center;gap:1rem}
+@media(min-width:640px){.wood-inner{gap:1.5rem}}
+.logo-emblem{width:33%;max-width:148px;flex-shrink:0}
+.logo-emblem svg{display:block;width:100%;height:auto}
+.logo-text{min-width:0;flex:1;text-align:center}
+.logo-en{margin:0;font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;font-size:11px;font-weight:700;letter-spacing:.42em;color:#eec987}
+.site-logo{margin:.375rem 0 0;font-weight:700;line-height:1.12;text-shadow:0 2px 0 rgba(40,20,4,.45),0 3px 7px rgba(40,20,4,.35)}
+.site-logo span{display:block;font-size:2.25rem;line-height:2.5rem}
+.site-logo .cream{color:#fdf3dd}.site-logo .ember{color:#f6a04d}
+@media(min-width:640px){.site-logo span{font-size:3rem;line-height:1}}
+.logo-chips{margin-top:.75rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem}
+.logo-chip{border-radius:999px;border:1px solid rgba(243,221,174,.7);background:rgba(0,0,0,.2);padding:.25rem .75rem;font-size:.75rem;line-height:1rem;font-weight:700;color:#fbeed3}
 p.site-sub{margin:.6rem 0 0;font-size:.75rem;color:var(--dim);text-align:center}
 /* ---- Sticky tab/filter bar ---- */
 header.top{position:sticky;top:0;z-index:30;margin-top:1rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(247,239,219,.92);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(59,42,16,.08);padding-top:env(safe-area-inset-top)}
@@ -221,18 +194,35 @@ footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.25rem 0 2.5r
 </style>
 </head>
 <body class="forest-bg">
-<div class="wrap" style="padding-top:.5rem">
-  <div class="ropes" aria-hidden="true"><span class="rope rope--short"></span><span class="rope rope--long"></span></div>
+<header class="site-head">
+  <div class="ropes" aria-hidden="true"><span class="rope"></span><span class="rope"></span></div>
   <div class="wood-board">
     <div class="wood-inner">
-      <svg class="logo-mark" viewBox="0 0 120 120" role="img" aria-label="キャンプ場マップのロゴマーク"><path d="M61 6 C89 4 112 29 111 58 C110 88 88 112 59 112 C31 112 8 90 9 59 C10 30 33 8 61 6 Z" fill="rgba(255,246,218,0.07)" stroke="#fff3cf" stroke-width="2.6" stroke-linecap="round"/><path d="M60 13.5 C84 12.5 103.5 33.5 102.5 58.5 C101.5 84.5 83.5 105 58.5 105 C34.5 105 15.5 84.5 16 58.5 C16.5 33 36 14.5 60 13.5 Z" fill="none" stroke="#fff3cf" stroke-width="1" opacity=".4"/><g stroke="#ffd98a" stroke-width="2.1" stroke-linecap="round"><circle cx="87" cy="30" r="6.2" fill="none"/><path d="M87 19.5 L87.4 16"/><path d="M96.5 23 L99 20.5"/><path d="M77.5 22.5 L75 20"/><path d="M98 31.5 L101.5 31"/><path d="M76 32 L72.8 31.6"/></g><g stroke="#fff3cf" stroke-width="1.7" stroke-linecap="round" opacity=".85"><path d="M25 24 L25 31 M21.5 27.5 L28.5 27.5"/><path d="M37 15.5 L37 20.5 M34.5 18 L39.5 18"/></g><path d="M17 85 L44.5 41 L58 62.5 L68.5 47.5 L101 85" fill="none" stroke="#fff3cf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M39.5 50.5 L44.5 44.5 L49.8 51 L46.6 49.6 L44.8 52.6 L42.8 49.4 Z" fill="none" stroke="#fff3cf" stroke-width="1.5" stroke-linejoin="round" opacity=".9"/><path d="M64.8 54.5 L68.5 49.8 L72.4 54.8" fill="none" stroke="#fff3cf" stroke-width="1.4" stroke-linecap="round" opacity=".8"/><g stroke="#fff3cf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M25 84.5 L25 79"/><path d="M19.5 79.5 L25.2 68 L30.8 79.5"/><path d="M21.3 73.5 L25.2 66 L29 73.5" opacity=".85"/></g><path d="M43 97 L59.5 73.5 L76.5 97 Z" fill="rgba(232,93,31,0.28)" stroke="#ffb35c" stroke-width="2.4" stroke-linejoin="round"/><path d="M59.5 73.5 L66 97 L53.5 97 Z" fill="none" stroke="#ffb35c" stroke-width="1.8" stroke-linejoin="round"/><g stroke-linecap="round" fill="none"><path d="M88 96.5 C85.8 92.5 88.6 90.8 88.2 87.5 C90.8 89.8 92.8 92.3 91 96.5 Z" stroke="#ffd98a" stroke-width="1.9"/><path d="M83.5 99.5 L94.5 98" stroke="#fff3cf" stroke-width="1.9"/><path d="M84 96.8 L94 100" stroke="#fff3cf" stroke-width="1.6" opacity=".8"/></g><path d="M13 100.5 Q33 95.5 54 100 T107 99.5" fill="none" stroke="#fff3cf" stroke-width="1.8" stroke-linecap="round" opacity=".65"/></svg>
+      <div class="logo-emblem">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <g fill="none" stroke="#ecd9a8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="60" cy="60" r="57" stroke-width="1.6"/>
+            <circle cx="60" cy="60" r="51.5" stroke-width="0.8" opacity="0.65"/>
+            <circle cx="79" cy="42" r="6.5" stroke-width="1.4"/>
+            <path d="M22 74 L46 47 L59 62 L69 52 L98 74" stroke-width="1.6"/>
+            <path d="M41.5 52.5 L46 47 L50.5 52.5" stroke-width="1.1" opacity="0.8"/>
+            <path d="M48 90 L60 72 L72 90" stroke-width="1.6"/>
+            <path d="M55 90 L60 79 L65 90" stroke-width="1.1" opacity="0.85"/>
+            <path d="M26 90 H94" stroke-width="1.2" opacity="0.75"/>
+            <path d="M33 90 V78" stroke-width="1.2" opacity="0.85"/>
+            <path d="M28.5 82 L33 74 L37.5 82" stroke-width="1.2" opacity="0.85"/>
+          </g>
+        </svg>
+      </div>
       <div class="logo-text">
-        <p class="logo-catch font-hand">森と湖と、焚き火のそばへ。</p>
-        <h1 class="site-logo font-logo">キャンプ場<span class="accent-word">マップ</span></h1>
-        <svg class="logo-wave" viewBox="0 0 180 10" aria-hidden="true"><path d="M3 6.5 C38 2.5 78 9 116 5 C138 2.8 158 5.5 177 4" fill="none" stroke="#e85d1f" stroke-width="3.2" stroke-linecap="round" opacity=".9"/></svg>
+        <p class="logo-en font-round">CAMP SITE MAP</p>
+        <h1 class="site-logo font-round"><span class="cream">キャンプ場</span><span class="ember">マップ</span></h1>
+        <div class="logo-chips"><span class="logo-chip" id="logo-total">全902件</span></div>
       </div>
     </div>
   </div>
+</header>
+<div class="wrap" style="padding-top:.5rem">
   <p class="site-sub">口コミ4観点スコア・最安料金・写真で探せるキャンプ場マップ（静的版）</p>
   <details class="scoring-guide">
     <summary><span>採点基準について</span><span class="toggle"><span class="open">開く ▼</span><span class="close">閉じる ▲</span></span></summary>
@@ -318,6 +308,8 @@ function badgeHTML(){
    検索・絞り込みをしても順位は変わらない。 */
 function byScore(a,b){ return (b.scoreOverall ?? -1)-(a.scoreOverall ?? -1) || (b.googleRating ?? -1)-(a.googleRating ?? -1) || a.id-b.id; }
 const TOTAL = CAMPS.length;
+const logoTotal = document.getElementById("logo-total");
+if(logoTotal) logoTotal.textContent = "全" + TOTAL + "件";
 const GLOBAL_RANK = {};
 [...CAMPS].sort(byScore).forEach(function(c, i){ GLOBAL_RANK[c.id] = i + 1; });
 function rankBadgeHTML(c, size){
