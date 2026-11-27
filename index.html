@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>キャンプ場マップ｜関東甲信越＋静岡 902件</title>
-<meta name="description" content="関東甲信越＋静岡のキャンプ場902件を、口コミの4観点スコア・最安料金・写真で探せる個人用マップ（静的版）。">
+<title>キャンプ場マップ</title>
+<meta name="description" content="キャンプ場902件を、口コミの4観点スコア・最安料金・写真で探せる個人用マップ（静的版）。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500;700;800&family=Yomogi&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light dark;
@@ -24,6 +24,7 @@
 body{margin:0;color:var(--text);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
 .font-display{font-family:"Kaisei Decol","Zen Maru Gothic","Hiragino Maru Gothic ProN",serif;letter-spacing:.02em}
 .font-logo{font-family:"Kaisei Decol","Zen Maru Gothic",serif;letter-spacing:.04em}
+.font-hand{font-family:"Yomogi","Zen Maru Gothic",cursive}
 .font-round{font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 a{color:var(--accent)}
@@ -49,11 +50,14 @@ a{color:var(--accent)}
   }
 }
 /* ---- Wooden sign board logo (スペース版 theme.css と同一) ---- */
-.ropes{display:flex;justify-content:center;gap:4rem}
+.ropes{display:flex;justify-content:center;gap:5rem}
 .rope{width:3px;height:18px;background:repeating-linear-gradient(45deg,#b99a67 0 3px,#8a6d42 3px 6px);border-radius:2px;opacity:.9}
+.rope--short{height:12px}
+.rope--long{height:23px}
 .wood-board{
-  position:relative;border-radius:22px;padding:1rem;
+  position:relative;border-radius:26px 20px 28px 22px;padding:1rem;transform:rotate(-.5deg);
   background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
     repeating-linear-gradient(0deg, rgba(0,0,0,.055) 0 1px, transparent 1px 11px),
     repeating-linear-gradient(93deg, rgba(255,255,255,.045) 0 2px, transparent 2px 18px),
     linear-gradient(175deg,#7d4f2a 0%,#6b4226 38%,#59371f 72%,#4a2c17 100%);
@@ -63,6 +67,7 @@ a{color:var(--accent)}
 @media (prefers-color-scheme: dark){
   .wood-board{
     background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
       repeating-linear-gradient(0deg, rgba(0,0,0,.12) 0 1px, transparent 1px 11px),
       repeating-linear-gradient(93deg, rgba(255,255,255,.05) 0 2px, transparent 2px 18px),
       linear-gradient(175deg,#5d3c20 0%,#4a2f18 45%,#3a2312 100%);
@@ -77,23 +82,17 @@ a{color:var(--accent)}
 .wood-board::before{left:10px}
 .wood-board::after{right:10px}
 .wood-inner{position:relative;z-index:1;display:flex;align-items:center;gap:1rem;padding:0 .75rem}
-.logo-mark{width:78px;height:78px;flex-shrink:0;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
-@media(min-width:640px){.wood-board{padding:1.25rem 1.5rem}.wood-inner{gap:1.25rem}.logo-mark{width:92px;height:92px}}
+.logo-mark{width:80px;height:80px;flex-shrink:0;transform:rotate(-2deg)}
+@media(min-width:640px){.wood-board{padding:1.25rem 1.5rem}.wood-inner{gap:1.25rem}.logo-mark{width:94px;height:94px}}
 .logo-text{flex:1;min-width:0;text-align:center}
 @media(min-width:640px){.logo-text{text-align:left}}
-.logo-en{margin:0;font-size:10px;font-weight:700;letter-spacing:.28em;color:#ffd98a}
-@media(min-width:640px){.logo-en{font-size:11px}}
-h1.site-logo{margin:.25rem 0 0;font-size:34px;font-weight:700;line-height:1.05;color:#fff6da;text-shadow:0 2px 0 rgba(0,0,0,.45),0 4px 14px rgba(0,0,0,.35)}
+.logo-catch{display:inline-block;margin:0;transform:rotate(-1.3deg);font-size:15px;line-height:1.25;color:#ffdf9e;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+@media(min-width:640px){.logo-catch{font-size:16px}}
+h1.site-logo{margin:.125rem 0 0;font-size:34px;font-weight:700;line-height:1.05;color:#fff6da;text-shadow:0 2px 0 rgba(0,0,0,.45),0 4px 14px rgba(0,0,0,.35)}
 @media(min-width:640px){h1.site-logo{font-size:44px}}
 h1.site-logo .accent-word{color:#ffb35c}
-.logo-chips{margin:.4rem 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.3rem .5rem;font-size:11px;font-weight:700;color:#f3e2b8}
-@media(min-width:640px){.logo-chips{justify-content:flex-start;font-size:12px}}
-.lchip{border-radius:999px;background:rgba(0,0,0,.25);padding:.15rem .5rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
-.tagline{color:#e8d5a8;display:none}
-@media(min-width:640px){.tagline{display:inline}}
-.logo-side{display:none}
-@media(min-width:768px){.logo-side{display:flex;flex-shrink:0;flex-direction:column;align-items:center;gap:.25rem;color:#ffdf9e}}
-.logo-side .est{font-size:10px;letter-spacing:.2em}
+.logo-wave{display:block;height:10px;width:160px;margin:.25rem auto 0}
+@media(min-width:640px){.logo-wave{width:176px;margin-left:0}}
 p.site-sub{margin:.6rem 0 0;font-size:.75rem;color:var(--dim);text-align:center}
 /* ---- Sticky tab/filter bar ---- */
 header.top{position:sticky;top:0;z-index:30;margin-top:1rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(247,239,219,.92);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(59,42,16,.08);padding-top:env(safe-area-inset-top)}
@@ -148,8 +147,6 @@ ul.master{gap:.75rem}
 .fee-big{font-size:1.875rem;font-weight:700;line-height:1}
 .fee-big .tilde{font-size:.45em}
 .fee-note{display:block;width:6rem;word-break:break-word;text-align:right;font-size:.875rem;font-weight:700;line-height:1.3;color:var(--dim)}
-.band-head{margin:1.5rem 0 0;font-size:1rem;font-weight:700;display:flex;gap:.5rem;align-items:baseline}
-.band-head .n{font-size:.75rem;color:var(--dim);font-weight:600}
 .score-block{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
 .score-num{font-size:1.875rem;font-weight:700;line-height:1}
 .score-num.large{font-size:3rem}
@@ -201,6 +198,17 @@ section.blk h3{font-size:1rem;margin:0 0 .5rem}
 .info-box dt{font-weight:700;color:var(--dim)}
 .info-box dd{margin:0}
 .note-box{margin-top:.75rem;background:var(--surface-alt);border-radius:var(--radius);padding:.75rem 1rem}
+/* ---- Scoring guide (スペース版 ScoringGuide と同一文言・初期状態は閉) ---- */
+.scoring-guide{max-width:48rem;margin:.75rem auto 0;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.scoring-guide summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;list-style:none;cursor:pointer;padding:.7rem .9rem;font-weight:700;font-size:.92rem}
+.scoring-guide summary::-webkit-details-marker{display:none}
+.scoring-guide summary .toggle{font-size:.8rem;font-weight:700;color:var(--accent);white-space:nowrap}
+.scoring-guide summary .toggle .close{display:none}
+.scoring-guide[open ] summary .toggle .open{display:none}
+.scoring-guide[open ] summary .toggle .close{display:inline}
+.scoring-guide .guide-body{border-top:1px solid var(--border);padding:.75rem .9rem .9rem;font-size:.9rem;line-height:1.7}
+.scoring-guide .guide-body ol{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.5rem}
+.scoring-guide .guide-body .fn{margin:.6rem 0 0;font-size:.78rem;color:var(--dim);line-height:1.6}
 .note-box .t{font-size:.75rem;font-weight:700;color:var(--dim)}
 .note-box p{margin:.25rem 0 0;font-size:.9rem;line-height:1.6}
 .btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
@@ -214,22 +222,31 @@ footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.25rem 0 2.5r
 </head>
 <body class="forest-bg">
 <div class="wrap" style="padding-top:.5rem">
-  <div class="ropes" aria-hidden="true"><span class="rope"></span><span class="rope"></span></div>
+  <div class="ropes" aria-hidden="true"><span class="rope rope--short"></span><span class="rope rope--long"></span></div>
   <div class="wood-board">
     <div class="wood-inner">
-      <svg class="logo-mark" viewBox="0 0 120 120" role="img" aria-label="キャンプ場マップのロゴマーク"><defs><clipPath id="camp-logo-clip"><circle cx="60" cy="60" r="54"/></clipPath></defs><circle cx="60" cy="60" r="56" fill="#fff6da" stroke="#2f2012" stroke-width="3"/><g clip-path="url(#camp-logo-clip)"><rect x="0" y="0" width="120" height="120" fill="#ffedb8"/><circle cx="88" cy="30" r="13" fill="#f5a623" stroke="#7a4a12" stroke-width="1.6"/><circle cx="88" cy="30" r="18" fill="none" stroke="#f5a623" stroke-width="1.4" stroke-dasharray="3 5" opacity=".7"/><path d="M-6 86 L44 30 L78 86 Z" fill="#2f5d3a"/><path d="M44 30 L54 44 L48 46 L44 41 L40 46 L34 43 Z" fill="#fffdf2"/><path d="M38 86 L76 44 L114 86 Z" fill="#477a4e"/><path d="M76 44 L84 55 L79 57 L76 53 L72 57 L68 54 Z" fill="#fffdf2"/><g fill="#1e4028"><path d="M16 62 L24 44 L32 62 L27 62 L34 76 L14 76 L21 62 Z"/><path d="M92 66 L99 52 L106 66 L102 66 L108 78 L90 78 L96 66 Z"/></g><rect x="22.6" y="74" width="2.8" height="7" rx="1" fill="#5b3a1e"/><rect x="97.6" y="76" width="2.8" height="6" rx="1" fill="#5b3a1e"/><path d="M0 84 Q30 78 60 84 T120 84 V120 H0 Z" fill="#5d8a4a"/><path d="M0 92 Q32 86 62 92 T120 92 V120 H0 Z" fill="#3e6b35"/><path d="M32 102 L60 72 L88 102 Z" fill="#e85d1f" stroke="#4a2410" stroke-width="2" stroke-linejoin="round"/><path d="M60 72 L71 102 H49 Z" fill="#fff3cf" stroke="#4a2410" stroke-width="1.8" stroke-linejoin="round"/><path d="M60 72 V102" stroke="#4a2410" stroke-width="1.4"/><circle cx="60" cy="88" r="2.2" fill="#e85d1f"/><g fill="#f5a623"><circle cx="26" cy="96" r="1.8"/><circle cx="94" cy="94" r="1.6"/><circle cx="98" cy="102" r="1.3"/></g></g><circle cx="60" cy="60" r="56" fill="none" stroke="#fff8e2" stroke-width="1.2" opacity=".55"/></svg>
+      <svg class="logo-mark" viewBox="0 0 120 120" role="img" aria-label="キャンプ場マップのロゴマーク"><path d="M61 6 C89 4 112 29 111 58 C110 88 88 112 59 112 C31 112 8 90 9 59 C10 30 33 8 61 6 Z" fill="rgba(255,246,218,0.07)" stroke="#fff3cf" stroke-width="2.6" stroke-linecap="round"/><path d="M60 13.5 C84 12.5 103.5 33.5 102.5 58.5 C101.5 84.5 83.5 105 58.5 105 C34.5 105 15.5 84.5 16 58.5 C16.5 33 36 14.5 60 13.5 Z" fill="none" stroke="#fff3cf" stroke-width="1" opacity=".4"/><g stroke="#ffd98a" stroke-width="2.1" stroke-linecap="round"><circle cx="87" cy="30" r="6.2" fill="none"/><path d="M87 19.5 L87.4 16"/><path d="M96.5 23 L99 20.5"/><path d="M77.5 22.5 L75 20"/><path d="M98 31.5 L101.5 31"/><path d="M76 32 L72.8 31.6"/></g><g stroke="#fff3cf" stroke-width="1.7" stroke-linecap="round" opacity=".85"><path d="M25 24 L25 31 M21.5 27.5 L28.5 27.5"/><path d="M37 15.5 L37 20.5 M34.5 18 L39.5 18"/></g><path d="M17 85 L44.5 41 L58 62.5 L68.5 47.5 L101 85" fill="none" stroke="#fff3cf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M39.5 50.5 L44.5 44.5 L49.8 51 L46.6 49.6 L44.8 52.6 L42.8 49.4 Z" fill="none" stroke="#fff3cf" stroke-width="1.5" stroke-linejoin="round" opacity=".9"/><path d="M64.8 54.5 L68.5 49.8 L72.4 54.8" fill="none" stroke="#fff3cf" stroke-width="1.4" stroke-linecap="round" opacity=".8"/><g stroke="#fff3cf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M25 84.5 L25 79"/><path d="M19.5 79.5 L25.2 68 L30.8 79.5"/><path d="M21.3 73.5 L25.2 66 L29 73.5" opacity=".85"/></g><path d="M43 97 L59.5 73.5 L76.5 97 Z" fill="rgba(232,93,31,0.28)" stroke="#ffb35c" stroke-width="2.4" stroke-linejoin="round"/><path d="M59.5 73.5 L66 97 L53.5 97 Z" fill="none" stroke="#ffb35c" stroke-width="1.8" stroke-linejoin="round"/><g stroke-linecap="round" fill="none"><path d="M88 96.5 C85.8 92.5 88.6 90.8 88.2 87.5 C90.8 89.8 92.8 92.3 91 96.5 Z" stroke="#ffd98a" stroke-width="1.9"/><path d="M83.5 99.5 L94.5 98" stroke="#fff3cf" stroke-width="1.9"/><path d="M84 96.8 L94 100" stroke="#fff3cf" stroke-width="1.6" opacity=".8"/></g><path d="M13 100.5 Q33 95.5 54 100 T107 99.5" fill="none" stroke="#fff3cf" stroke-width="1.8" stroke-linecap="round" opacity=".65"/></svg>
       <div class="logo-text">
-        <p class="logo-en font-round">CAMP&nbsp;SITE&nbsp;MAP</p>
+        <p class="logo-catch font-hand">森と湖と、焚き火のそばへ。</p>
         <h1 class="site-logo font-logo">キャンプ場<span class="accent-word">マップ</span></h1>
-        <p class="logo-chips"><span class="lchip">関東甲信越 ＋ 静岡</span><span class="lchip" id="logo-total">全902件</span><span class="tagline">森と湖と、焚き火のそばへ。</span></p>
-      </div>
-      <div class="logo-side" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2 L19 14 H15.5 L21 22 H3 L8.5 14 H5 Z"/><rect x="11" y="20" width="2" height="3" fill="#3a2312"/></svg>
-        <span class="est font-display">EST. CAMP</span>
+        <svg class="logo-wave" viewBox="0 0 180 10" aria-hidden="true"><path d="M3 6.5 C38 2.5 78 9 116 5 C138 2.8 158 5.5 177 4" fill="none" stroke="#e85d1f" stroke-width="3.2" stroke-linecap="round" opacity=".9"/></svg>
       </div>
     </div>
   </div>
   <p class="site-sub">口コミ4観点スコア・最安料金・写真で探せるキャンプ場マップ（静的版）</p>
+  <details class="scoring-guide">
+    <summary><span>採点基準について</span><span class="toggle"><span class="open">開く ▼</span><span class="close">閉じる ▲</span></span></summary>
+    <div class="guide-body">
+      <ol>
+        <li><b>4つの観点</b>で採点しています。空き具合＝混雑の少なさ・隣との距離・予約の取りやすさ／景色＝湖・川・眺望・星空など／値段＝料金の安さ／施設＝風呂・サウナ（近隣でも可）・水回り・売店・買い出しの近さ。</li>
+        <li>各観点は、なっぷ・Googleなど各種サイトの口コミを根拠に<b>★5（0.5刻み）</b>で付けています。根拠は各施設の詳細にあるスコアノートに記載しています。</li>
+        <li><b>総合スコアは100点満点</b>で、順位は総合点の高い順→同点ならGoogle評価の高い順→id順で決まります。</li>
+        <li>材料がない観点は推測で埋めず<b>「未評価」</b>として、計算から外しています。</li>
+        <li>本人の個人評価と「おすすめ」マークは、<b>点数・順位には影響しません</b>。</li>
+      </ol>
+      <p class="fn">※総合点の較正は追加した時期（バッチ）によって異なります。後期バッチは「40＋8.7×採点済み観点の平均」で較正していますが、初期バッチにはGoogle評価などを見た手動調整が入っており、全バッチ一律の計算式ではありません。</p>
+    </div>
+  </details>
 </div>
 <header class="top">
   <div class="wrap">
@@ -347,14 +364,10 @@ function filtered(){
 }
 function renderRanking(list){
   if(!list.length) return '<p class="empty">条件に合うキャンプ場がありません。</p>';
-  let html = '<div style="padding-top:1rem"><div style="display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem"><h2 class="font-display" style="font-size:1.25rem;margin:0">総合スコアランキング</h2><span style="font-size:.75rem;font-weight:600;color:var(--dim)">'+list.length+'件を表示 / 全'+TOTAL+'件</span></div><p style="margin:.25rem 0 0;font-size:.75rem;color:var(--dim);line-height:1.6">口コミの総合スコア順です。左の数字は表示順の連番（絞り込みで振り直し）、写真上のバッジが全体順位（総合 ○位 / '+TOTAL+'件）です。料金・Google評価などの詳細はマスタと詳細ページにあります。</p>';
-  const bandCounts = {};
-  list.forEach(function(c){ const b = c.scoreOverall==null ? -1 : Math.floor(c.scoreOverall/10)*10; bandCounts[b] = (bandCounts[b]||0)+1; });
-  let band = null;
+  /* 見出し・注釈・スコア帯セクションは置かず、カードが一続きに並ぶフラットなリスト（スペース版と同一）。
+     左端の数字は表示順の連番（絞り込みで振り直し）、全体順位は写真上のバッジのみ。 */
+  let html = '<div style="padding-top:1rem"><ol class="rank">';
   list.forEach(function(c, idx){
-    const b = c.scoreOverall==null ? -1 : Math.floor(c.scoreOverall/10)*10;
-    if(b!==band){ if(band!==null){ html += '</ol></section>'; } band = b;
-      html += '<section><h3 class="band-head">'+(b>=0 ? b+'点台' : '未評価')+'<span class="n">'+bandCounts[b]+'件</span></h3><ol class="rank">'; }
     const rank = GLOBAL_RANK[c.id];
     const seq = idx + 1;
     html += '<li><button type="button" class="card" data-open="'+c.id+'" aria-label="表示順'+seq+'番目（総合'+rank+'位） '+esc(c.name)+'の詳細を開く">'
@@ -365,8 +378,7 @@ function renderRanking(list){
       + '<span class="stars-grid">'+vpRows(c, false)+'</span></span>'
       + '<span class="fee-box"><span class="lab">最安</span>'+bigFee(c)+'</span></span></button></li>';
   });
-  if(band!==null){ html += '</ol></section>'; }
-  return html + '</div>';
+  return html + '</ol></div>';
 }
 function renderList(list){
   if(!list.length) return '<p class="empty">条件に合うキャンプ場がありません。</p>';
@@ -472,7 +484,6 @@ function openDetail(id){
   window.scrollTo(0,0);
 }
 /* filters wiring */
-document.getElementById("logo-total").textContent = "全"+TOTAL+"件";
 const prefSel = document.getElementById("pref");
 PREF_ORDER.filter(p => CAMPS.some(c=>c.pref===p)).forEach(function(p){ const o=document.createElement("option"); o.value=p; o.textContent=p; prefSel.appendChild(o); });
 function setFiltersOpen(open){
