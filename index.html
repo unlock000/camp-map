@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>キャンプ場マップ｜関東甲信越＋静岡 902件</title>
+<meta name="description" content="関東甲信越＋静岡のキャンプ場902件を、口コミの4観点スコア・最安料金・写真で探せる個人用マップ（静的版）。">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#e7f1e4; --surface:#ffffff; --surface-alt:#d9ead2; --text:#1b2a1e;
+  --dim:#57705c; --border:#bcd4b4; --accent:#177245; --accent-soft:#cdeeda;
+  --ember:#e85d1f; --star:#f59e0b; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1a10; --surface:#17251a; --surface-alt:#21331f; --text:#eef5ec;
+    --dim:#a7bfa4; --border:#33502f; --accent:#7ed492; --accent-soft:#22402a;
+    --ember:#fb8c4a; --star:#fbbf24; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.font-display{font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:var(--accent)}
+.wrap{max-width:48rem;margin:0 auto;padding:0 1rem}
+header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top)}
+h1.site{font-size:1.25rem;margin:.6rem 0 .1rem}
+p.site-sub{margin:0 0 .5rem;font-size:.75rem;color:var(--dim)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem;background:var(--surface-alt);border-radius:var(--radius);padding:.25rem;margin:.5rem 0}
+.tabs button{padding:.5rem;border-radius:calc(var(--radius) - 4px);font-weight:700;font-size:.9rem}
+.tabs button[aria-selected="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.filters{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:.75rem;margin-bottom:.75rem}
+.filters label{font-size:.8rem;font-weight:700;color:var(--dim);display:block;margin:.5rem 0 .25rem}
+.filters input[type="search"],.filters select{width:100%;padding:.55rem .6rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:1rem}
+.filters .checks{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.6rem}
+.filters .checks label{display:flex;align-items:center;gap:.35rem;font-size:.9rem;color:var(--text);margin:0;font-weight:600}
+.filters .row2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.filter-summary{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:.7rem .8rem;margin-bottom:.75rem}
+.filter-summary .sum{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}
+.filter-summary .cnt{font-size:.75rem;color:var(--dim);font-weight:600}
+.filter-summary .open{font-size:.8rem;font-weight:700;color:var(--accent)}
+.close-filters{margin-top:.6rem;font-size:.8rem;font-weight:700;color:var(--accent)}
+main{padding-bottom:2.5rem}
+.card{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 1px 2px rgba(0,0,0,.06);overflow:hidden;padding:0}
+ol.rank,ul.master{list-style:none;margin:.5rem 0 0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+ul.master{gap:.75rem}
+.rank-photo{height:8rem;width:100%;object-fit:cover;display:block;background:var(--surface-alt)}
+.thumb{height:72px;width:104px;flex-shrink:0;border-radius:10px;object-fit:cover;background:var(--surface-alt)}
+.ph{height:8rem;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;background:linear-gradient(160deg,#a8c69f,#5d8a68);color:#fff;font-size:.8rem;font-weight:700}
+.ph.small{height:72px;width:104px;border-radius:10px;flex-shrink:0}
+.ph.detail{height:auto;aspect-ratio:16/9;width:100%;border-radius:var(--radius);font-size:.95rem}
+.ph svg{opacity:.9}
+.rank-body{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem}
+.rank-num{width:2.25rem;flex-shrink:0;padding-top:.25rem;text-align:center;font-size:1.25rem;font-weight:700}
+.rank-name{font-size:1rem;font-weight:700;line-height:1.35;word-break:break-word}
+.meta{font-size:.75rem;color:var(--dim);margin-top:.15rem;display:flex;flex-wrap:wrap;gap:.3rem .5rem;align-items:center}
+.bath{font-weight:700;color:var(--accent)}
+.stars-grid{margin-top:.6rem;display:grid;grid-template-columns:1fr;gap:.25rem .75rem}
+@media(min-width:420px){.stars-grid{grid-template-columns:1fr 1fr}}
+.vp{display:flex;align-items:center;gap:.5rem}
+.vp .lab{width:3.5rem;flex-shrink:0;font-size:.75rem;font-weight:700;color:var(--dim)}
+.stars{position:relative;display:inline-block;line-height:1;letter-spacing:.08em;font-size:13px}
+.stars .base{color:var(--border)}
+.stars .fill{position:absolute;top:0;left:0;overflow:hidden;white-space:nowrap;color:var(--star)}
+.stars.big{font-size:16px;letter-spacing:.15em}
+.vp .val{font-size:.75rem;font-weight:700}
+.vp .val.big{font-size:.875rem}
+.unrated{font-size:.75rem;color:var(--dim)}
+.fee-box{flex-shrink:0;text-align:right}
+.fee-box .lab{display:block;font-size:11px;font-weight:700;color:var(--dim)}
+.fee-big{font-size:1.875rem;font-weight:700;line-height:1}
+.fee-big .tilde{font-size:.45em}
+.fee-note{display:block;width:6rem;word-break:break-word;text-align:right;font-size:.875rem;font-weight:700;line-height:1.3;color:var(--dim)}
+.band-head{margin:1.5rem 0 0;font-size:1rem;font-weight:700;display:flex;gap:.5rem;align-items:baseline}
+.band-head .n{font-size:.75rem;color:var(--dim);font-weight:600}
+.score-block{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.score-num{font-size:1.875rem;font-weight:700;line-height:1}
+.score-num.large{font-size:3rem}
+.score-tag{margin-top:.25rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);padding:.1rem .5rem;font-size:11px;font-weight:700}
+.master-body{padding:1rem}
+.chip{display:inline-block;border:1px solid var(--border);background:var(--surface-alt);border-radius:999px;padding:.1rem .6rem;font-size:.75rem;font-weight:700}
+.chip.bath{background:var(--accent-soft);color:var(--accent);border:none}
+.fee-line{margin-top:.75rem;font-size:.9rem;line-height:1.6}
+.fee-line b,.g-line b{color:var(--dim)}
+.g-line{margin-top:.1rem;font-size:.9rem;color:var(--dim)}
+.feat{margin-top:.6rem;font-size:.9rem;line-height:1.6;color:var(--dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.divider{border-top:1px solid var(--border);margin-top:.75rem;padding-top:.75rem}
+.empty{padding:4rem 0;text-align:center;font-size:.9rem;color:var(--dim)}
+/* map */
+.map-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.5rem}
+.map-box svg{width:100%;height:auto;display:block}
+.pin{cursor:pointer}
+.pin circle{stroke:#fff;stroke-width:1.2}
+.pin.sel circle{stroke:var(--ember);stroke-width:2.5}
+.map-note{font-size:.8rem;color:var(--dim);margin:.5rem 0}
+.map-sel{margin-top:.75rem;display:flex;width:100%;align-items:center;gap:.75rem;background:var(--surface);border:1px solid var(--ember);border-radius:var(--radius);padding:.75rem 1rem;text-align:left;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.map-list{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.map-list button{display:flex;width:100%;align-items:center;gap:.75rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.6rem 1rem;text-align:left}
+.dot{width:1.75rem;height:1.75rem;border-radius:50%;color:#fff;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+/* detail */
+.detail{position:fixed;inset:0;z-index:50;overflow-y:auto;background:var(--bg)}
+.detail .bar{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:.75rem 0}
+.back-btn{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:.4rem .8rem;font-size:.9rem;font-weight:700}
+.detail h2{font-size:1.5rem;line-height:1.35;margin:1.2rem 0 0}
+.detail-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);display:block;background:var(--surface-alt)}
+.photo-cap{margin-top:.4rem;font-size:.75rem;color:var(--dim)}
+.nap{display:inline-block;margin-top:.5rem;background:var(--surface-alt);border-radius:8px;padding:.25rem .5rem;font-size:.75rem;color:var(--dim)}
+section.blk{margin-top:1.5rem}
+section.blk h3{font-size:1rem;margin:0 0 .5rem}
+.dl-box{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:0 1rem}
+.dl-box .row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.6rem 0;border-bottom:1px solid var(--border)}
+.dl-box .row:last-child{border-bottom:none}
+.dl-box dt{font-size:.9rem;font-weight:600}
+.info-box{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:.75rem 1rem;font-size:.9rem;line-height:1.6;display:flex;flex-direction:column;gap:.75rem}
+.info-box dt{font-weight:700;color:var(--dim)}
+.info-box dd{margin:0}
+.note-box{margin-top:.75rem;background:var(--surface-alt);border-radius:var(--radius);padding:.75rem 1rem}
+.note-box .t{font-size:.75rem;font-weight:700;color:var(--dim)}
+.note-box p{margin:.25rem 0 0;font-size:.9rem;line-height:1.6}
+.btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.btn{display:inline-block;border-radius:var(--radius);padding:.5rem 1rem;font-size:.9rem;font-weight:700;text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.line{border:1px solid var(--accent);color:var(--accent)}
+footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.25rem 0 2.5rem;font-size:.78rem;color:var(--dim);line-height:1.7}
+.badge{display:inline-flex;align-items:center;vertical-align:middle}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1 class="site font-display">キャンプ場マップ</h1>
+    <p class="site-sub">関東甲信越＋静岡 全902件｜口コミ4観点スコア（静的版）</p>
+    <div class="tabs" role="tablist" aria-label="表示切り替え">
+      <button type="button" role="tab" data-tab="ranking" aria-selected="true">ランキング</button>
+      <button type="button" role="tab" data-tab="list" aria-selected="false">マスタ</button>
+      <button type="button" role="tab" data-tab="map" aria-selected="false">地図</button>
+    </div>
+    <div id="filters-open" class="filters">
+      <label for="kw">キーワード</label>
+      <input type="search" id="kw" placeholder="施設名・エリア・特徴で検索" autocomplete="off">
+      <div class="row2">
+        <div>
+          <label for="pref">都県</label>
+          <select id="pref"><option value="">すべて</option></select>
+        </div>
+        <div>
+          <label for="sort">並び順（マスタ）</label>
+          <select id="sort">
+            <option value="score">総合スコア順</option>
+            <option value="fee">料金が安い順</option>
+            <option value="google">Google評価順</option>
+          </select>
+        </div>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="bath"> サウナ・風呂あり</label>
+        <label><input type="checkbox" id="year"> 通年営業</label>
+      </div>
+      <button type="button" class="close-filters" id="collapse-btn">閉じる ▲</button>
+    </div>
+    <button type="button" id="filters-closed" class="filter-summary" hidden>
+      <span class="sum" id="filter-sum-text">絞り込みなし</span>
+      <span class="cnt" id="filter-cnt"></span>
+      <span class="open">開く ▼</span>
+    </button>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<footer>
+  <div class="wrap">
+    <p>掲載している写真・情報の権利は各施設・撮影者・権利者に帰属します。本サイトは個人の非営利目的で運営しています。権利者の方からご連絡をいただければ、速やかに該当箇所を削除・修正いたします。</p>
+    <p>写真は各施設の公式サイト・紹介ページ等の掲載元URLを参照して表示しています（本サイト内に写真ファイルは保存していません）。写真が表示されない施設は、掲載元で参照できなかったものです。各施設の出典は詳細ページの「公式サイト」「紹介ページ」リンクをご確認ください。</p>
+    <p>スコアは各種口コミサイトの情報をもとにした目安です。料金・営業状況は変わることがありますので、ご利用前に各施設の公式サイトでご確認ください。</p>
+  </div>
+</footer>
+<div id="detail-root"></div>
+<script src="data.js"></script>
+<script src="photos.js"></script>
+<script>
+"use strict";
+const CAMPS = window.CAMPS || [];
+const PHOTOS = window.CAMP_PHOTOS || {};
+const PREF_ORDER = ["東京都","神奈川県","千葉県","埼玉県","茨城県","栃木県","群馬県","長野県","山梨県","静岡県","新潟県"];
+const state = { tab:"ranking", kw:"", pref:"", sort:"score", bath:false, year:false, filtersOpen:true, mapSel:null };
+
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function bandColor(score){ if(score==null) return "#8a8a7a"; if(score>=90) return "#b98a1c"; if(score>=85) return "#1e6b3a"; if(score>=80) return "#4c9950"; if(score>=75) return "#7d9b3a"; if(score>=70) return "#a3914a"; return "#8a8a7a"; }
+function starsHTML(value, big){
+  if(value==null) return '<span class="unrated">未評価</span>';
+  const pct = Math.max(0, Math.min(100, value/5*100));
+  return '<span class="stars'+(big?" big":"")+'"><span class="base">★★★★★</span><span class="fill" style="width:'+pct+'%">★★★★★</span></span><span class="val'+(big?" big":"")+'">'+value.toFixed(1)+'</span>';
+}
+function badgeHTML(){
+  return '<span class="badge" role="img" aria-label="おすすめ"><svg viewBox="0 0 110 54" width="72" height="35" aria-hidden="true"><polygon points="55.0,0.0 66.0,5.1 78.9,2.7 85.9,9.4 98.0,10.2 99.6,17.2 108.6,21.0 104.5,27.0 108.6,33.0 99.6,36.8 98.0,43.8 85.9,44.6 78.9,51.3 66.0,48.9 55.0,54.0 44.0,48.9 31.1,51.3 24.1,44.6 12.0,43.8 10.4,36.8 1.4,33.0 5.5,27.0 1.4,21.0 10.4,17.2 12.0,10.2 24.1,9.4 31.1,2.7 44.0,5.1" fill="#e85d1f" stroke="#fff" stroke-width="2"/><text x="55" y="32" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">おすすめ！</text></svg></span>';
+}
+function placeholderHTML(cls){
+  return '<div class="ph '+cls+'" aria-hidden="true"><svg width="44" height="30" viewBox="0 0 44 30" fill="none"><path d="M2 26 L16 8 L24 18 L30 11 L42 26 Z" fill="rgba(255,255,255,.85)"/><circle cx="35" cy="6" r="3.5" fill="rgba(255,255,255,.9)"/></svg><span>写真はありません</span></div>';
+}
+function photoHTML(c, cls, detail){
+  const u = PHOTOS[c.id];
+  if(!u) return placeholderHTML(cls);
+  return '<img class="'+cls+'" src="'+esc(u)+'" alt="'+esc(c.name)+'の写真" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=window.__ph(\''+cls+'\')">';
+}
+window.__ph = function(cls){ return placeholderHTML(cls); };
+function scoreBlock(c, large){
+  return '<span class="score-block"><span class="score-num'+(large?" large":"")+' font-display" style="color:'+bandColor(c.scoreOverall)+'">'+(c.scoreOverall ?? "—")+'</span><span class="score-tag">口コミ</span></span>';
+}
+function bigFee(c){
+  if(c.feeMin==null) return '<span class="fee-note">料金は詳細で確認</span>';
+  return '<span class="fee-big font-display">¥'+c.feeMin.toLocaleString()+'<span class="tilde">〜</span></span>';
+}
+const VP = [["空き具合","scoreCrowd"],["景色","scoreView"],["値段","scoreCost"],["施設","scoreFacility"]];
+function vpRows(c, big){
+  return VP.map(function(v){ return '<span class="vp"><span class="lab">'+v[0]+'</span>'+starsHTML(c[v[1]], big)+'</span>'; }).join("");
+}
+function byScore(a,b){ return (b.scoreOverall ?? -1)-(a.scoreOverall ?? -1) || (b.googleRating ?? -1)-(a.googleRating ?? -1) || a.id-b.id; }
+function filtered(){
+  const kw = state.kw.trim();
+  const list = CAMPS.filter(function(c){
+    if(state.pref && c.pref!==state.pref) return false;
+    if(state.bath && !c.hasBath) return false;
+    if(state.year && !(c.season||"").includes("通年")) return false;
+    if(kw && !((c.name+" "+c.pref+" "+c.area+" "+c.addr+" "+c.feat+" "+c.type).includes(kw))) return false;
+    return true;
+  });
+  if(state.tab==="ranking"){ list.sort(byScore); }
+  else if(state.sort==="fee"){ list.sort(function(a,b){ return (a.feeMin ?? Number.MAX_SAFE_INTEGER)-(b.feeMin ?? Number.MAX_SAFE_INTEGER) || byScore(a,b); }); }
+  else if(state.sort==="google"){ list.sort(function(a,b){ return (b.googleRating ?? -1)-(a.googleRating ?? -1) || byScore(a,b); }); }
+  else { list.sort(byScore); }
+  return list;
+}
+function renderRanking(list){
+  if(!list.length) return '<p class="empty">条件に合うキャンプ場がありません。</p>';
+  let html = '<div style="padding-top:1rem"><div style="display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem"><h2 class="font-display" style="font-size:1.25rem;margin:0">総合スコアランキング</h2><span style="font-size:.75rem;font-weight:600;color:var(--dim)">全'+list.length+'件</span></div><p style="margin:.25rem 0 0;font-size:.75rem;color:var(--dim);line-height:1.6">口コミの総合スコア順です。料金・Google評価などの詳細はマスタと詳細ページにあります。</p>';
+  let band = null;
+  list.forEach(function(c, i){
+    const b = c.scoreOverall==null ? -1 : Math.floor(c.scoreOverall/10)*10;
+    if(b!==band){ if(band!==null) html += '</ol></section>'; band = b;
+      html += '<section><h3 class="band-head">'+(b>=0 ? b+'点台' : '未評価')+'<span class="n"></span></h3><ol class="rank">'; }
+    html += '<li><button type="button" class="card" data-open="'+c.id+'" aria-label="第'+(i+1)+'位 '+esc(c.name)+'の詳細を開く">'
+      + photoHTML(c, "rank-photo")
+      + '<span class="rank-body"><span class="rank-num font-display" style="color:'+bandColor(c.scoreOverall)+'">'+(i+1)+'</span>'
+      + '<span style="flex:1;min-width:0"><span class="rank-name font-display">'+esc(c.name)+'</span>'
+      + '<span class="meta"><span>'+esc(c.pref)+'・'+esc(c.area)+'</span>'+(c.recommended ? badgeHTML() : '')+(c.hasBath ? '<span class="bath">サウナ・風呂あり</span>' : '')+'</span>'
+      + '<span class="stars-grid">'+vpRows(c, false)+'</span></span>'
+      + '<span class="fee-box"><span class="lab">最安</span>'+bigFee(c)+'</span></span></button></li>';
+  });
+  if(band!==null) html += '</ol></section>';
+  return html + '</div>';
+}
+function renderList(list){
+  if(!list.length) return '<p class="empty">条件に合うキャンプ場がありません。</p>';
+  let html = '<ul class="master">';
+  list.forEach(function(c){
+    html += '<li><button type="button" class="card" data-open="'+c.id+'" aria-label="'+esc(c.name)+'の詳細を開く"><span class="master-body" style="display:block">'
+      + '<span style="display:flex;align-items:flex-start;gap:.75rem">'
+      + (PHOTOS[c.id] ? '<img class="thumb" src="'+esc(PHOTOS[c.id])+'" alt="'+esc(c.name)+'の写真" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=window.__ph(\'ph small\')">' : placeholderHTML("ph small"))
+      + '<span style="flex:1;min-width:0;word-break:break-word" class="rank-name font-display" >'+esc(c.name)+'</span>' + scoreBlock(c,false) + '</span>'
+      + '<span class="meta" style="margin-top:.6rem"><span class="chip">'+esc(c.pref)+'</span>'+(c.recommended ? badgeHTML() : '')+'<span>'+esc(c.area)+'</span>'
+      + (c.hasBath ? '<span class="chip bath">サウナ・風呂あり</span>' : '')
+      + ((c.season||"").includes("通年") ? '<span class="chip">通年営業</span>' : '') + '</span>'
+      + '<span class="fee-line" style="display:block"><b>料金　</b>'+esc(c.fee)+'</span>'
+      + (c.googleText ? '<span class="g-line" style="display:block"><b>Google評価　</b>'+esc(c.googleText)+'</span>' : '')
+      + '<span class="stars-grid divider">'+vpRows(c,false)+'</span>'
+      + (c.feat ? '<span class="feat">'+esc(c.feat)+'</span>' : '')
+      + '</span></button></li>';
+  });
+  return html + '</ul>';
+}
+function renderMap(list){
+  const pinned = list.filter(function(c){ return c.lat!=null && c.lng!=null; });
+  let html = '<div style="padding-top:1rem"><p class="map-note"><b>ピンの色＝総合スコア</b>（金：90点台／濃緑：85〜89／緑：80〜84／黄緑：75〜79／黄：70〜74／グレー：69以下・未評価）　<span style="float:right">'+pinned.length+'件にピン</span></p>';
+  if(pinned.length){
+    const lats = pinned.map(c=>c.lat), lngs = pinned.map(c=>c.lng);
+    const minLa=Math.min.apply(null,lats), maxLa=Math.max.apply(null,lats), minLn=Math.min.apply(null,lngs), maxLn=Math.max.apply(null,lngs);
+    const W=800, H=640, pad=30, kx=Math.cos(35.8*Math.PI/180);
+    const sx=v=> pad + (v-minLn)/((maxLn-minLn)||1) * (W-2*pad);
+    const sy=v=> H-pad - (v-minLa)/((maxLa-minLa)||1) * (H-2*pad);
+    html += '<div class="map-box"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="キャンプ場の位置（概略プロット）"><rect width="'+W+'" height="'+H+'" fill="#dcebd6" rx="10"/>';
+    pinned.forEach(function(c){
+      html += '<g class="pin'+(state.mapSel===c.id?" sel":"")+'" data-pin="'+c.id+'" transform="translate('+sx(c.lng).toFixed(1)+','+sy(c.lat).toFixed(1)+')"><circle r="6" fill="'+bandColor(c.scoreOverall)+'"/><title>'+esc(c.name)+'</title></g>';
+    });
+    html += '</svg><p class="map-note" style="margin:.25rem">概略プロットです（地図タイルは使用していません）。正確な位置は詳細ページの「Googleマップで経路案内」をご利用ください。ピンをタップすると下に施設カードが出ます。</p></div>';
+  } else {
+    html += '<p class="empty">座標のあるキャンプ場がありません。</p>';
+  }
+  const sel = pinned.find(c=>c.id===state.mapSel);
+  if(sel){
+    html += '<button type="button" class="map-sel" data-open="'+sel.id+'">'
+      + (PHOTOS[sel.id] ? '<img class="thumb" style="height:56px;width:80px" src="'+esc(PHOTOS[sel.id])+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=window.__ph(\'ph small\')">' : placeholderHTML("ph small"))
+      + '<span style="flex:1;min-width:0"><span class="rank-name font-display" style="display:block">'+esc(sel.name)+'</span><span class="meta">'+esc(sel.pref)+'・'+esc(sel.area)+'／'+esc(sel.fee)+'</span></span>'
+      + (sel.recommended ? badgeHTML() : '') + scoreBlock(sel,false) + '</button>';
+  }
+  html += '<ul class="map-list">';
+  pinned.forEach(function(c){
+    html += '<li><button type="button" data-open="'+c.id+'"><span class="dot" style="background:'+bandColor(c.scoreOverall)+'">'+(c.scoreOverall ?? "—")+'</span><span style="flex:1;min-width:0" class="rank-name font-display">'+esc(c.name)+'</span><span style="font-size:.75rem;color:var(--dim)">'+esc(c.pref)+'・'+esc(c.area)+'</span></button></li>';
+  });
+  html += '</ul></div>';
+  return html;
+}
+function render(){
+  const list = filtered();
+  document.getElementById("filter-cnt").textContent = list.length + "件";
+  const parts = [];
+  if(state.kw.trim()) parts.push("「"+state.kw.trim()+"」");
+  if(state.pref) parts.push(state.pref);
+  if(state.bath) parts.push("サウナ・風呂あり");
+  if(state.year) parts.push("通年営業");
+  document.getElementById("filter-sum-text").textContent = parts.length ? parts.join("・") : "絞り込みなし";
+  const main = document.getElementById("main");
+  main.innerHTML = state.tab==="ranking" ? renderRanking(list) : state.tab==="list" ? renderList(list) : renderMap(list);
+  main.querySelectorAll("[data-open]").forEach(function(el){ el.addEventListener("click", function(){ openDetail(Number(el.getAttribute("data-open"))); }); });
+  main.querySelectorAll("[data-pin]").forEach(function(el){ el.addEventListener("click", function(){ state.mapSel = Number(el.getAttribute("data-pin")); render(); }); });
+}
+function directionsUrl(c){
+  const q = (c.lat!=null && c.lng!=null) ? (c.lat+","+c.lng) : encodeURIComponent(c.name+" "+c.addr);
+  return "https://www.google.com/maps/dir/?api=1&destination="+q;
+}
+function openDetail(id){
+  const c = CAMPS.find(function(x){ return x.id===id; });
+  if(!c) return;
+  const root = document.getElementById("detail-root");
+  const cats = [["空き具合・予約の取りやすさ",c.scoreCrowd],["景色の良さ",c.scoreView],["値段（安さ）",c.scoreCost],["施設の充実度",c.scoreFacility]];
+  root.innerHTML = '<div class="detail" role="dialog" aria-modal="true" aria-label="'+esc(c.name)+'の詳細"><div class="wrap" style="padding-bottom:3rem">'
+    + '<div class="bar"><button type="button" class="back-btn" id="detail-back">← 戻る</button></div>'
+    + '<div style="display:flex;align-items:flex-start;gap:1rem"><div style="flex:1;min-width:0"><h2 class="font-display">'+esc(c.name)+'</h2>'
+    + (c.recommended ? '<p style="margin:.5rem 0 0">'+badgeHTML()+'</p>' : '')
+    + '<p style="margin:.25rem 0 0;font-size:.9rem;color:var(--dim)">'+esc(c.pref)+'・'+esc(c.area)+'</p><p style="margin:0;font-size:.9rem;color:var(--dim)">'+esc(c.addr)+'</p>'
+    + (c.napStatus ? '<span class="nap">'+esc(c.napStatus)+'</span>' : '')
+    + '</div>'+scoreBlock(c,true)+'</div>'
+    + '<section class="blk" aria-label="写真">'
+    + (PHOTOS[c.id] ? '<img class="detail-photo" src="'+esc(PHOTOS[c.id])+'" alt="'+esc(c.name)+'の写真" referrerpolicy="no-referrer" onerror="this.outerHTML=window.__ph(\'ph detail\')">' : placeholderHTML("ph detail"))
+    + '<p class="photo-cap">'+(PHOTOS[c.id] ? '公式サイト等の写真（掲載元URLを参照して表示しています）' : '写真はまだありません（イメージ表示）')+'</p></section>'
+    + '<section class="blk" aria-label="観点別スコア"><h3 class="font-display">口コミスコア（観点別）</h3><div class="dl-box">'
+    + cats.map(function(v){ return '<div class="row"><dt>'+v[0]+'</dt><dd>'+starsHTML(v[1], true)+'</dd></div>'; }).join("")
+    + '</div>'
+    + (c.scoreNote ? '<div class="note-box"><p class="t">採点根拠</p><p>'+esc(c.scoreNote)+'</p></div>' : '')
+    + '<p style="margin-top:.5rem;font-size:.9rem;color:var(--dim)">Google評価：'+esc(c.googleText || "不明")+'</p></section>'
+    + '<section class="blk" aria-label="施設情報"><h3 class="font-display">施設情報</h3><div class="info-box">'
+    + '<div><dt>サイト種別</dt><dd>'+esc(c.type)+'</dd></div>'
+    + '<div><dt>料金目安</dt><dd>'+esc(c.fee)+'</dd></div>'
+    + '<div><dt>営業期間</dt><dd>'+esc(c.season)+'</dd></div>'
+    + '<div><dt>温泉・入浴</dt><dd>'+esc(c.onsen)+'</dd></div>'
+    + '<div><dt>特徴</dt><dd>'+esc(c.feat)+'</dd></div></div>'
+    + '<div class="btns">'
+    + (c.url ? '<a class="btn primary" href="'+esc(c.url)+'" target="_blank" rel="noopener">公式サイト</a>' : '')
+    + (c.introUrl ? '<a class="btn line" href="'+esc(c.introUrl)+'" target="_blank" rel="noopener">紹介ページ</a>' : '')
+    + '<a class="btn line" href="'+directionsUrl(c)+'" target="_blank" rel="noopener">Googleマップで経路案内</a>'
+    + '</div></section></div></div>';
+  document.getElementById("detail-back").addEventListener("click", function(){ root.innerHTML=""; });
+  root.querySelector(".detail").scrollTop = 0;
+  window.scrollTo(0,0);
+}
+/* filters wiring */
+const prefSel = document.getElementById("pref");
+PREF_ORDER.filter(p => CAMPS.some(c=>c.pref===p)).forEach(function(p){ const o=document.createElement("option"); o.value=p; o.textContent=p; prefSel.appendChild(o); });
+function setFiltersOpen(open){
+  state.filtersOpen = open;
+  document.getElementById("filters-open").hidden = !open;
+  document.getElementById("filters-closed").hidden = open;
+}
+document.getElementById("kw").addEventListener("input", function(e){ state.kw = e.target.value; render(); });
+document.getElementById("kw").addEventListener("keydown", function(e){ if(e.key==="Enter"){ setFiltersOpen(false); } });
+prefSel.addEventListener("change", function(e){ state.pref = e.target.value; render(); });
+document.getElementById("sort").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
+document.getElementById("bath").addEventListener("change", function(e){ state.bath = e.target.checked; render(); });
+document.getElementById("year").addEventListener("change", function(e){ state.year = e.target.checked; render(); });
+document.getElementById("collapse-btn").addEventListener("click", function(){ setFiltersOpen(false); });
+document.getElementById("filters-closed").addEventListener("click", function(){ setFiltersOpen(true); });
+document.querySelectorAll(".tabs button").forEach(function(b){
+  b.addEventListener("click", function(){
+    state.tab = b.getAttribute("data-tab");
+    document.querySelectorAll(".tabs button").forEach(function(x){ x.setAttribute("aria-selected", x===b ? "true" : "false"); });
+    if(state.tab==="map" && (state.kw.trim() || state.pref || state.bath || state.year)) setFiltersOpen(false);
+    render();
+  });
+});
+render();
+</script>
+</body>
+</html>
