@@ -347,18 +347,19 @@ function filtered(){
 }
 function renderRanking(list){
   if(!list.length) return '<p class="empty">条件に合うキャンプ場がありません。</p>';
-  let html = '<div style="padding-top:1rem"><div style="display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem"><h2 class="font-display" style="font-size:1.25rem;margin:0">総合スコアランキング</h2><span style="font-size:.75rem;font-weight:600;color:var(--dim)">'+list.length+'件を表示 / 全'+TOTAL+'件</span></div><p style="margin:.25rem 0 0;font-size:.75rem;color:var(--dim);line-height:1.6">口コミの総合スコア順です。各カードの順位は絞り込みに関係なく全体順位（総合 ○位 / '+TOTAL+'件）で固定表示しています。料金・Google評価などの詳細はマスタと詳細ページにあります。</p>';
+  let html = '<div style="padding-top:1rem"><div style="display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem"><h2 class="font-display" style="font-size:1.25rem;margin:0">総合スコアランキング</h2><span style="font-size:.75rem;font-weight:600;color:var(--dim)">'+list.length+'件を表示 / 全'+TOTAL+'件</span></div><p style="margin:.25rem 0 0;font-size:.75rem;color:var(--dim);line-height:1.6">口コミの総合スコア順です。左の数字は表示順の連番（絞り込みで振り直し）、写真上のバッジが全体順位（総合 ○位 / '+TOTAL+'件）です。料金・Google評価などの詳細はマスタと詳細ページにあります。</p>';
   const bandCounts = {};
   list.forEach(function(c){ const b = c.scoreOverall==null ? -1 : Math.floor(c.scoreOverall/10)*10; bandCounts[b] = (bandCounts[b]||0)+1; });
   let band = null;
-  list.forEach(function(c){
+  list.forEach(function(c, idx){
     const b = c.scoreOverall==null ? -1 : Math.floor(c.scoreOverall/10)*10;
     if(b!==band){ if(band!==null){ html += '</ol></section>'; } band = b;
       html += '<section><h3 class="band-head">'+(b>=0 ? b+'点台' : '未評価')+'<span class="n">'+bandCounts[b]+'件</span></h3><ol class="rank">'; }
     const rank = GLOBAL_RANK[c.id];
-    html += '<li><button type="button" class="card" data-open="'+c.id+'" aria-label="総合'+rank+'位 '+esc(c.name)+'の詳細を開く">'
+    const seq = idx + 1;
+    html += '<li><button type="button" class="card" data-open="'+c.id+'" aria-label="表示順'+seq+'番目（総合'+rank+'位） '+esc(c.name)+'の詳細を開く">'
       + '<span class="photo-wrap">' + photoHTML(c, "rank-photo") + rankBadgeHTML(c) + '</span>'
-      + '<span class="rank-body"><span class="rank-num"><span class="lab">総合</span><span class="num font-display" style="color:'+bandColor(c.scoreOverall)+'">'+rank+'</span><span class="tot">/ '+TOTAL+'件</span></span>'
+      + '<span class="rank-body"><span class="rank-num"><span class="lab">表示順</span><span class="num font-display" style="color:var(--text)">'+seq+'</span><span class="tot">/ '+list.length+'件</span></span>'
       + '<span style="flex:1;min-width:0"><span class="rank-name font-display">'+esc(c.name)+'</span>'
       + '<span class="meta"><span>'+esc(c.pref)+'・'+esc(c.area)+'</span>'+(c.recommended ? badgeHTML() : '')+(c.hasBath ? '<span class="bath">サウナ・風呂あり</span>' : '')+'</span>'
       + '<span class="stars-grid">'+vpRows(c, false)+'</span></span>'
