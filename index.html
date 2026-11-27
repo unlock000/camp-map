@@ -5,33 +5,105 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>キャンプ場マップ｜関東甲信越＋静岡 902件</title>
 <meta name="description" content="関東甲信越＋静岡のキャンプ場902件を、口コミの4観点スコア・最安料金・写真で探せる個人用マップ（静的版）。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light dark;
-  --bg:#e7f1e4; --surface:#ffffff; --surface-alt:#d9ead2; --text:#1b2a1e;
-  --dim:#57705c; --border:#bcd4b4; --accent:#177245; --accent-soft:#cdeeda;
-  --ember:#e85d1f; --star:#f59e0b; --radius:14px;
+  --bg:#f2e9d5; --bg-deep:#dce8cf; --surface:#fffdf6; --surface-alt:#e8dcc0; --text:#2b2114;
+  --dim:#6f5f45; --border:#d6c49c; --accent:#2f5d3a; --accent-strong:#1e4028; --accent-soft:#dcead3;
+  --ember:#e85d1f; --star:#e99a0c; --radius:16px;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#0d1a10; --surface:#17251a; --surface-alt:#21331f; --text:#eef5ec;
-    --dim:#a7bfa4; --border:#33502f; --accent:#7ed492; --accent-soft:#22402a;
+  :root{ --bg:#121c13; --bg-deep:#0c150d; --surface:#1c2a1e; --surface-alt:#2a3a26; --text:#f3ecd8;
+    --dim:#c4b99a; --border:#435437; --accent:#8fd49a; --accent-strong:#b9e8c0; --accent-soft:#243d2a;
     --ember:#fb8c4a; --star:#fbbf24; }
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%}
-.font-display{font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+body{margin:0;color:var(--text);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+.font-display{font-family:"Kaisei Decol","Zen Maru Gothic","Hiragino Maru Gothic ProN",serif;letter-spacing:.02em}
+.font-logo{font-family:"Kaisei Decol","Zen Maru Gothic",serif;letter-spacing:.04em}
+.font-round{font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 a{color:var(--accent)}
 .wrap{max-width:48rem;margin:0 auto;padding:0 1rem}
-header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top)}
-h1.site{font-size:1.25rem;margin:.6rem 0 .1rem}
-p.site-sub{margin:0 0 .5rem;font-size:.75rem;color:var(--dim)}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem;background:var(--surface-alt);border-radius:var(--radius);padding:.25rem;margin:.5rem 0}
-.tabs button{padding:.5rem;border-radius:calc(var(--radius) - 4px);font-weight:700;font-size:.9rem}
-.tabs button[aria-selected="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+/* ---- Page background: forest gradient + topographic contours (スペース版 theme.css と同一) ---- */
+.forest-bg{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(255,248,210,.9) 0%, rgba(255,248,210,0) 55%),
+    radial-gradient(ellipse 70% 40% at 100% 0%, rgba(47,93,58,.14) 0%, rgba(47,93,58,0) 60%),
+    radial-gradient(ellipse 60% 35% at 0% 100%, rgba(47,93,58,.12) 0%, rgba(47,93,58,0) 55%),
+    linear-gradient(180deg, #eef0d2 0%, var(--bg) 28%, #e6edd6 62%, var(--bg) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Cg fill='none' stroke='%232f5d3a' stroke-opacity='0.09' stroke-width='1.3'%3E%3Cpath d='M-30 70 C40 30 90 110 160 65 C210 35 260 75 310 45'/%3E%3Cpath d='M-30 98 C40 58 90 138 160 93 C210 63 260 103 310 73'/%3E%3Cpath d='M-30 126 C40 86 90 166 160 121 C210 91 260 131 310 101'/%3E%3Cpath d='M-30 210 C50 175 100 245 170 205 C220 178 260 215 310 190'/%3E%3Cpath d='M-30 238 C50 203 100 273 170 233 C220 206 260 243 310 218'/%3E%3Ccircle cx='228' cy='150' r='26'/%3E%3Ccircle cx='228' cy='150' r='46'/%3E%3Ccircle cx='52' cy='168' r='18'/%3E%3Ccircle cx='52' cy='168' r='34'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:auto,auto,auto,auto,280px 280px;
+}
+@media (prefers-color-scheme: dark){
+  .forest-bg{
+    background-image:
+      radial-gradient(ellipse 90% 55% at 50% -10%, rgba(80,120,70,.28) 0%, rgba(80,120,70,0) 55%),
+      linear-gradient(180deg, #162416 0%, var(--bg) 30%, #142015 65%, var(--bg-deep) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Cg fill='none' stroke='%238fd49a' stroke-opacity='0.07' stroke-width='1.3'%3E%3Cpath d='M-30 70 C40 30 90 110 160 65 C210 35 260 75 310 45'/%3E%3Cpath d='M-30 98 C40 58 90 138 160 93 C210 63 260 103 310 73'/%3E%3Cpath d='M-30 126 C40 86 90 166 160 121 C210 91 260 131 310 101'/%3E%3Cpath d='M-30 210 C50 175 100 245 170 205 C220 178 260 215 310 190'/%3E%3Ccircle cx='228' cy='150' r='26'/%3E%3Ccircle cx='228' cy='150' r='46'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:auto,auto,280px 280px;
+  }
+}
+/* ---- Wooden sign board logo (スペース版 theme.css と同一) ---- */
+.ropes{display:flex;justify-content:center;gap:4rem}
+.rope{width:3px;height:18px;background:repeating-linear-gradient(45deg,#b99a67 0 3px,#8a6d42 3px 6px);border-radius:2px;opacity:.9}
+.wood-board{
+  position:relative;border-radius:22px;padding:1rem;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.055) 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(93deg, rgba(255,255,255,.045) 0 2px, transparent 2px 18px),
+    linear-gradient(175deg,#7d4f2a 0%,#6b4226 38%,#59371f 72%,#4a2c17 100%);
+  border:3px solid #3a2312;
+  box-shadow:inset 0 1px 0 rgba(255,235,190,.35), inset 0 -10px 22px rgba(0,0,0,.28), 0 10px 24px rgba(43,32,12,.28), 0 2px 0 rgba(58,35,18,.9);
+}
+@media (prefers-color-scheme: dark){
+  .wood-board{
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.12) 0 1px, transparent 1px 11px),
+      repeating-linear-gradient(93deg, rgba(255,255,255,.05) 0 2px, transparent 2px 18px),
+      linear-gradient(175deg,#5d3c20 0%,#4a2f18 45%,#3a2312 100%);
+    border-color:#241608;
+  }
+}
+.wood-board::before,.wood-board::after{
+  content:"";position:absolute;top:50%;width:11px;height:11px;margin-top:-6px;border-radius:999px;
+  background:radial-gradient(circle at 35% 30%, #e8c98a, #8a6535 58%, #4a3016);
+  box-shadow:inset 0 -1px 2px rgba(0,0,0,.55), 0 1px 1px rgba(255,240,200,.25);
+}
+.wood-board::before{left:10px}
+.wood-board::after{right:10px}
+.wood-inner{position:relative;z-index:1;display:flex;align-items:center;gap:1rem;padding:0 .75rem}
+.logo-mark{width:78px;height:78px;flex-shrink:0;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+@media(min-width:640px){.wood-board{padding:1.25rem 1.5rem}.wood-inner{gap:1.25rem}.logo-mark{width:92px;height:92px}}
+.logo-text{flex:1;min-width:0;text-align:center}
+@media(min-width:640px){.logo-text{text-align:left}}
+.logo-en{margin:0;font-size:10px;font-weight:700;letter-spacing:.28em;color:#ffd98a}
+@media(min-width:640px){.logo-en{font-size:11px}}
+h1.site-logo{margin:.25rem 0 0;font-size:34px;font-weight:700;line-height:1.05;color:#fff6da;text-shadow:0 2px 0 rgba(0,0,0,.45),0 4px 14px rgba(0,0,0,.35)}
+@media(min-width:640px){h1.site-logo{font-size:44px}}
+h1.site-logo .accent-word{color:#ffb35c}
+.logo-chips{margin:.4rem 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.3rem .5rem;font-size:11px;font-weight:700;color:#f3e2b8}
+@media(min-width:640px){.logo-chips{justify-content:flex-start;font-size:12px}}
+.lchip{border-radius:999px;background:rgba(0,0,0,.25);padding:.15rem .5rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.tagline{color:#e8d5a8;display:none}
+@media(min-width:640px){.tagline{display:inline}}
+.logo-side{display:none}
+@media(min-width:768px){.logo-side{display:flex;flex-shrink:0;flex-direction:column;align-items:center;gap:.25rem;color:#ffdf9e}}
+.logo-side .est{font-size:10px;letter-spacing:.2em}
+p.site-sub{margin:.6rem 0 0;font-size:.75rem;color:var(--dim);text-align:center}
+/* ---- Sticky tab/filter bar ---- */
+header.top{position:sticky;top:0;z-index:30;margin-top:1rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(247,239,219,.92);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(59,42,16,.08);padding-top:env(safe-area-inset-top)}
+@media (prefers-color-scheme: dark){header.top{background:rgba(22,36,22,.92)}}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem;background:color-mix(in srgb,var(--surface-alt) 80%,transparent);border:1px solid var(--border);border-radius:999px;padding:.25rem;margin:.6rem 0 .5rem}
+.tabs button{padding:.5rem;border-radius:999px;font-weight:700;font-size:.9rem;min-height:2rem}
+.tabs button[aria-selected="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(59,42,16,.18)}
 .filters{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:.75rem;margin-bottom:.75rem}
 .filters label{font-size:.8rem;font-weight:700;color:var(--dim);display:block;margin:.5rem 0 .25rem}
-.filters input[type="search"],.filters select{width:100%;padding:.55rem .6rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:1rem}
+.filters input[type="search"],.filters select{width:100%;padding:.55rem .6rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:1rem;min-height:2rem}
 .filters .checks{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.6rem}
 .filters .checks label{display:flex;align-items:center;gap:.35rem;font-size:.9rem;color:var(--text);margin:0;font-weight:600}
 .filters .row2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
@@ -41,17 +113,22 @@ p.site-sub{margin:0 0 .5rem;font-size:.75rem;color:var(--dim)}
 .filter-summary .open{font-size:.8rem;font-weight:700;color:var(--accent)}
 .close-filters{margin-top:.6rem;font-size:.8rem;font-weight:700;color:var(--accent)}
 main{padding-bottom:2.5rem}
-.card{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 1px 2px rgba(0,0,0,.06);overflow:hidden;padding:0}
+.card{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 1px 2px rgba(59,42,16,.07),0 6px 18px rgba(59,42,16,.06);overflow:hidden;padding:0}
 ol.rank,ul.master{list-style:none;margin:.5rem 0 0;padding:0;display:flex;flex-direction:column;gap:.5rem}
 ul.master{gap:.75rem}
+.photo-wrap{position:relative;display:block}
 .rank-photo{height:8rem;width:100%;object-fit:cover;display:block;background:var(--surface-alt)}
+.photo-wrap .rank-badge{position:absolute;left:.75rem;top:.75rem}
 .thumb{height:72px;width:104px;flex-shrink:0;border-radius:10px;object-fit:cover;background:var(--surface-alt)}
 .ph{height:8rem;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;background:linear-gradient(160deg,#a8c69f,#5d8a68);color:#fff;font-size:.8rem;font-weight:700}
 .ph.small{height:72px;width:104px;border-radius:10px;flex-shrink:0}
 .ph.detail{height:auto;aspect-ratio:16/9;width:100%;border-radius:var(--radius);font-size:.95rem}
 .ph svg{opacity:.9}
 .rank-body{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem}
-.rank-num{width:2.25rem;flex-shrink:0;padding-top:.25rem;text-align:center;font-size:1.25rem;font-weight:700}
+.rank-num{width:2.75rem;flex-shrink:0;padding-top:.15rem;text-align:center;display:flex;flex-direction:column;align-items:center}
+.rank-num .lab{font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--dim)}
+.rank-num .num{font-size:1.5rem;font-weight:700;line-height:1.05}
+.rank-num .tot{font-size:10px;font-weight:700;color:var(--dim)}
 .rank-name{font-size:1rem;font-weight:700;line-height:1.35;word-break:break-word}
 .meta{font-size:.75rem;color:var(--dim);margin-top:.15rem;display:flex;flex-wrap:wrap;gap:.3rem .5rem;align-items:center}
 .bath{font-weight:700;color:var(--accent)}
@@ -77,6 +154,14 @@ ul.master{gap:.75rem}
 .score-num{font-size:1.875rem;font-weight:700;line-height:1}
 .score-num.large{font-size:3rem}
 .score-tag{margin-top:.25rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);padding:.1rem .5rem;font-size:11px;font-weight:700}
+/* ---- Overall rank badge (スペース版 theme.css と同一) ---- */
+.rank-badge{display:inline-flex;align-items:center;gap:.3rem;border-radius:999px;background:linear-gradient(180deg,var(--accent-strong),var(--accent));color:#fff8e2;border:1px solid rgba(30,64,40,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 3px rgba(30,50,25,.25);font-weight:800;white-space:nowrap;padding:.25rem .625rem;font-size:.75rem;line-height:1.25}
+.rank-badge svg{width:.875rem;height:.875rem;flex-shrink:0}
+.rank-badge .tot{font-weight:700;opacity:.8;margin-left:.25rem}
+.rank-badge.sm{padding:.125rem .5rem;font-size:11px}
+.rank-badge.lg{padding:.375rem .875rem;font-size:.875rem}
+.rank-badge.lg svg{width:1rem;height:1rem}
+@media (prefers-color-scheme: dark){.rank-badge{color:#102116;background:linear-gradient(180deg,#a9e2b2,var(--accent));border-color:rgba(180,240,190,.4)}}
 .master-body{padding:1rem}
 .chip{display:inline-block;border:1px solid var(--border);background:var(--surface-alt);border-radius:999px;padding:.1rem .6rem;font-size:.75rem;font-weight:700}
 .chip.bath{background:var(--accent-soft);color:var(--accent);border:none}
@@ -93,15 +178,16 @@ ul.master{gap:.75rem}
 .pin circle{stroke:#fff;stroke-width:1.2}
 .pin.sel circle{stroke:var(--ember);stroke-width:2.5}
 .map-note{font-size:.8rem;color:var(--dim);margin:.5rem 0}
-.map-sel{margin-top:.75rem;display:flex;width:100%;align-items:center;gap:.75rem;background:var(--surface);border:1px solid var(--ember);border-radius:var(--radius);padding:.75rem 1rem;text-align:left;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.map-sel{margin-top:.75rem;display:flex;width:100%;align-items:center;gap:.75rem;background:var(--surface);border:1px solid var(--ember);border-radius:var(--radius);padding:.75rem 1rem;text-align:left;box-shadow:0 1px 3px rgba(59,42,16,.12)}
 .map-list{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-direction:column;gap:.5rem}
 .map-list button{display:flex;width:100%;align-items:center;gap:.75rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.6rem 1rem;text-align:left}
 .dot{width:1.75rem;height:1.75rem;border-radius:50%;color:#fff;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 /* detail */
-.detail{position:fixed;inset:0;z-index:50;overflow-y:auto;background:var(--bg)}
-.detail .bar{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:.75rem 0}
-.back-btn{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:.4rem .8rem;font-size:.9rem;font-weight:700}
-.detail h2{font-size:1.5rem;line-height:1.35;margin:1.2rem 0 0}
+.detail{position:fixed;inset:0;z-index:50;overflow-y:auto}
+.detail .bar{position:sticky;top:0;background:rgba(247,239,219,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:.75rem 0}
+@media (prefers-color-scheme: dark){.detail .bar{background:rgba(22,36,22,.92)}}
+.back-btn{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:.4rem .8rem;font-size:.9rem;font-weight:700}
+.detail h2{font-size:1.5rem;line-height:1.35;margin:.6rem 0 0}
 .detail-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);display:block;background:var(--surface-alt)}
 .photo-cap{margin-top:.4rem;font-size:.75rem;color:var(--dim)}
 .nap{display:inline-block;margin-top:.5rem;background:var(--surface-alt);border-radius:8px;padding:.25rem .5rem;font-size:.75rem;color:var(--dim)}
@@ -119,17 +205,34 @@ section.blk h3{font-size:1rem;margin:0 0 .5rem}
 .note-box p{margin:.25rem 0 0;font-size:.9rem;line-height:1.6}
 .btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
 .btn{display:inline-block;border-radius:var(--radius);padding:.5rem 1rem;font-size:.9rem;font-weight:700;text-decoration:none}
-.btn.primary{background:var(--accent);color:#fff}
+.btn.primary{background:var(--accent);color:#fff8e2}
+@media (prefers-color-scheme: dark){.btn.primary{color:#102116}}
 .btn.line{border:1px solid var(--accent);color:var(--accent)}
 footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.25rem 0 2.5rem;font-size:.78rem;color:var(--dim);line-height:1.7}
 .badge{display:inline-flex;align-items:center;vertical-align:middle}
 </style>
 </head>
-<body>
+<body class="forest-bg">
+<div class="wrap" style="padding-top:.5rem">
+  <div class="ropes" aria-hidden="true"><span class="rope"></span><span class="rope"></span></div>
+  <div class="wood-board">
+    <div class="wood-inner">
+      <svg class="logo-mark" viewBox="0 0 120 120" role="img" aria-label="キャンプ場マップのロゴマーク"><defs><clipPath id="camp-logo-clip"><circle cx="60" cy="60" r="54"/></clipPath></defs><circle cx="60" cy="60" r="56" fill="#fff6da" stroke="#2f2012" stroke-width="3"/><g clip-path="url(#camp-logo-clip)"><rect x="0" y="0" width="120" height="120" fill="#ffedb8"/><circle cx="88" cy="30" r="13" fill="#f5a623" stroke="#7a4a12" stroke-width="1.6"/><circle cx="88" cy="30" r="18" fill="none" stroke="#f5a623" stroke-width="1.4" stroke-dasharray="3 5" opacity=".7"/><path d="M-6 86 L44 30 L78 86 Z" fill="#2f5d3a"/><path d="M44 30 L54 44 L48 46 L44 41 L40 46 L34 43 Z" fill="#fffdf2"/><path d="M38 86 L76 44 L114 86 Z" fill="#477a4e"/><path d="M76 44 L84 55 L79 57 L76 53 L72 57 L68 54 Z" fill="#fffdf2"/><g fill="#1e4028"><path d="M16 62 L24 44 L32 62 L27 62 L34 76 L14 76 L21 62 Z"/><path d="M92 66 L99 52 L106 66 L102 66 L108 78 L90 78 L96 66 Z"/></g><rect x="22.6" y="74" width="2.8" height="7" rx="1" fill="#5b3a1e"/><rect x="97.6" y="76" width="2.8" height="6" rx="1" fill="#5b3a1e"/><path d="M0 84 Q30 78 60 84 T120 84 V120 H0 Z" fill="#5d8a4a"/><path d="M0 92 Q32 86 62 92 T120 92 V120 H0 Z" fill="#3e6b35"/><path d="M32 102 L60 72 L88 102 Z" fill="#e85d1f" stroke="#4a2410" stroke-width="2" stroke-linejoin="round"/><path d="M60 72 L71 102 H49 Z" fill="#fff3cf" stroke="#4a2410" stroke-width="1.8" stroke-linejoin="round"/><path d="M60 72 V102" stroke="#4a2410" stroke-width="1.4"/><circle cx="60" cy="88" r="2.2" fill="#e85d1f"/><g fill="#f5a623"><circle cx="26" cy="96" r="1.8"/><circle cx="94" cy="94" r="1.6"/><circle cx="98" cy="102" r="1.3"/></g></g><circle cx="60" cy="60" r="56" fill="none" stroke="#fff8e2" stroke-width="1.2" opacity=".55"/></svg>
+      <div class="logo-text">
+        <p class="logo-en font-round">CAMP&nbsp;SITE&nbsp;MAP</p>
+        <h1 class="site-logo font-logo">キャンプ場<span class="accent-word">マップ</span></h1>
+        <p class="logo-chips"><span class="lchip">関東甲信越 ＋ 静岡</span><span class="lchip" id="logo-total">全902件</span><span class="tagline">森と湖と、焚き火のそばへ。</span></p>
+      </div>
+      <div class="logo-side" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2 L19 14 H15.5 L21 22 H3 L8.5 14 H5 Z"/><rect x="11" y="20" width="2" height="3" fill="#3a2312"/></svg>
+        <span class="est font-display">EST. CAMP</span>
+      </div>
+    </div>
+  </div>
+  <p class="site-sub">口コミ4観点スコア・最安料金・写真で探せるキャンプ場マップ（静的版）</p>
+</div>
 <header class="top">
   <div class="wrap">
-    <h1 class="site font-display">キャンプ場マップ</h1>
-    <p class="site-sub">関東甲信越＋静岡 全902件｜口コミ4観点スコア（静的版）</p>
     <div class="tabs" role="tablist" aria-label="表示切り替え">
       <button type="button" role="tab" data-tab="ranking" aria-selected="true">ランキング</button>
       <button type="button" role="tab" data-tab="list" aria-selected="false">マスタ</button>
@@ -193,6 +296,20 @@ function starsHTML(value, big){
 function badgeHTML(){
   return '<span class="badge" role="img" aria-label="おすすめ"><svg viewBox="0 0 110 54" width="72" height="35" aria-hidden="true"><polygon points="55.0,0.0 66.0,5.1 78.9,2.7 85.9,9.4 98.0,10.2 99.6,17.2 108.6,21.0 104.5,27.0 108.6,33.0 99.6,36.8 98.0,43.8 85.9,44.6 78.9,51.3 66.0,48.9 55.0,54.0 44.0,48.9 31.1,51.3 24.1,44.6 12.0,43.8 10.4,36.8 1.4,33.0 5.5,27.0 1.4,21.0 10.4,17.2 12.0,10.2 24.1,9.4 31.1,2.7 44.0,5.1" fill="#e85d1f" stroke="#fff" stroke-width="2"/><text x="55" y="32" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">おすすめ！</text></svg></span>';
 }
+/* 総合順位：全件（絞り込みなし）をスペース版と同一の並び
+   （総合スコア降順 → Google評価降順 → id昇順）で固定算出する。
+   検索・絞り込みをしても順位は変わらない。 */
+function byScore(a,b){ return (b.scoreOverall ?? -1)-(a.scoreOverall ?? -1) || (b.googleRating ?? -1)-(a.googleRating ?? -1) || a.id-b.id; }
+const TOTAL = CAMPS.length;
+const GLOBAL_RANK = {};
+[...CAMPS].sort(byScore).forEach(function(c, i){ GLOBAL_RANK[c.id] = i + 1; });
+function rankBadgeHTML(c, size){
+  const rank = GLOBAL_RANK[c.id];
+  if(rank == null || TOTAL <= 0) return '';
+  return '<span class="rank-badge font-display'+(size ? " "+size : "")+'" role="img" aria-label="総合順位 '+rank+'位、全'+TOTAL+'件中">'
+    + '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14v2h3v4a5 5 0 0 1-5 5h-.42A6 6 0 0 1 13 17.92V20h4v2H7v-2h4v-2.08A6 6 0 0 1 7.42 14H7a5 5 0 0 1-5-5V5h3V3zm14 4v2a3 3 0 0 0 3-3V7h-3zM5 7H2v-.01A3 3 0 0 0 5 9V7z" opacity=".95"/></svg>'
+    + '<span>総合 '+rank+'位<span class="tot">/ '+TOTAL+'件</span></span></span>';
+}
 function placeholderHTML(cls){
   return '<div class="ph '+cls+'" aria-hidden="true"><svg width="44" height="30" viewBox="0 0 44 30" fill="none"><path d="M2 26 L16 8 L24 18 L30 11 L42 26 Z" fill="rgba(255,255,255,.85)"/><circle cx="35" cy="6" r="3.5" fill="rgba(255,255,255,.9)"/></svg><span>写真はありません</span></div>';
 }
@@ -213,7 +330,6 @@ const VP = [["空き具合","scoreCrowd"],["景色","scoreView"],["値段","scor
 function vpRows(c, big){
   return VP.map(function(v){ return '<span class="vp"><span class="lab">'+v[0]+'</span>'+starsHTML(c[v[1]], big)+'</span>'; }).join("");
 }
-function byScore(a,b){ return (b.scoreOverall ?? -1)-(a.scoreOverall ?? -1) || (b.googleRating ?? -1)-(a.googleRating ?? -1) || a.id-b.id; }
 function filtered(){
   const kw = state.kw.trim();
   const list = CAMPS.filter(function(c){
@@ -231,21 +347,24 @@ function filtered(){
 }
 function renderRanking(list){
   if(!list.length) return '<p class="empty">条件に合うキャンプ場がありません。</p>';
-  let html = '<div style="padding-top:1rem"><div style="display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem"><h2 class="font-display" style="font-size:1.25rem;margin:0">総合スコアランキング</h2><span style="font-size:.75rem;font-weight:600;color:var(--dim)">全'+list.length+'件</span></div><p style="margin:.25rem 0 0;font-size:.75rem;color:var(--dim);line-height:1.6">口コミの総合スコア順です。料金・Google評価などの詳細はマスタと詳細ページにあります。</p>';
+  let html = '<div style="padding-top:1rem"><div style="display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem"><h2 class="font-display" style="font-size:1.25rem;margin:0">総合スコアランキング</h2><span style="font-size:.75rem;font-weight:600;color:var(--dim)">'+list.length+'件を表示 / 全'+TOTAL+'件</span></div><p style="margin:.25rem 0 0;font-size:.75rem;color:var(--dim);line-height:1.6">口コミの総合スコア順です。各カードの順位は絞り込みに関係なく全体順位（総合 ○位 / '+TOTAL+'件）で固定表示しています。料金・Google評価などの詳細はマスタと詳細ページにあります。</p>';
+  const bandCounts = {};
+  list.forEach(function(c){ const b = c.scoreOverall==null ? -1 : Math.floor(c.scoreOverall/10)*10; bandCounts[b] = (bandCounts[b]||0)+1; });
   let band = null;
-  list.forEach(function(c, i){
+  list.forEach(function(c){
     const b = c.scoreOverall==null ? -1 : Math.floor(c.scoreOverall/10)*10;
-    if(b!==band){ if(band!==null) html += '</ol></section>'; band = b;
-      html += '<section><h3 class="band-head">'+(b>=0 ? b+'点台' : '未評価')+'<span class="n"></span></h3><ol class="rank">'; }
-    html += '<li><button type="button" class="card" data-open="'+c.id+'" aria-label="第'+(i+1)+'位 '+esc(c.name)+'の詳細を開く">'
-      + photoHTML(c, "rank-photo")
-      + '<span class="rank-body"><span class="rank-num font-display" style="color:'+bandColor(c.scoreOverall)+'">'+(i+1)+'</span>'
+    if(b!==band){ if(band!==null){ html += '</ol></section>'; } band = b;
+      html += '<section><h3 class="band-head">'+(b>=0 ? b+'点台' : '未評価')+'<span class="n">'+bandCounts[b]+'件</span></h3><ol class="rank">'; }
+    const rank = GLOBAL_RANK[c.id];
+    html += '<li><button type="button" class="card" data-open="'+c.id+'" aria-label="総合'+rank+'位 '+esc(c.name)+'の詳細を開く">'
+      + '<span class="photo-wrap">' + photoHTML(c, "rank-photo") + rankBadgeHTML(c) + '</span>'
+      + '<span class="rank-body"><span class="rank-num"><span class="lab">総合</span><span class="num font-display" style="color:'+bandColor(c.scoreOverall)+'">'+rank+'</span><span class="tot">/ '+TOTAL+'件</span></span>'
       + '<span style="flex:1;min-width:0"><span class="rank-name font-display">'+esc(c.name)+'</span>'
       + '<span class="meta"><span>'+esc(c.pref)+'・'+esc(c.area)+'</span>'+(c.recommended ? badgeHTML() : '')+(c.hasBath ? '<span class="bath">サウナ・風呂あり</span>' : '')+'</span>'
       + '<span class="stars-grid">'+vpRows(c, false)+'</span></span>'
       + '<span class="fee-box"><span class="lab">最安</span>'+bigFee(c)+'</span></span></button></li>';
   });
-  if(band!==null) html += '</ol></section>';
+  if(band!==null){ html += '</ol></section>'; }
   return html + '</div>';
 }
 function renderList(list){
@@ -256,7 +375,7 @@ function renderList(list){
       + '<span style="display:flex;align-items:flex-start;gap:.75rem">'
       + (PHOTOS[c.id] ? '<img class="thumb" src="'+esc(PHOTOS[c.id])+'" alt="'+esc(c.name)+'の写真" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=window.__ph(\'ph small\')">' : placeholderHTML("ph small"))
       + '<span style="flex:1;min-width:0;word-break:break-word" class="rank-name font-display" >'+esc(c.name)+'</span>' + scoreBlock(c,false) + '</span>'
-      + '<span class="meta" style="margin-top:.6rem"><span class="chip">'+esc(c.pref)+'</span>'+(c.recommended ? badgeHTML() : '')+'<span>'+esc(c.area)+'</span>'
+      + '<span class="meta" style="margin-top:.6rem"><span class="chip">'+esc(c.pref)+'</span>'+rankBadgeHTML(c, "sm")+(c.recommended ? badgeHTML() : '')+'<span>'+esc(c.area)+'</span>'
       + (c.hasBath ? '<span class="chip bath">サウナ・風呂あり</span>' : '')
       + ((c.season||"").includes("通年") ? '<span class="chip">通年営業</span>' : '') + '</span>'
       + '<span class="fee-line" style="display:block"><b>料金　</b>'+esc(c.fee)+'</span>'
@@ -273,10 +392,10 @@ function renderMap(list){
   if(pinned.length){
     const lats = pinned.map(c=>c.lat), lngs = pinned.map(c=>c.lng);
     const minLa=Math.min.apply(null,lats), maxLa=Math.max.apply(null,lats), minLn=Math.min.apply(null,lngs), maxLn=Math.max.apply(null,lngs);
-    const W=800, H=640, pad=30, kx=Math.cos(35.8*Math.PI/180);
+    const W=800, H=640, pad=30;
     const sx=v=> pad + (v-minLn)/((maxLn-minLn)||1) * (W-2*pad);
     const sy=v=> H-pad - (v-minLa)/((maxLa-minLa)||1) * (H-2*pad);
-    html += '<div class="map-box"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="キャンプ場の位置（概略プロット）"><rect width="'+W+'" height="'+H+'" fill="#dcebd6" rx="10"/>';
+    html += '<div class="map-box"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="キャンプ場の位置（概略プロット）"><rect width="'+W+'" height="'+H+'" fill="#e2ecd4" rx="10"/>';
     pinned.forEach(function(c){
       html += '<g class="pin'+(state.mapSel===c.id?" sel":"")+'" data-pin="'+c.id+'" transform="translate('+sx(c.lng).toFixed(1)+','+sy(c.lat).toFixed(1)+')"><circle r="6" fill="'+bandColor(c.scoreOverall)+'"/><title>'+esc(c.name)+'</title></g>';
     });
@@ -288,12 +407,12 @@ function renderMap(list){
   if(sel){
     html += '<button type="button" class="map-sel" data-open="'+sel.id+'">'
       + (PHOTOS[sel.id] ? '<img class="thumb" style="height:56px;width:80px" src="'+esc(PHOTOS[sel.id])+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=window.__ph(\'ph small\')">' : placeholderHTML("ph small"))
-      + '<span style="flex:1;min-width:0"><span class="rank-name font-display" style="display:block">'+esc(sel.name)+'</span><span class="meta">'+esc(sel.pref)+'・'+esc(sel.area)+'／'+esc(sel.fee)+'</span></span>'
+      + '<span style="flex:1;min-width:0"><span class="rank-name font-display" style="display:block">'+esc(sel.name)+'</span><span class="meta">'+esc(sel.pref)+'・'+esc(sel.area)+'／'+esc(sel.fee)+'</span><span style="display:block;margin-top:.3rem">'+rankBadgeHTML(sel, "sm")+'</span></span>'
       + (sel.recommended ? badgeHTML() : '') + scoreBlock(sel,false) + '</button>';
   }
   html += '<ul class="map-list">';
   pinned.forEach(function(c){
-    html += '<li><button type="button" data-open="'+c.id+'"><span class="dot" style="background:'+bandColor(c.scoreOverall)+'">'+(c.scoreOverall ?? "—")+'</span><span style="flex:1;min-width:0" class="rank-name font-display">'+esc(c.name)+'</span><span style="font-size:.75rem;color:var(--dim)">'+esc(c.pref)+'・'+esc(c.area)+'</span></button></li>';
+    html += '<li><button type="button" data-open="'+c.id+'"><span class="dot" style="background:'+bandColor(c.scoreOverall)+'">'+(c.scoreOverall ?? "—")+'</span><span style="flex:1;min-width:0"><span class="rank-name font-display" style="display:block">'+esc(c.name)+'</span><span style="display:block;margin-top:.3rem">'+rankBadgeHTML(c, "sm")+'</span></span><span style="font-size:.75rem;color:var(--dim)">'+esc(c.pref)+'・'+esc(c.area)+'</span></button></li>';
   });
   html += '</ul></div>';
   return html;
@@ -321,9 +440,9 @@ function openDetail(id){
   if(!c) return;
   const root = document.getElementById("detail-root");
   const cats = [["空き具合・予約の取りやすさ",c.scoreCrowd],["景色の良さ",c.scoreView],["値段（安さ）",c.scoreCost],["施設の充実度",c.scoreFacility]];
-  root.innerHTML = '<div class="detail" role="dialog" aria-modal="true" aria-label="'+esc(c.name)+'の詳細"><div class="wrap" style="padding-bottom:3rem">'
+  root.innerHTML = '<div class="detail forest-bg" role="dialog" aria-modal="true" aria-label="'+esc(c.name)+'の詳細"><div class="wrap" style="padding-bottom:3rem">'
     + '<div class="bar"><button type="button" class="back-btn" id="detail-back">← 戻る</button></div>'
-    + '<div style="display:flex;align-items:flex-start;gap:1rem"><div style="flex:1;min-width:0"><h2 class="font-display">'+esc(c.name)+'</h2>'
+    + '<div style="display:flex;align-items:flex-start;gap:1rem;padding-top:1.2rem"><div style="flex:1;min-width:0"><div>'+rankBadgeHTML(c, "lg")+'</div><h2 class="font-display">'+esc(c.name)+'</h2>'
     + (c.recommended ? '<p style="margin:.5rem 0 0">'+badgeHTML()+'</p>' : '')
     + '<p style="margin:.25rem 0 0;font-size:.9rem;color:var(--dim)">'+esc(c.pref)+'・'+esc(c.area)+'</p><p style="margin:0;font-size:.9rem;color:var(--dim)">'+esc(c.addr)+'</p>'
     + (c.napStatus ? '<span class="nap">'+esc(c.napStatus)+'</span>' : '')
@@ -352,6 +471,7 @@ function openDetail(id){
   window.scrollTo(0,0);
 }
 /* filters wiring */
+document.getElementById("logo-total").textContent = "全"+TOTAL+"件";
 const prefSel = document.getElementById("pref");
 PREF_ORDER.filter(p => CAMPS.some(c=>c.pref===p)).forEach(function(p){ const o=document.createElement("option"); o.value=p; o.textContent=p; prefSel.appendChild(o); });
 function setFiltersOpen(open){
