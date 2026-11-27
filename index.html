@@ -295,6 +295,59 @@ const state = { tab:"ranking", kw:"", pref:"", sort:"score", bath:false, year:fa
 
 function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function bandColor(score){ if(score==null) return "#8a8a7a"; if(score>=90) return "#b98a1c"; if(score>=85) return "#1e6b3a"; if(score>=80) return "#4c9950"; if(score>=75) return "#7d9b3a"; if(score>=70) return "#a3914a"; return "#8a8a7a"; }
+/* 施設名の改行ルール（スペース版 splitCampName と同一実装。2026-11-28 ユーザー承認サンプル準拠）：
+   1. 括弧（…）／(...) がある名前は、長さによらず括弧の手前で2行に分割。
+   2. 長い名前（表示幅が maxUnits 超）は、スペース・「」『』の手前・区切り記号（／ 〜 ～ ＆ &）の直後・
+      施設語句（キャンプフィールド／キャンプヴィレッジ／キャンプ場 等）の手前などキリの良い位置で
+      最もバランスの取れる候補を選んで2行に分割（単語の途中では切らない）。最大2行。
+   3. 短い名前は1行のまま。フォントサイズは縮小しない。
+   自然な区切りが無い長名は1行のまま返し、従来の CSS 折り返し（word-break）にフォールバックする。
+   maxUnits はスペース版の各表示箇所と同一：ランキング／マスタ／地図選択カード=14、地図リスト=16、詳細=18。 */
+function nameWidth(s){ let w=0; for(const ch of String(s)){ const cp=ch.codePointAt(0) ?? 0; w += (cp<0x100 || (cp>=0xff61 && cp<=0xff9f)) ? 0.55 : 1; } return w; }
+const NAME_BREAK_PHRASES = ["オートキャンプ場","キャンプフィールド","キャンプヴィレッジ","キャンプグラウンド","キャンピンググラウンド","キャンピングパーク","キャンプパーク","キャンプ場","キャンプサイト","キャンプベース","テントサイト","野外活動センター","青少年キャンプセンター","キャンプセンター","グランピング","ヴィレッジ","ファミリー","フォレスト","自然の家","キャンプ"];
+function splitCampName(name, maxUnits){
+  if(maxUnits == null) maxUnits = 14;
+  const trimmed = String(name ?? "").trim();
+  const bIdx = trimmed.search(/[（(]/);
+  if(bIdx >= 1){
+    const head = trimmed.slice(0, bIdx).replace(/[\s　]+$/, "");
+    const tail = trimmed.slice(bIdx);
+    if(head && tail) return [head, tail];
+  }
+  if(nameWidth(trimmed) <= maxUnits) return [trimmed];
+  const candidates = [];
+  for(let i=1; i<trimmed.length; i++){
+    const ch = trimmed.charAt(i);
+    if(ch === " " || ch === "　"){ candidates.push({index:i, drop:1, penalty:0}); }
+    else if(ch === "「" || ch === "『"){ candidates.push({index:i, drop:0, penalty:0}); }
+    else if(ch === "／" || ch === "〜" || ch === "～" || ch === "＆" || ch === "&"){ candidates.push({index:i+1, drop:0, penalty:0}); }
+    else if(ch === "・"){ candidates.push({index:i+1, drop:0, penalty:8}); }
+  }
+  for(const phrase of NAME_BREAK_PHRASES){
+    let from = 1;
+    for(;;){
+      const idx = trimmed.indexOf(phrase, from);
+      if(idx === -1) break;
+      from = idx + 1;
+      if(phrase === "キャンプ場" && trimmed.slice(Math.max(0, idx-3), idx) === "オート") continue;
+      candidates.push({index:idx, drop:0, penalty:6});
+    }
+  }
+  let best = null;
+  for(const cand of candidates){
+    const head = trimmed.slice(0, cand.index).replace(/[\s　]+$/, "");
+    const tail = trimmed.slice(cand.index + cand.drop).replace(/^[\s　]+/, "");
+    if(!head || !tail) continue;
+    const hw = nameWidth(head), tw = nameWidth(tail);
+    if(hw < 4 || tw < 3) continue;
+    const score = Math.abs(hw - tw) + cand.penalty;
+    if(!best || score < best.score) best = {lines:[head, tail], score:score};
+  }
+  return best ? best.lines : [trimmed];
+}
+function campNameHTML(name, maxUnits){
+  return splitCampName(name, maxUnits).map(function(line){ return '<span style="display:block">' + esc(line) + '</span>'; }).join("");
+}
 function starsHTML(value, big){
   if(value==null) return '<span class="unrated">未評価</span>';
   const pct = Math.max(0, Math.min(100, value/5*100));
@@ -365,7 +418,7 @@ function renderRanking(list){
     html += '<li><button type="button" class="card" data-open="'+c.id+'" aria-label="表示順'+seq+'番目（総合'+rank+'位） '+esc(c.name)+'の詳細を開く">'
       + '<span class="photo-wrap">' + photoHTML(c, "rank-photo") + rankBadgeHTML(c) + '</span>'
       + '<span class="rank-body"><span class="rank-num"><span class="lab">表示順</span><span class="num font-display" style="color:var(--text)">'+seq+'</span><span class="tot">/ '+list.length+'件</span></span>'
-      + '<span style="flex:1;min-width:0"><span class="rank-name font-display">'+esc(c.name)+'</span>'
+      + '<span style="flex:1;min-width:0"><span class="rank-name font-display">'+campNameHTML(c.name)+'</span>'
       + '<span class="meta"><span>'+esc(c.pref)+'・'+esc(c.area)+'</span>'+(c.recommended ? badgeHTML() : '')+(c.hasBath ? '<span class="bath">サウナ・風呂あり</span>' : '')+'</span>'
       + '<span class="stars-grid">'+vpRows(c, false)+'</span></span>'
       + '<span class="fee-box"><span class="lab">最安</span>'+bigFee(c)+'</span></span></button></li>';
@@ -379,7 +432,7 @@ function renderList(list){
     html += '<li><button type="button" class="card" data-open="'+c.id+'" aria-label="'+esc(c.name)+'の詳細を開く"><span class="master-body" style="display:block">'
       + '<span style="display:flex;align-items:flex-start;gap:.75rem">'
       + (PHOTOS[c.id] ? '<img class="thumb" src="'+esc(PHOTOS[c.id])+'" alt="'+esc(c.name)+'の写真" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=window.__ph(\'ph small\')">' : placeholderHTML("ph small"))
-      + '<span style="flex:1;min-width:0;word-break:break-word" class="rank-name font-display" >'+esc(c.name)+'</span>' + scoreBlock(c,false) + '</span>'
+      + '<span style="flex:1;min-width:0;word-break:break-word" class="rank-name font-display" >'+campNameHTML(c.name)+'</span>' + scoreBlock(c,false) + '</span>'
       + '<span class="meta" style="margin-top:.6rem"><span class="chip">'+esc(c.pref)+'</span>'+rankBadgeHTML(c, "sm")+(c.recommended ? badgeHTML() : '')+'<span>'+esc(c.area)+'</span>'
       + (c.hasBath ? '<span class="chip bath">サウナ・風呂あり</span>' : '')
       + ((c.season||"").includes("通年") ? '<span class="chip">通年営業</span>' : '') + '</span>'
@@ -412,12 +465,12 @@ function renderMap(list){
   if(sel){
     html += '<button type="button" class="map-sel" data-open="'+sel.id+'">'
       + (PHOTOS[sel.id] ? '<img class="thumb" style="height:56px;width:80px" src="'+esc(PHOTOS[sel.id])+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=window.__ph(\'ph small\')">' : placeholderHTML("ph small"))
-      + '<span style="flex:1;min-width:0"><span class="rank-name font-display" style="display:block">'+esc(sel.name)+'</span><span class="meta">'+esc(sel.pref)+'・'+esc(sel.area)+'／'+esc(sel.fee)+'</span><span style="display:block;margin-top:.3rem">'+rankBadgeHTML(sel, "sm")+'</span></span>'
+      + '<span style="flex:1;min-width:0"><span class="rank-name font-display" style="display:block">'+campNameHTML(sel.name)+'</span><span class="meta">'+esc(sel.pref)+'・'+esc(sel.area)+'／'+esc(sel.fee)+'</span><span style="display:block;margin-top:.3rem">'+rankBadgeHTML(sel, "sm")+'</span></span>'
       + (sel.recommended ? badgeHTML() : '') + scoreBlock(sel,false) + '</button>';
   }
   html += '<ul class="map-list">';
   pinned.forEach(function(c){
-    html += '<li><button type="button" data-open="'+c.id+'"><span class="dot" style="background:'+bandColor(c.scoreOverall)+'">'+(c.scoreOverall ?? "—")+'</span><span style="flex:1;min-width:0"><span class="rank-name font-display" style="display:block">'+esc(c.name)+'</span><span style="display:block;margin-top:.3rem">'+rankBadgeHTML(c, "sm")+'</span></span><span style="font-size:.75rem;color:var(--dim)">'+esc(c.pref)+'・'+esc(c.area)+'</span></button></li>';
+    html += '<li><button type="button" data-open="'+c.id+'"><span class="dot" style="background:'+bandColor(c.scoreOverall)+'">'+(c.scoreOverall ?? "—")+'</span><span style="flex:1;min-width:0"><span class="rank-name font-display" style="display:block">'+campNameHTML(c.name, 16)+'</span><span style="display:block;margin-top:.3rem">'+rankBadgeHTML(c, "sm")+'</span></span><span style="font-size:.75rem;color:var(--dim)">'+esc(c.pref)+'・'+esc(c.area)+'</span></button></li>';
   });
   html += '</ul></div>';
   return html;
@@ -447,7 +500,7 @@ function openDetail(id){
   const cats = [["空き具合・予約の取りやすさ",c.scoreCrowd],["景色の良さ",c.scoreView],["値段（安さ）",c.scoreCost],["施設の充実度",c.scoreFacility]];
   root.innerHTML = '<div class="detail forest-bg" role="dialog" aria-modal="true" aria-label="'+esc(c.name)+'の詳細"><div class="wrap" style="padding-bottom:3rem">'
     + '<div class="bar"><button type="button" class="back-btn" id="detail-back">← 戻る</button></div>'
-    + '<div style="display:flex;align-items:flex-start;gap:1rem;padding-top:1.2rem"><div style="flex:1;min-width:0"><div>'+rankBadgeHTML(c, "lg")+'</div><h2 class="font-display">'+esc(c.name)+'</h2>'
+    + '<div style="display:flex;align-items:flex-start;gap:1rem;padding-top:1.2rem"><div style="flex:1;min-width:0"><div>'+rankBadgeHTML(c, "lg")+'</div><h2 class="font-display">'+campNameHTML(c.name, 18)+'</h2>'
     + (c.recommended ? '<p style="margin:.5rem 0 0">'+badgeHTML()+'</p>' : '')
     + '<p style="margin:.25rem 0 0;font-size:.9rem;color:var(--dim)">'+esc(c.pref)+'・'+esc(c.area)+'</p><p style="margin:0;font-size:.9rem;color:var(--dim)">'+esc(c.addr)+'</p>'
     + (c.napStatus ? '<span class="nap">'+esc(c.napStatus)+'</span>' : '')
