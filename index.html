@@ -170,7 +170,20 @@ section.blk h3{font-size:1rem;margin:0 0 .5rem}
 .info-box{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:.75rem 1rem;font-size:.9rem;line-height:1.6;display:flex;flex-direction:column;gap:.75rem}
 .info-box dt{font-weight:700;color:var(--dim)}
 .info-box dd{margin:0}
-.note-box{margin-top:.75rem;background:var(--surface-alt);border-radius:var(--radius);padding:.75rem 1rem}
+/* おすすめポイント（スペース版と同一：チェック付き箇条書き。項目のない施設は欄自体を出さない） */
+.points-box{list-style:none;margin:0;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:.75rem 1rem;display:flex;flex-direction:column;gap:.5rem}
+.points-box li{display:flex;align-items:flex-start;gap:.5rem;font-size:.9rem;line-height:1.6}
+.points-box li svg{margin-top:.2rem;flex-shrink:0;color:var(--accent)}
+/* 採点根拠プルダウン（スペース版と同一：初期状態は閉、見出しボタンで開く） */
+.note-fold{margin-top:.75rem;background:var(--surface-alt);border-radius:var(--radius);overflow:hidden}
+.note-fold summary{display:flex;align-items:center;justify-content:space-between;gap:.5rem;list-style:none;cursor:pointer;padding:.6rem 1rem}
+.note-fold summary::-webkit-details-marker{display:none}
+.note-fold summary .t{font-size:.75rem;font-weight:700;color:var(--dim)}
+.note-fold summary .toggle{font-size:.75rem;font-weight:700;color:var(--dim);white-space:nowrap}
+.note-fold summary .toggle .close{display:none}
+.note-fold[open ] summary .toggle .open{display:none}
+.note-fold[open ] summary .toggle .close{display:inline}
+.note-fold p{margin:0;border-top:1px solid var(--border);padding:.75rem 1rem;font-size:.9rem;line-height:1.6}
 /* ---- Scoring guide (スペース版 ScoringGuide と同一文言・初期状態は閉) ---- */
 .scoring-guide{max-width:48rem;margin:.75rem auto 0;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
 .scoring-guide summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;list-style:none;cursor:pointer;padding:.7rem .9rem;font-weight:700;font-size:.92rem;font-family:"Kaisei Decol","Zen Kaku Gothic New",sans-serif}
@@ -182,8 +195,6 @@ section.blk h3{font-size:1rem;margin:0 0 .5rem}
 .scoring-guide .guide-body{border-top:1px solid var(--border);padding:.75rem .9rem .9rem;font-size:.9rem;line-height:1.7}
 .scoring-guide .guide-body ol{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.5rem}
 .scoring-guide .guide-body .fn{margin:.6rem 0 0;font-size:.78rem;color:var(--dim);line-height:1.6}
-.note-box .t{font-size:.75rem;font-weight:700;color:var(--dim)}
-.note-box p{margin:.25rem 0 0;font-size:.9rem;line-height:1.6}
 .btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
 .btn{display:inline-block;border-radius:var(--radius);padding:.5rem 1rem;font-size:.9rem;font-weight:700;text-decoration:none}
 .btn.primary{background:var(--accent);color:#fff8e2}
@@ -286,10 +297,12 @@ footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.25rem 0 2.5r
 <div id="detail-root"></div>
 <script src="data.js"></script>
 <script src="photos.js"></script>
+<script src="points.js"></script>
 <script>
 "use strict";
 const CAMPS = window.CAMPS || [];
 const PHOTOS = window.CAMP_PHOTOS || {};
+const POINTS = window.CAMP_POINTS || {};
 const PREF_ORDER = ["東京都","神奈川県","千葉県","埼玉県","茨城県","栃木県","群馬県","長野県","山梨県","静岡県","新潟県"];
 const state = { tab:"ranking", kw:"", pref:"", sort:"score", bath:false, year:false, filtersOpen:true, mapSel:null };
 
@@ -538,6 +551,12 @@ function openDetail(id){
   if(!c) return;
   const root = document.getElementById("detail-root");
   const cats = [["空き具合・予約の取りやすさ",c.scoreCrowd],["景色の良さ",c.scoreView],["値段（安さ）",c.scoreCost],["施設の充実度",c.scoreFacility]];
+  const pts = POINTS[c.id] || [];
+  const pointsHTML = pts.length
+    ? '<section class="blk" aria-label="おすすめポイント"><h3 class="font-display">おすすめポイント</h3><ul class="points-box">'
+      + pts.map(function(p){ return '<li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>'+esc(p)+'</span></li>'; }).join("")
+      + '</ul></section>'
+    : '';
   root.innerHTML = '<div class="detail forest-bg" role="dialog" aria-modal="true" aria-label="'+esc(c.name)+'の詳細"><div class="wrap" style="padding-bottom:3rem">'
     + '<div class="bar"><button type="button" class="back-btn" id="detail-back">← 戻る</button></div>'
     + '<div style="display:flex;align-items:flex-start;gap:1rem;padding-top:1.2rem"><div style="flex:1;min-width:0"><div>'+rankBadgeHTML(c, "lg")+'</div><h2 class="font-display">'+campNameHTML(c.name, 18)+'</h2>'
@@ -548,10 +567,11 @@ function openDetail(id){
     + '<section class="blk" aria-label="写真">'
     + (PHOTOS[c.id] ? '<img class="detail-photo" src="'+esc(PHOTOS[c.id])+'" alt="'+esc(c.name)+'の写真" referrerpolicy="no-referrer" onerror="this.outerHTML=window.__ph(\'ph detail\')">' : placeholderHTML("ph detail"))
     + '<p class="photo-cap">'+(PHOTOS[c.id] ? '公式サイト等の写真（掲載元URLを参照して表示しています）' : '写真はまだありません（イメージ表示）')+'</p></section>'
+    + pointsHTML
     + '<section class="blk" aria-label="観点別スコア"><h3 class="font-display">口コミスコア（観点別）</h3><div class="dl-box">'
     + cats.map(function(v){ return '<div class="row"><dt>'+v[0]+'</dt><dd>'+starsHTML(v[1], true)+'</dd></div>'; }).join("")
     + '</div>'
-    + (c.scoreNote ? '<div class="note-box"><p class="t">採点根拠</p><p>'+esc(c.scoreNote)+'</p></div>' : '')
+    + (c.scoreNote ? '<details class="note-fold"><summary><span class="t">採点根拠</span><span class="toggle"><span class="open">開く ▼</span><span class="close">閉じる ▲</span></span></summary><p>'+esc(c.scoreNote)+'</p></details>' : '')
     + '<p style="margin-top:.5rem;font-size:.9rem;color:var(--dim)">Google評価：'+esc(c.googleText || "不明")+'</p></section>'
     + '<section class="blk" aria-label="施設情報"><h3 class="font-display">施設情報</h3><div class="info-box">'
     + '<div><dt>サイト種別</dt><dd>'+esc(c.type)+'</dd></div>'
