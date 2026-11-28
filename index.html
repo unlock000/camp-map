@@ -47,31 +47,20 @@ a{color:var(--accent)}
     background-size:auto,auto,280px 280px;
   }
 }
-/* ---- Header: original hanging wooden sign board (スペース版 CampLogo / theme.css と同一) ---- */
-/* フォント統一（スペース版と同一）：ヘッダーのタイトル・英字は .font-sign、見出し系（.font-display＝施設名・見出し・順位バッジ・スコア数字・料金表示）／タブ／スコアタグ／地図リストのスコア丸／採点基準の見出しも Kaisei Decol 系スタック。本文は Zen Kaku Gothic New */
-/* 施設名の視認性（スペース版と同一）：フォントは Kaisei Decol のまま、施設名は全表示箇所で最太ウェイト800。サイズはカード（ランキング／地図カード／地図リスト）16px、マスタ20px、詳細見出し24px */
-header.site-head{margin:0 auto;width:100%;max-width:48rem;padding:.25rem 1rem 0}
-.ropes{position:relative;z-index:10;margin:0 16% -.25rem;display:flex;justify-content:space-between}
-.rope{display:block;width:9px;height:1.75rem;border-radius:999px;background:repeating-linear-gradient(45deg,#b98d54 0 5px,#8a6535 5px 10px);box-shadow:inset 0 0 3px rgba(40,22,6,.55),0 1px 2px rgba(40,22,6,.3)}
-.wood-board{position:relative;border-radius:26px;border:3px solid #38200e;background:repeating-linear-gradient(90deg,rgba(30,16,4,.16) 0 2px,transparent 2px 52px),repeating-linear-gradient(0deg,rgba(255,220,170,.035) 0 3px,transparent 3px 9px),linear-gradient(180deg,#7d4c27 0%,#6f421f 42%,#5d3517 72%,#4c2a10 100%);box-shadow:inset 0 2px 0 rgba(255,226,180,.35),inset 0 -10px 22px rgba(20,10,2,.45),inset 0 0 0 5px rgba(46,25,8,.35),0 14px 30px rgba(59,42,16,.35),0 3px 8px rgba(59,42,16,.3);padding:1.25rem 1.5rem}
-@media(min-width:640px){.wood-board{padding:1.5rem 2rem}}
-.wood-inner{display:flex;align-items:center;gap:1rem}
-@media(min-width:640px){.wood-inner{gap:1.5rem}}
-.logo-emblem{width:33%;max-width:148px;flex-shrink:0}
-.logo-emblem svg{display:block;width:100%;height:auto}
-.logo-text{min-width:0;flex:1;text-align:center}
-.logo-en{margin:0;font-size:11px;font-weight:800;letter-spacing:.42em;color:#eec987}
-.site-logo{margin:.375rem 0 0;font-weight:800;line-height:1.12;text-shadow:0 2px 0 rgba(40,20,4,.45),0 3px 7px rgba(40,20,4,.35)}
-.site-logo span{display:block;font-size:2.25rem;line-height:2.5rem}
-.site-logo .cream{color:#fdf3dd}.site-logo .ember{color:#f6a04d}
-@media(min-width:640px){.site-logo span{font-size:3rem;line-height:1}}
-.logo-chips{margin-top:.75rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem}
-.logo-chip{border-radius:999px;border:1px solid rgba(243,221,174,.7);background:rgba(0,0,0,.2);padding:.25rem .75rem;font-size:.75rem;line-height:1rem;font-weight:700;color:#fbeed3}
+/* ---- Header: ロゴ画像（スペース版と同一） ---- */
+/* ロゴは透過PNG（assets/campmap-logo.png、タイトル文字は Kaisei Decol）を幅最大380pxで中央表示し、「全902件」チップはロゴの下に残置。配色は緑系 */
+/* フォント統一（スペース版と同一）：見出し系（.font-display＝施設名・見出し・順位バッジ・スコア数字・料金表示）／タブ／スコアタグ／採点基準の見出しは Kaisei Decol 系スタック。本文は Zen Kaku Gothic New */
+/* 施設名の視認性（スペース版と同一）：フォントは Kaisei Decol のまま、施設名は全表示箇所で最太ウェイト800。サイズはマスタ20px、詳細見出し24px、ランキングカードは名前ごとの自動サイズ調整（12〜20px） */
+header.site-head{margin:0 auto;width:100%;max-width:48rem;padding:1rem 1rem 0;text-align:center}
+.site-logo-wrap{margin:0}
+.site-logo-img{display:block;margin:0 auto;width:100%;max-width:380px;height:auto}
+.logo-chips{margin-top:.6rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem}
+.logo-chip{border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);padding:.25rem .75rem;font-size:.75rem;line-height:1rem;font-weight:700;color:var(--accent-strong)}
 p.site-sub{margin:.6rem 0 0;font-size:.75rem;color:var(--dim);text-align:center}
 /* ---- Sticky tab/filter bar ---- */
 header.top{position:sticky;top:0;z-index:30;margin-top:1rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(247,239,219,.92);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(59,42,16,.08);padding-top:env(safe-area-inset-top)}
 @media (prefers-color-scheme: dark){header.top{background:rgba(22,36,22,.92)}}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem;background:color-mix(in srgb,var(--surface-alt) 80%,transparent);border:1px solid var(--border);border-radius:999px;padding:.25rem;margin:.6rem 0 .5rem}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:.25rem;background:color-mix(in srgb,var(--surface-alt) 80%,transparent);border:1px solid var(--border);border-radius:999px;padding:.25rem;margin:.6rem 0 .5rem}
 .tabs button{padding:.5rem;border-radius:999px;font-weight:700;font-size:.9rem;min-height:2rem;font-family:"Kaisei Decol","Zen Kaku Gothic New",sans-serif}
 .tabs button[aria-selected="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(59,42,16,.18)}
 .filters{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:.75rem;margin-bottom:.75rem}
@@ -102,7 +91,6 @@ ul.master{gap:.75rem}
 ul.master .rank-name{font-size:1.25rem}
 .meta{font-size:.75rem;color:var(--dim);margin-top:.15rem;display:flex;flex-wrap:wrap;gap:.3rem .5rem;align-items:center}
 .loc1{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.loc1n{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bath{font-weight:700;color:var(--accent)}
 .stars-grid{margin-top:.6rem;display:grid;grid-template-columns:1fr;gap:.25rem .75rem}
 @media(min-width:420px){.stars-grid{grid-template-columns:1fr 1fr}}
@@ -141,17 +129,6 @@ ul.master .rank-name{font-size:1.25rem}
 .feat{margin-top:.6rem;font-size:.9rem;line-height:1.6;color:var(--dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .divider{border-top:1px solid var(--border);margin-top:.75rem;padding-top:.75rem}
 .empty{padding:4rem 0;text-align:center;font-size:.9rem;color:var(--dim)}
-/* map */
-.map-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.5rem}
-.map-box svg{width:100%;height:auto;display:block}
-.pin{cursor:pointer}
-.pin circle{stroke:#fff;stroke-width:1.2}
-.pin.sel circle{stroke:var(--ember);stroke-width:2.5}
-.map-note{font-size:.8rem;color:var(--dim);margin:.5rem 0}
-.map-sel{margin-top:.75rem;display:flex;width:100%;align-items:center;gap:.75rem;background:var(--surface);border:1px solid var(--ember);border-radius:var(--radius);padding:.75rem 1rem;text-align:left;box-shadow:0 1px 3px rgba(59,42,16,.12)}
-.map-list{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-direction:column;gap:.5rem}
-.map-list button{display:flex;width:100%;align-items:center;gap:.75rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.6rem 1rem;text-align:left}
-.dot{width:1.75rem;height:1.75rem;border-radius:50%;color:#fff;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:"Kaisei Decol","Zen Kaku Gothic New",sans-serif}
 /* detail */
 .detail{position:fixed;inset:0;z-index:50;overflow-y:auto}
 .detail .bar{position:sticky;top:0;background:rgba(247,239,219,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:.75rem 0}
@@ -200,38 +177,22 @@ section.blk h3{font-size:1rem;margin:0 0 .5rem}
 .btn.primary{background:var(--accent);color:#fff8e2}
 @media (prefers-color-scheme: dark){.btn.primary{color:#102116}}
 .btn.line{border:1px solid var(--accent);color:var(--accent)}
+.btn.booking{background:var(--ember);color:#fff;box-shadow:0 1px 3px rgba(59,42,16,.18);padding:.625rem 1rem}
+.btn.booking-line{border:1px solid var(--ember);color:var(--ember)}
+.booking-box{margin-top:.75rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:.75rem 1rem}
+.booking-box .bk-title{margin:0;font-size:.75rem;font-weight:700;color:var(--dim)}
+.booking-box .btn{margin-top:.5rem}
+.booking-box .bk-note{margin:.5rem 0 0;font-size:.75rem;line-height:1.6;color:var(--dim)}
+.booking-box .bk-method{margin:.25rem 0 0;font-size:.875rem;font-weight:700}
+.booking-box .bk-other{margin:.25rem 0 0;font-size:.875rem;line-height:1.6}
 footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.25rem 0 2.5rem;font-size:.78rem;color:var(--dim);line-height:1.7}
 .badge{display:inline-flex;align-items:center;vertical-align:middle}
 </style>
 </head>
 <body class="forest-bg">
 <header class="site-head">
-  <div class="ropes" aria-hidden="true"><span class="rope"></span><span class="rope"></span></div>
-  <div class="wood-board">
-    <div class="wood-inner">
-      <div class="logo-emblem">
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          <g fill="none" stroke="#ecd9a8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="60" cy="60" r="57" stroke-width="1.6"/>
-            <circle cx="60" cy="60" r="51.5" stroke-width="0.8" opacity="0.65"/>
-            <circle cx="79" cy="42" r="6.5" stroke-width="1.4"/>
-            <path d="M22 74 L46 47 L59 62 L69 52 L98 74" stroke-width="1.6"/>
-            <path d="M41.5 52.5 L46 47 L50.5 52.5" stroke-width="1.1" opacity="0.8"/>
-            <path d="M48 90 L60 72 L72 90" stroke-width="1.6"/>
-            <path d="M55 90 L60 79 L65 90" stroke-width="1.1" opacity="0.85"/>
-            <path d="M26 90 H94" stroke-width="1.2" opacity="0.75"/>
-            <path d="M33 90 V78" stroke-width="1.2" opacity="0.85"/>
-            <path d="M28.5 82 L33 74 L37.5 82" stroke-width="1.2" opacity="0.85"/>
-          </g>
-        </svg>
-      </div>
-      <div class="logo-text">
-        <p class="logo-en font-sign">CAMP SITE MAP</p>
-        <h1 class="site-logo font-sign"><span class="cream">キャンプ場</span><span class="ember">マップ</span></h1>
-        <div class="logo-chips"><span class="logo-chip" id="logo-total">全902件</span></div>
-      </div>
-    </div>
-  </div>
+  <h1 class="site-logo-wrap"><img class="site-logo-img" src="assets/campmap-logo.png" alt="キャンプ場マップ"></h1>
+  <div class="logo-chips"><span class="logo-chip" id="logo-total">全902件</span></div>
 </header>
 <div class="wrap" style="padding-top:.5rem">
   <p class="site-sub">口コミ4観点スコア・最安料金・写真で探せるキャンプ場マップ（静的版）</p>
@@ -254,7 +215,6 @@ footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.25rem 0 2.5r
     <div class="tabs" role="tablist" aria-label="表示切り替え">
       <button type="button" role="tab" data-tab="ranking" aria-selected="true">ランキング</button>
       <button type="button" role="tab" data-tab="list" aria-selected="false">マスタ</button>
-      <button type="button" role="tab" data-tab="map" aria-selected="false">地図</button>
     </div>
     <div id="filters-open" class="filters">
       <label for="kw">キーワード</label>
@@ -298,13 +258,15 @@ footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.25rem 0 2.5r
 <script src="data.js"></script>
 <script src="photos.js"></script>
 <script src="points.js"></script>
+<script src="booking.js"></script>
 <script>
 "use strict";
 const CAMPS = window.CAMPS || [];
 const PHOTOS = window.CAMP_PHOTOS || {};
 const POINTS = window.CAMP_POINTS || {};
+const BOOKING = window.CAMP_BOOKING || {};
 const PREF_ORDER = ["東京都","神奈川県","千葉県","埼玉県","茨城県","栃木県","群馬県","長野県","山梨県","静岡県","新潟県"];
-const state = { tab:"ranking", kw:"", pref:"", sort:"score", bath:false, year:false, filtersOpen:true, mapSel:null };
+const state = { tab:"ranking", kw:"", pref:"", sort:"score", bath:false, year:false, filtersOpen:true };
 
 function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function bandColor(score){ if(score==null) return "#8a8a7a"; if(score>=90) return "#b98a1c"; if(score>=85) return "#1e6b3a"; if(score>=80) return "#4c9950"; if(score>=75) return "#7d9b3a"; if(score>=70) return "#a3914a"; return "#8a8a7a"; }
@@ -315,7 +277,7 @@ function bandColor(score){ if(score==null) return "#8a8a7a"; if(score>=90) retur
       最もバランスの取れる候補を選んで2行に分割（単語の途中では切らない）。最大2行。
    3. 短い名前は1行のまま。フォントサイズは縮小しない。
    自然な区切りが無い長名は1行のまま返し、従来の CSS 折り返し（word-break）にフォールバックする。
-   maxUnits はスペース版の各表示箇所と同一：マスタ／地図選択カード=14、地図リスト=16、詳細=18。
+   maxUnits はスペース版の各表示箇所と同一：マスタ=14、詳細=18。
    ランキングは maxUnits を使わず、下記の名前ごとの自動サイズ調整（rankingNameHTML）を使う。 */
 function nameWidth(s){ let w=0; for(const ch of String(s)){ const cp=ch.codePointAt(0) ?? 0; w += (cp<0x100 || (cp>=0xff61 && cp<=0xff9f)) ? 0.55 : 1; } return w; }
 const NAME_BREAK_PHRASES = ["オートキャンプ場","キャンプフィールド","キャンプヴィレッジ","キャンプグラウンド","キャンピンググラウンド","キャンピングパーク","キャンプパーク","キャンプ場","キャンプサイト","キャンプベース","テントサイト","野外活動センター","青少年キャンプセンター","キャンプセンター","グランピング","ヴィレッジ","ファミリー","フォレスト","自然の家","キャンプ"];
@@ -497,37 +459,6 @@ function renderList(list){
   });
   return html + '</ul>';
 }
-function renderMap(list){
-  const pinned = list.filter(function(c){ return c.lat!=null && c.lng!=null; });
-  let html = '<div style="padding-top:1rem"><p class="map-note"><b>ピンの色＝総合スコア</b>（金：90点台／濃緑：85〜89／緑：80〜84／黄緑：75〜79／黄：70〜74／グレー：69以下・未評価）　<span style="float:right">'+pinned.length+'件にピン</span></p>';
-  if(pinned.length){
-    const lats = pinned.map(c=>c.lat), lngs = pinned.map(c=>c.lng);
-    const minLa=Math.min.apply(null,lats), maxLa=Math.max.apply(null,lats), minLn=Math.min.apply(null,lngs), maxLn=Math.max.apply(null,lngs);
-    const W=800, H=640, pad=30;
-    const sx=v=> pad + (v-minLn)/((maxLn-minLn)||1) * (W-2*pad);
-    const sy=v=> H-pad - (v-minLa)/((maxLa-minLa)||1) * (H-2*pad);
-    html += '<div class="map-box"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="キャンプ場の位置（概略プロット）"><rect width="'+W+'" height="'+H+'" fill="#e2ecd4" rx="10"/>';
-    pinned.forEach(function(c){
-      html += '<g class="pin'+(state.mapSel===c.id?" sel":"")+'" data-pin="'+c.id+'" transform="translate('+sx(c.lng).toFixed(1)+','+sy(c.lat).toFixed(1)+')"><circle r="6" fill="'+bandColor(c.scoreOverall)+'"/><title>'+esc(c.name)+'</title></g>';
-    });
-    html += '</svg><p class="map-note" style="margin:.25rem">概略プロットです（地図タイルは使用していません）。正確な位置は詳細ページの「Googleマップで経路案内」をご利用ください。ピンをタップすると下に施設カードが出ます。</p></div>';
-  } else {
-    html += '<p class="empty">座標のあるキャンプ場がありません。</p>';
-  }
-  const sel = pinned.find(c=>c.id===state.mapSel);
-  if(sel){
-    html += '<button type="button" class="map-sel" data-open="'+sel.id+'">'
-      + (PHOTOS[sel.id] ? '<img class="thumb" style="height:56px;width:80px" src="'+esc(PHOTOS[sel.id])+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=window.__ph(\'ph small\')">' : placeholderHTML("ph small"))
-      + '<span style="flex:1;min-width:0"><span class="rank-name font-display" style="display:block">'+campNameHTML(sel.name)+'</span><span class="meta"><span class="loc1">'+esc(sel.pref)+'・'+esc(sel.area)+'</span><span style="flex-shrink:0">／'+esc(sel.fee)+'</span></span><span style="display:block;margin-top:.3rem">'+rankBadgeHTML(sel, "sm")+'</span></span>'
-      + (sel.recommended ? badgeHTML() : '') + scoreBlock(sel,false) + '</button>';
-  }
-  html += '<ul class="map-list">';
-  pinned.forEach(function(c){
-    html += '<li><button type="button" data-open="'+c.id+'"><span class="dot" style="background:'+bandColor(c.scoreOverall)+'">'+(c.scoreOverall ?? "—")+'</span><span style="flex:1;min-width:0"><span class="rank-name font-display" style="display:block">'+campNameHTML(c.name, 16)+'</span><span style="display:block;margin-top:.3rem">'+rankBadgeHTML(c, "sm")+'</span></span><span class="loc1n" style="font-size:.75rem;color:var(--dim)">'+esc(c.pref)+'・'+esc(c.area)+'</span></button></li>';
-  });
-  html += '</ul></div>';
-  return html;
-}
 function render(){
   const list = filtered();
   document.getElementById("filter-cnt").textContent = list.length + "件";
@@ -538,9 +469,52 @@ function render(){
   if(state.year) parts.push("通年営業");
   document.getElementById("filter-sum-text").textContent = parts.length ? parts.join("・") : "絞り込みなし";
   const main = document.getElementById("main");
-  main.innerHTML = state.tab==="ranking" ? renderRanking(list) : state.tab==="list" ? renderList(list) : renderMap(list);
+  main.innerHTML = state.tab==="ranking" ? renderRanking(list) : renderList(list);
   main.querySelectorAll("[data-open]").forEach(function(el){ el.addEventListener("click", function(){ openDetail(Number(el.getAttribute("data-open"))); }); });
-  main.querySelectorAll("[data-pin]").forEach(function(el){ el.addEventListener("click", function(){ state.mapSel = Number(el.getAttribute("data-pin")); render(); }); });
+}
+/* 予約導線（スペース版 actions.ts の bookingOf・詳細表示と同一データ・同一分岐）。
+   2026-11-28 の全施設調査結果（booking.js＝スペース版 server/src/camps-booking.ts
+   の書き出し）が正で、以前の保存済みURL・特徴文からのパターン推定（20件）は
+   全面置き換え。調査で判別できなかった施設（unknown 192件）は booking.js に
+   エントリ自体が無く、予約方法の欄を表示しない。URL・電話番号は調査で実際に
+   確認したもののみで、推測で作らない。
+   分岐（スペース版 App.tsx と同一順序）：
+   - phone＋番号あり: 「電話で予約する（番号）」ボタン（tel: リンク）＋調査メモ
+   - nap＋URLあり: 「なっぷで予約する」ボタン＋調査メモ
+   - form＋URLあり: 「予約フォームを開く」ボタン＋調査メモ
+   - other: 調査メモを本文表示し、URLがある場合のみ「予約方法のページを開く」ボタン
+   - nap（URLなし）: 「予約：なっぷ」の方法表示のみ
+   - phone（番号なし）: 「電話予約のみ」の表示のみ
+   - form（URLなし）: 「予約：公式サイトの予約フォーム」＋調査メモ */
+function bookingOf(c){
+  const b = BOOKING[c.id];
+  if(!b) return null;
+  return { kind:b.method, url:b.url ?? null, phone:b.phone ?? null, note:b.note ?? "" };
+}
+function bookingNoteHTML(b){
+  return b.note ? '<p class="bk-note">'+esc(b.note)+'</p>' : '';
+}
+function bookingHTML(c){
+  const b = bookingOf(c);
+  if(!b) return '';
+  let inner = '<p class="bk-title">予約方法</p>';
+  if(b.kind === "phone" && b.phone){
+    inner += '<a class="btn booking" href="tel:'+b.phone.replace(/[^0-9]/g, "")+'">電話で予約する（'+esc(b.phone)+'）</a>' + bookingNoteHTML(b);
+  } else if(b.kind === "nap" && b.url){
+    inner += '<a class="btn booking" href="'+esc(b.url)+'" target="_blank" rel="noopener">なっぷで予約する</a>' + bookingNoteHTML(b);
+  } else if(b.kind === "form" && b.url){
+    inner += '<a class="btn booking" href="'+esc(b.url)+'" target="_blank" rel="noopener">予約フォームを開く</a>' + bookingNoteHTML(b);
+  } else if(b.kind === "other"){
+    inner += '<p class="bk-other">'+esc(b.note)+'</p>';
+    if(b.url) inner += '<a class="btn booking-line" href="'+esc(b.url)+'" target="_blank" rel="noopener">予約方法のページを開く</a>';
+  } else if(b.kind === "nap"){
+    inner += '<p class="bk-method">予約：なっぷ</p>';
+  } else if(b.kind === "phone"){
+    inner += '<p class="bk-method">電話予約のみ</p>';
+  } else {
+    inner += '<p class="bk-method">予約：公式サイトの予約フォーム</p>' + bookingNoteHTML(b);
+  }
+  return '<div class="booking-box">'+inner+'</div>';
 }
 function directionsUrl(c){
   const q = (c.lat!=null && c.lng!=null) ? (c.lat+","+c.lng) : encodeURIComponent(c.name+" "+c.addr);
@@ -579,6 +553,7 @@ function openDetail(id){
     + '<div><dt>営業期間</dt><dd>'+esc(c.season)+'</dd></div>'
     + '<div><dt>温泉・入浴</dt><dd>'+esc(c.onsen)+'</dd></div>'
     + '<div><dt>特徴</dt><dd>'+esc(c.feat)+'</dd></div></div>'
+    + bookingHTML(c)
     + '<div class="btns">'
     + (c.url ? '<a class="btn primary" href="'+esc(c.url)+'" target="_blank" rel="noopener">公式サイト</a>' : '')
     + (c.introUrl ? '<a class="btn line" href="'+esc(c.introUrl)+'" target="_blank" rel="noopener">紹介ページ</a>' : '')
@@ -608,7 +583,6 @@ document.querySelectorAll(".tabs button").forEach(function(b){
   b.addEventListener("click", function(){
     state.tab = b.getAttribute("data-tab");
     document.querySelectorAll(".tabs button").forEach(function(x){ x.setAttribute("aria-selected", x===b ? "true" : "false"); });
-    if(state.tab==="map" && (state.kw.trim() || state.pref || state.bath || state.year)) setFiltersOpen(false);
     render();
   });
 });
