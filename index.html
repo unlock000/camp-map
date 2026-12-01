@@ -74,6 +74,19 @@ header.top{position:sticky;top:0;z-index:30;margin-top:1rem;border-top:1px solid
 .filter-summary .cnt{font-size:.75rem;color:var(--dim);font-weight:600}
 .filter-summary .open{font-size:.8rem;font-weight:700;color:var(--accent)}
 .close-filters{margin-top:.6rem;font-size:.8rem;font-weight:700;color:var(--accent)}
+/* 条件ミックス検索＋現在地（スペース版と同一仕様） */
+.flabel{font-size:.75rem;font-weight:700;color:var(--dim);margin:.7rem 0 .1rem}
+.fchips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem}
+.fchip{border:1px solid var(--border);background:var(--surface);color:var(--dim);border-radius:999px;padding:.35rem .8rem;font-size:.85rem;font-weight:600;min-height:2rem}
+.fchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.fchip.geo{border-color:var(--ember);color:var(--ember);font-weight:700}
+.fchip.geo[aria-pressed="true"]{background:var(--ember);border-color:var(--ember);color:#fff}
+.geo-note{font-size:.75rem;color:var(--dim);margin-left:.4rem}
+.geo-err{font-size:.75rem;font-weight:700;color:var(--ember);margin-left:.4rem}
+.reset-btn{border:1px solid var(--ember);color:var(--ember);background:var(--surface);border-radius:999px;padding:.35rem .8rem;font-size:.85rem;font-weight:700;min-height:2rem}
+.dist{font-weight:700;color:var(--ember)}
+.chip.distc{background:#ffead9;color:#c24e12;border:none}
+@media (prefers-color-scheme: dark){.chip.distc{background:#3a2618;color:#fb8c4a}}
 main{padding-bottom:2.5rem}
 .card{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 1px 2px rgba(59,42,16,.07),0 6px 18px rgba(59,42,16,.06);overflow:hidden;padding:0}
 ol.rank,ul.master{list-style:none;margin:.5rem 0 0;padding:0;display:flex;flex-direction:column;gap:.5rem}
@@ -81,6 +94,10 @@ ul.master{gap:.75rem}
 .photo-wrap{position:relative;display:block}
 .rank-photo{height:8rem;width:100%;object-fit:cover;display:block;background:var(--surface-alt)}
 .photo-wrap .rank-badge{position:absolute;left:.75rem;top:.75rem}
+/* 写真ギャラリー（複数枚の施設のみ：タップで次の写真へ、カウンタは右下） */
+.gal{position:relative;display:block;cursor:pointer}
+.photo-counter{position:absolute;right:.5rem;bottom:.5rem;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;line-height:1;padding:.3rem .55rem;border-radius:999px}
+.gal.small .photo-counter{right:.25rem;bottom:.25rem;padding:.2rem .4rem;font-size:10px}
 .thumb{height:72px;width:104px;flex-shrink:0;border-radius:10px;object-fit:cover;background:var(--surface-alt)}
 .ph{height:8rem;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;background:linear-gradient(160deg,#a8c69f,#5d8a68);color:#fff;font-size:.8rem;font-weight:700}
 .ph.small{height:72px;width:104px;border-radius:10px;flex-shrink:0}
@@ -92,6 +109,7 @@ ul.master .rank-name{font-size:1.25rem}
 .meta{font-size:.75rem;color:var(--dim);margin-top:.15rem;display:flex;flex-wrap:wrap;gap:.3rem .5rem;align-items:center}
 .loc1{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bath{font-weight:700;color:var(--accent)}
+.dayonly{font-weight:700;color:var(--ember)}
 .stars-grid{margin-top:.6rem;display:grid;grid-template-columns:1fr;gap:.25rem .75rem}
 @media(min-width:420px){.stars-grid{grid-template-columns:1fr 1fr}}
 .vp{display:flex;align-items:center;gap:.5rem}
@@ -123,6 +141,11 @@ ul.master .rank-name{font-size:1.25rem}
 .master-body{padding:1rem}
 .chip{display:inline-block;border:1px solid var(--border);background:var(--surface-alt);border-radius:999px;padding:.1rem .6rem;font-size:.75rem;font-weight:700}
 .chip.bath{background:var(--accent-soft);color:var(--accent);border:none}
+.chip.bs{background:rgba(47,127,196,.13);color:#2f7fc4;border:none}
+.bs{font-weight:700;color:#2f7fc4}
+@media (prefers-color-scheme: dark){.chip.bs{background:rgba(124,192,245,.16);color:#7cc0f5}.bs{color:#7cc0f5}}
+.chip.dayonly{background:#ffead9;color:#c24e12;border:none}
+@media (prefers-color-scheme: dark){.chip.dayonly{background:#3a2618;color:#fb8c4a}}
 .fee-line{margin-top:.75rem;font-size:.9rem;line-height:1.6}
 .fee-line b,.g-line b{color:var(--dim)}
 .g-line{margin-top:.1rem;font-size:.9rem;color:var(--dim)}
@@ -225,17 +248,33 @@ footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.25rem 0 2.5r
           <select id="pref"><option value="">すべて</option></select>
         </div>
         <div>
-          <label for="sort">並び順（マスタ）</label>
+          <label for="sort">並び順</label>
           <select id="sort">
             <option value="score">総合スコア順</option>
             <option value="fee">料金が安い順</option>
             <option value="google">Google評価順</option>
+            <option value="distance">現在地から近い順</option>
           </select>
         </div>
       </div>
+      <div style="margin-top:.7rem">
+        <button type="button" class="fchip geo" id="geo-btn" aria-pressed="false">現在地から近い順</button>
+        <span class="geo-note" id="geo-note" hidden>現在地から近い順に表示中（座標のない施設は最後・距離不明）</span>
+        <span class="geo-err" id="geo-err" role="alert" hidden></span>
+      </div>
+      <p style="margin:.45rem 0 0;font-size:.78rem;opacity:.72">📍位置情報は、お使いの端末の中だけで距離計算に使います。サーバーへの送信・保存は一切しません。ページを閉じると消えます。</p>
+      <p class="flabel">料金（最安）の上限</p>
+      <div class="fchips" id="fee-chips"></div>
+      <p class="flabel">総合スコアの下限</p>
+      <div class="fchips" id="score-chips"></div>
+      <p class="flabel">特徴</p>
+      <div class="fchips" id="feat-chips"></div>
       <div class="checks">
-        <label><input type="checkbox" id="bath"> サウナ・風呂あり</label>
-        <label><input type="checkbox" id="year"> 通年営業</label>
+        <label><input type="checkbox" id="photo-only"> 写真ありのみ</label>
+        <label><input type="checkbox" id="booking-only"> 予約できるところのみ</label>
+      </div>
+      <div style="margin-top:.6rem">
+        <button type="button" class="reset-btn" id="reset-btn">条件をリセット（全解除）</button>
       </div>
       <button type="button" class="close-filters" id="collapse-btn">閉じる ▲</button>
     </div>
@@ -266,7 +305,127 @@ const PHOTOS = window.CAMP_PHOTOS || {};
 const POINTS = window.CAMP_POINTS || {};
 const BOOKING = window.CAMP_BOOKING || {};
 const PREF_ORDER = ["東京都","神奈川県","千葉県","埼玉県","茨城県","栃木県","群馬県","長野県","山梨県","静岡県","新潟県"];
-const state = { tab:"ranking", kw:"", pref:"", sort:"score", bath:false, year:false, filtersOpen:true };
+const state = { tab:"ranking", kw:"", pref:"", sort:"score", filtersOpen:true, feeCap:null, freeOnly:false, scoreMin:null, feats:{}, photoOnly:false, bookingOnly:false, userPos:null };
+
+/* 現在地から近い順＋条件ミックス検索（スペース版 App.tsx と同一仕様・同一チップ）。
+   特徴チップはカタログの実テキスト（feat/onsen/type/おすすめポイント）に
+   実際に現れる語だけ：温泉あり 213件／直火OK 31件／
+   ペット可 60件／フリーサイト 215件／湖畔・川沿い 235件／ドッグラン 81件／
+   電源サイト 167件／星空 112件／手ぶらOK 39件（全1,124件中）。
+   通年営業（202件）だけは営業期間（season）で判定する（isYearRound）。
+   デイキャンプのみ（3件）は isDayCampOnly で判定する。
+   「温泉なし」「サウナなし」の否定表現は照合前に取り除く。 */
+function campText(c){ return c.feat+" "+c.onsen+" "+c.type+" "+(POINTS[c.id] || []).join(" "); }
+function stripNeg(t, w){ return t.split(w+"なし").join("").split(w+"はなし").join(""); }
+/* 通年営業の判定（スペース版 App.tsx の isYearRound と同一）：
+   season に「通年」を含み、冬季休業・冬季クローズの明記がない施設のみ。
+   season「不明」や期間営業、特徴文だけで通年に触れる施設には付けない。
+   全1,124件中 202件（「通年」を含むだけなら205件、冬期休業あり等の
+   3件を除外）。 */
+function isYearRound(c){
+  const s = c.season || "";
+  return s.includes("通年") && !/冬期休業|冬季休業|冬季クローズ|冬期クローズ|冬季閉鎖|冬期閉鎖/.test(s);
+}
+/* デイキャンプのみ（宿泊不可）の判定（スペース版 App.tsx の isDayCampOnly と同一）：
+   全1,124件監査の結果、type に「デイキャンプ専用」の明記があるのは
+   42 唐沢・235 泉の森ふれあい の2件のみ（feat にも日帰り専用の明記あり）。
+   414 創造の森オートキャンプ場は「日帰り専用デイキャンプ場」と
+   申し送り済みのため ID で明示指定。一部エリアのみ日帰り専用の施設
+   （21・240・804・931）やテント宿泊のみ中止中の 651 等、施設全体では
+   宿泊できる施設には付けない。合計3件。 */
+const DAY_ONLY_HANDED_IDS = { 414:true };
+function isDayCampOnly(c){
+  if(DAY_ONLY_HANDED_IDS[c.id]) return true;
+  return (c.type || "").includes("デイキャンプ専用")
+    || /デイキャンプ専用|日帰り専用キャンプ場|宿泊はできず日帰り専用/.test(c.feat || "");
+}
+/* 風呂／サウナの内訳分類（スペース版 App.tsx の bathSaunaKind と同一ロジック・同一件数）：
+   施設自身の設備だけを判定する。風呂＝温泉・風呂・浴場・入浴施設・露天・浴室
+   （シャワーのみは含めない、水風呂は風呂に含めない）。近隣・隣接・徒歩・車で
+   等の修飾が付いた言及は別施設のものとして数えず、「〜なし」の否定言及も
+   数えない。根拠が読み取れない施設は null（バッジなし）。
+   全1,124件中：両方 35件／風呂のみ 205件／サウナのみ 73件／不明 811件。 */
+const BATH_WORDS = ["温泉", "風呂", "浴場", "入浴施設", "日帰り入浴", "露天", "浴室"];
+const SAUNA_WORDS = ["サウナ", "ロウリュ"];
+function clauseHasOwnBathWord(text, words){
+  const clauses = text.split(/[、。／;；\n]/);
+  for(const clause of clauses){
+    for(const w of words){
+      let idx = clause.indexOf(w);
+      while(idx >= 0){
+        const before = clause.slice(Math.max(0, idx - 16), idx);
+        let after = clause.slice(idx + w.length, idx + w.length + 14);
+        const rest = clause.slice(idx + w.length);
+        const paren = rest.match(/^\s*[（(]([^）)]*)[）)]/);
+        if(paren) after = paren[1] + after;
+        const negIdx = after.search(/なし|無い|ありません/);
+        const posIdx = after.search(/あり|有り|付き|完備|利用可|利用でき/);
+        const negated = /併設なし|の案内なし/.test(after) || (negIdx >= 0 && (posIdx < 0 || negIdx < posIdx));
+        const nearby = /(近隣|隣接|周辺|近場|近くの|近くに|徒歩|車で|隣の|隣に|姉妹施設|系列|提携)/.test(before)
+          || /(車で|徒歩|分圏内|km以内|近く|隣接|近隣|姉妹施設|提携|まで約?\d{3,}m)/.test(after);
+        if(!negated && !nearby) return true;
+        idx = clause.indexOf(w, idx + w.length);
+      }
+    }
+  }
+  return false;
+}
+function bathSaunaKind(c){
+  const texts = [c.onsen, c.feat].concat(POINTS[c.id] || []).map(function(t){ return t.split("水風呂").join(""); });
+  const bath = texts.some(function(t){ return clauseHasOwnBathWord(t, BATH_WORDS); });
+  const sauna = texts.some(function(t){ return clauseHasOwnBathWord(t, SAUNA_WORDS); });
+  if(bath && sauna) return "both";
+  if(bath) return "bath";
+  if(sauna) return "sauna";
+  return null;
+}
+const BS_LABEL = { both:"風呂・サウナあり", bath:"風呂のみ", sauna:"サウナのみ" };
+function bathSaunaBadgeHTML(c, chip){
+  const k = bathSaunaKind(c);
+  if(!k) return "";
+  return chip ? '<span class="chip bs">'+BS_LABEL[k]+'</span>' : '<span class="bs">'+BS_LABEL[k]+'</span>';
+}
+const FEATURE_CHIPS = [
+  /* 風呂・サウナまわりは分類チップ（両方／風呂のみ／サウナのみ）を先に並べ、
+     その後に固有の特徴としての「温泉あり」を置く。旧「サウナあり」チップは
+     分類と重複するため 2026-12-02 に廃止（スペース版 App.tsx と同一）。 */
+  { key:"bs-both", label:"風呂・サウナ両方", test:function(c){ return bathSaunaKind(c) === "both"; } },
+  { key:"bs-bath", label:"風呂のみ", test:function(c){ return bathSaunaKind(c) === "bath"; } },
+  { key:"bs-sauna", label:"サウナのみ", test:function(c){ return bathSaunaKind(c) === "sauna"; } },
+  { key:"onsen", label:"温泉あり", test:function(c){ return stripNeg(campText(c), "温泉").includes("温泉"); } },
+  { key:"year-round", label:"通年営業", test:function(c){ return isYearRound(c); } },
+  { key:"day-only", label:"デイキャンプのみ", test:function(c){ return isDayCampOnly(c); } },
+  { key:"jikabi", label:"直火OK", test:function(c){ return /直火(も)?(可|OK|可能)/.test(campText(c)); } },
+  { key:"pet", label:"ペット可", test:function(c){ return /ペット(可|OK|同伴|連れ)/.test(campText(c)); } },
+  { key:"free-site", label:"フリーサイト", test:function(c){ return campText(c).includes("フリーサイト"); } },
+  { key:"waterside", label:"湖畔・川沿い", test:function(c){ return /湖畔|川沿い|渓流沿い/.test(campText(c)); } },
+  { key:"dogrun", label:"ドッグラン", test:function(c){ return campText(c).includes("ドッグラン"); } },
+  { key:"power", label:"電源サイト", test:function(c){ return campText(c).includes("電源"); } },
+  { key:"stars", label:"星空", test:function(c){ return campText(c).includes("星空"); } },
+  { key:"tebura", label:"手ぶらOK", test:function(c){ return campText(c).includes("手ぶら"); } }
+];
+const FEE_CAPS = [2000, 3000, 5000];
+const SCORE_MINS = [75, 80, 85];
+function haversineKm(a, b){
+  const R = 6371, dLat = (b.lat-a.lat)*Math.PI/180, dLng = (b.lng-a.lng)*Math.PI/180;
+  const s = Math.sin(dLat/2)**2 + Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLng/2)**2;
+  return 2*R*Math.asin(Math.sqrt(s));
+}
+function distOf(c){
+  if(!state.userPos || c.lat==null || c.lng==null) return null;
+  return haversineKm(state.userPos, c);
+}
+function formatDistance(km){ return km < 10 ? "約"+km.toFixed(1)+"km" : "約"+Math.round(km)+"km"; }
+function distMetaHTML(c){
+  if(!state.userPos) return '';
+  const d = distOf(c);
+  return d != null ? '<span class="dist">現在地から'+formatDistance(d)+'</span>' : '<span>距離不明</span>';
+}
+function distChipHTML(c){
+  if(!state.userPos) return '';
+  const d = distOf(c);
+  return d != null ? '<span class="chip distc">現在地から'+formatDistance(d)+'</span>' : '<span class="chip">距離不明</span>';
+}
 
 function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function bandColor(score){ if(score==null) return "#8a8a7a"; if(score>=90) return "#b98a1c"; if(score>=85) return "#1e6b3a"; if(score>=80) return "#4c9950"; if(score>=75) return "#7d9b3a"; if(score>=70) return "#a3914a"; return "#8a8a7a"; }
@@ -391,17 +550,54 @@ function rankBadgeHTML(c, size){
 function placeholderHTML(cls){
   return '<div class="ph '+cls+'" aria-hidden="true"><svg width="44" height="30" viewBox="0 0 44 30" fill="none"><path d="M2 26 L16 8 L24 18 L30 11 L42 26 Z" fill="rgba(255,255,255,.85)"/><circle cx="35" cy="6" r="3.5" fill="rgba(255,255,255,.9)"/></svg><span>写真はありません</span></div>';
 }
-function photoHTML(c, cls, detail){
-  const u = PHOTOS[c.id];
-  if(!u) return placeholderHTML(cls);
-  return '<img class="'+cls+'" src="'+esc(u)+'" alt="'+esc(c.name)+'の写真" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=window.__ph(\''+cls+'\')">';
+/* 写真は photos.js の配列（表示順：[0]サイト [1]眺め [2]場内）。
+   1枚だけの施設は従来どおり固定表示。複数枚の施設はタップで
+   次の写真へ切り替わるギャラリー（最後の次は最初に戻る）＋
+   「1 / 3」カウンタ付き（スペース版 PhotoGallery と同一仕様）。 */
+function photoHTML(c, cls, phCls, small){
+  const arr = PHOTOS[c.id];
+  if(!arr || !arr.length) return placeholderHTML(phCls || cls);
+  if(arr.length === 1) return '<img class="'+cls+'" src="'+esc(arr[0])+'" alt="'+esc(c.name)+'の写真" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=window.__ph(\''+(phCls || cls)+'\')">';
+  return '<span class="gal'+(small ? ' small' : '')+'" data-gal="'+c.id+'" data-idx="0" data-phcls="'+(phCls || cls)+'" role="button" tabindex="0" aria-label="'+esc(c.name)+'の写真を切り替える（1枚目／全'+arr.length+'枚）">'
+    + '<img class="'+cls+'" src="'+esc(arr[0])+'" alt="'+esc(c.name)+'の写真" loading="lazy" referrerpolicy="no-referrer" onerror="window.__galErr(this)">'
+    + '<span class="photo-counter" aria-hidden="true">1 / '+arr.length+'</span></span>';
 }
 window.__ph = function(cls){ return placeholderHTML(cls); };
+function cycleGal(el){
+  const arr = PHOTOS[Number(el.getAttribute("data-gal"))];
+  if(!arr || arr.length < 2) return;
+  const next = (Number(el.getAttribute("data-idx") || 0) + 1) % arr.length;
+  el.setAttribute("data-idx", next);
+  const img = el.querySelector("img");
+  if(img) img.src = arr[next];
+  const cnt = el.querySelector(".photo-counter");
+  if(cnt) cnt.textContent = (next + 1) + " / " + arr.length;
+  const lab = el.getAttribute("aria-label");
+  if(lab) el.setAttribute("aria-label", lab.replace(/（\d+枚目／/, "（" + (next + 1) + "枚目／"));
+}
+/* ギャラリー表示中の写真が読み込めない時は次の写真へ進み、
+   全枚失敗したらプレースホルダーに落とす。 */
+window.__galErr = function(img){
+  const el = img.closest("[data-gal]");
+  if(!el){ img.outerHTML = placeholderHTML("ph"); return; }
+  const arr = PHOTOS[Number(el.getAttribute("data-gal"))] || [];
+  const errs = Number(el.getAttribute("data-errs") || 0) + 1;
+  el.setAttribute("data-errs", errs);
+  if(errs >= arr.length){ el.outerHTML = placeholderHTML(el.getAttribute("data-phcls") || "ph"); return; }
+  cycleGal(el);
+};
+function wireGalleries(scope){
+  scope.querySelectorAll("[data-gal]").forEach(function(el){
+    el.addEventListener("click", function(e){ e.stopPropagation(); cycleGal(el); });
+    el.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); e.stopPropagation(); cycleGal(el); } });
+  });
+}
 function scoreBlock(c, large){
   return '<span class="score-block"><span class="score-num'+(large?" large":"")+' font-display" style="color:'+bandColor(c.scoreOverall)+'">'+(c.scoreOverall ?? "—")+'</span><span class="score-tag">口コミ</span></span>';
 }
 function bigFee(c){
   if(c.feeMin==null) return '<span class="fee-note">料金は詳細で確認</span>';
+  if(c.feeMin===0) return '<span class="fee-big font-display">無料</span>';
   return '<span class="fee-big font-display">¥'+c.feeMin.toLocaleString()+'<span class="tilde">〜</span></span>';
 }
 const VP = [["空き具合","scoreCrowd"],["景色","scoreView"],["値段","scoreCost"],["施設","scoreFacility"]];
@@ -409,19 +605,38 @@ function vpRows(c, big){
   return VP.map(function(v){ return '<span class="vp"><span class="lab">'+v[0]+'</span>'+starsHTML(c[v[1]], big)+'</span>'; }).join("");
 }
 function filtered(){
-  const kw = state.kw.trim();
+  /* キーワードは空白（半角・全角）区切りの複数語AND検索：
+     全ての語が施設テキストのどこかに含まれるものだけ残す。 */
+  const kwTokens = state.kw.trim().split(/[\s　]+/).filter(function(t){ return t.length > 0; });
   const list = CAMPS.filter(function(c){
     if(state.pref && c.pref!==state.pref) return false;
-    if(state.bath && !c.hasBath) return false;
-    if(state.year && !(c.season||"").includes("通年")) return false;
-    if(kw && !((c.name+" "+c.pref+" "+c.area+" "+c.addr+" "+c.feat+" "+c.type).includes(kw))) return false;
+    /* 料金上限は最安料金が判明していて上限以内の施設だけ通す。 */
+    if(state.feeCap!=null && (c.feeMin==null || c.feeMin>state.feeCap)) return false;
+    /* 無料のみ：最安料金がちょうど0円の施設だけ通す。 */
+    if(state.freeOnly && c.feeMin!==0) return false;
+    if(state.scoreMin!=null && (c.scoreOverall ?? -1)<state.scoreMin) return false;
+    for(const f of FEATURE_CHIPS){ if(state.feats[f.key] && !f.test(c)) return false; }
+    if(state.photoOnly && !(PHOTOS[c.id] && PHOTOS[c.id].length)) return false;
+    if(state.bookingOnly && !BOOKING[c.id]) return false;
+    if(kwTokens.length){
+      const hay = c.name+" "+c.pref+" "+c.area+" "+c.addr+" "+c.feat+" "+c.type+" "+(POINTS[c.id] || []).join(" ");
+      if(!kwTokens.every(function(t){ return hay.includes(t); })) return false;
+    }
     return true;
   });
-  if(state.tab==="ranking"){ list.sort(byScore); }
-  else if(state.sort==="fee"){ list.sort(function(a,b){ return (a.feeMin ?? Number.MAX_SAFE_INTEGER)-(b.feeMin ?? Number.MAX_SAFE_INTEGER) || byScore(a,b); }); }
+  /* 並び順はランキング／マスタ両タブに効く（以前はランキングタブが
+     常にスコア順で固定され、料金が安い順を選んでも変わらなかった）。
+     総合順位バッジは GLOBAL_RANK の固定順位なので並び替えの影響なし。
+     近い順は座標のある施設を距離昇順にし、座標のない施設は
+     距離不明として最後に回す（座標は推測で作らない）。 */
+  if(state.sort==="fee"){ list.sort(function(a,b){ return (a.feeMin ?? Number.MAX_SAFE_INTEGER)-(b.feeMin ?? Number.MAX_SAFE_INTEGER) || byScore(a,b); }); }
   else if(state.sort==="google"){ list.sort(function(a,b){ return (b.googleRating ?? -1)-(a.googleRating ?? -1) || byScore(a,b); }); }
+  else if(state.sort==="distance" && state.userPos){ list.sort(function(a,b){ return (distOf(a) ?? Number.MAX_SAFE_INTEGER)-(distOf(b) ?? Number.MAX_SAFE_INTEGER) || byScore(a,b); }); }
   else { list.sort(byScore); }
   return list;
+}
+function hasActiveFilters(){
+  return !!(state.kw.trim() || state.pref || state.feeCap!=null || state.freeOnly || state.scoreMin!=null || FEATURE_CHIPS.some(function(f){ return state.feats[f.key]; }) || state.photoOnly || state.bookingOnly);
 }
 function renderRanking(list){
   if(!list.length) return '<p class="empty">条件に合うキャンプ場がありません。</p>';
@@ -435,7 +650,7 @@ function renderRanking(list){
       + '<span class="rank-body">'
       + '<span style="display:block;min-width:0">'+rankingNameHTML(c.name)
       + '<span class="fee-box"><span class="lab">最安</span>'+bigFee(c)+'</span>'
-      + '<span class="meta"><span class="loc1">'+esc(c.pref)+'・'+esc(c.area)+'</span>'+(c.recommended ? badgeHTML() : '')+(c.hasBath ? '<span class="bath">サウナ・風呂あり</span>' : '')+'</span>'
+      + '<span class="meta"><span class="loc1">'+esc(c.pref)+'・'+esc(c.area)+'</span>'+(c.recommended ? badgeHTML() : '')+bathSaunaBadgeHTML(c, false)+(isDayCampOnly(c) ? '<span class="dayonly">デイキャンプのみ</span>' : '')+distMetaHTML(c)+'</span>'
       + '<span class="stars-grid">'+vpRows(c, false)+'</span></span></span></button></li>';
   });
   return html + '</ol></div>';
@@ -446,11 +661,11 @@ function renderList(list){
   list.forEach(function(c){
     html += '<li><button type="button" class="card" data-open="'+c.id+'" aria-label="'+esc(c.name)+'の詳細を開く"><span class="master-body" style="display:block">'
       + '<span style="display:flex;align-items:flex-start;gap:.75rem">'
-      + (PHOTOS[c.id] ? '<img class="thumb" src="'+esc(PHOTOS[c.id])+'" alt="'+esc(c.name)+'の写真" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=window.__ph(\'ph small\')">' : placeholderHTML("ph small"))
+      + photoHTML(c, "thumb", "ph small", true)
       + '<span style="flex:1;min-width:0;word-break:break-word" class="rank-name font-display" >'+campNameHTML(c.name)+'</span>' + scoreBlock(c,false) + '</span>'
       + '<span class="meta" style="margin-top:.6rem"><span class="chip">'+esc(c.pref)+'</span>'+rankBadgeHTML(c, "sm")+(c.recommended ? badgeHTML() : '')+'<span class="loc1">'+esc(c.area)+'</span>'
-      + (c.hasBath ? '<span class="chip bath">サウナ・風呂あり</span>' : '')
-      + ((c.season||"").includes("通年") ? '<span class="chip">通年営業</span>' : '') + '</span>'
+      + bathSaunaBadgeHTML(c, true)
+      + (isYearRound(c) ? '<span class="chip">通年営業</span>' : '') + (isDayCampOnly(c) ? '<span class="chip dayonly">デイキャンプのみ</span>' : '') + distChipHTML(c) + '</span>'
       + '<span class="fee-line" style="display:block"><b>料金　</b>'+esc(c.fee)+'</span>'
       + (c.googleText ? '<span class="g-line" style="display:block"><b>Google評価　</b>'+esc(c.googleText)+'</span>' : '')
       + '<span class="stars-grid divider">'+vpRows(c,false)+'</span>'
@@ -465,12 +680,18 @@ function render(){
   const parts = [];
   if(state.kw.trim()) parts.push("「"+state.kw.trim()+"」");
   if(state.pref) parts.push(state.pref);
-  if(state.bath) parts.push("サウナ・風呂あり");
-  if(state.year) parts.push("通年営業");
+  if(state.feeCap!=null) parts.push("〜"+state.feeCap.toLocaleString()+"円");
+  if(state.freeOnly) parts.push("無料");
+  if(state.scoreMin!=null) parts.push(state.scoreMin+"点以上");
+  FEATURE_CHIPS.forEach(function(f){ if(state.feats[f.key]) parts.push(f.label); });
+  if(state.photoOnly) parts.push("写真あり");
+  if(state.bookingOnly) parts.push("予約可");
+  if(state.sort==="distance" && state.userPos) parts.push("現在地から近い順");
   document.getElementById("filter-sum-text").textContent = parts.length ? parts.join("・") : "絞り込みなし";
   const main = document.getElementById("main");
   main.innerHTML = state.tab==="ranking" ? renderRanking(list) : renderList(list);
   main.querySelectorAll("[data-open]").forEach(function(el){ el.addEventListener("click", function(){ openDetail(Number(el.getAttribute("data-open"))); }); });
+  wireGalleries(main);
 }
 /* 予約導線（スペース版 actions.ts の bookingOf・詳細表示と同一データ・同一分岐）。
    2026-11-28 の全施設調査結果（booking.js＝スペース版 server/src/camps-booking.ts
@@ -533,13 +754,14 @@ function openDetail(id){
     : '';
   root.innerHTML = '<div class="detail forest-bg" role="dialog" aria-modal="true" aria-label="'+esc(c.name)+'の詳細"><div class="wrap" style="padding-bottom:3rem">'
     + '<div class="bar"><button type="button" class="back-btn" id="detail-back">← 戻る</button></div>'
-    + '<div style="display:flex;align-items:flex-start;gap:1rem;padding-top:1.2rem"><div style="flex:1;min-width:0"><div>'+rankBadgeHTML(c, "lg")+'</div><h2 class="font-display">'+campNameHTML(c.name, 18)+'</h2>'
+    + '<div style="display:flex;align-items:flex-start;gap:1rem;padding-top:1.2rem"><div style="flex:1;min-width:0"><div>'+rankBadgeHTML(c, "lg")+(bathSaunaKind(c) ? ' <span class="chip bs">'+BS_LABEL[bathSaunaKind(c)]+'</span>' : '')+(isDayCampOnly(c) ? ' <span class="chip dayonly">デイキャンプのみ</span>' : '')+'</div><h2 class="font-display">'+campNameHTML(c.name, 18)+'</h2>'
     + (c.recommended ? '<p style="margin:.5rem 0 0">'+badgeHTML()+'</p>' : '')
     + '<p style="margin:.25rem 0 0;font-size:.9rem;color:var(--dim)">'+esc(c.pref)+'・'+esc(c.area)+'</p><p style="margin:0;font-size:.9rem;color:var(--dim)">'+esc(c.addr)+'</p>'
+    + (state.userPos ? '<p style="margin:.25rem 0 0;font-size:.9rem;font-weight:700;color:var(--ember)">'+(distOf(c)!=null ? '現在地から'+formatDistance(distOf(c))+'（直線距離）' : '距離不明（座標データなし）')+'</p>' : '')
     + (c.napStatus ? '<span class="nap">'+esc(c.napStatus)+'</span>' : '')
     + '</div>'+scoreBlock(c,true)+'</div>'
     + '<section class="blk" aria-label="写真">'
-    + (PHOTOS[c.id] ? '<img class="detail-photo" src="'+esc(PHOTOS[c.id])+'" alt="'+esc(c.name)+'の写真" referrerpolicy="no-referrer" onerror="this.outerHTML=window.__ph(\'ph detail\')">' : placeholderHTML("ph detail"))
+    + photoHTML(c, "detail-photo", "ph detail")
     + '<p class="photo-cap">'+(PHOTOS[c.id] ? '公式サイト等の写真（掲載元URLを参照して表示しています）' : '写真はまだありません（イメージ表示）')+'</p></section>'
     + pointsHTML
     + '<section class="blk" aria-label="観点別スコア"><h3 class="font-display">口コミスコア（観点別）</h3><div class="dl-box">'
@@ -550,7 +772,7 @@ function openDetail(id){
     + '<section class="blk" aria-label="施設情報"><h3 class="font-display">施設情報</h3><div class="info-box">'
     + '<div><dt>サイト種別</dt><dd>'+esc(c.type)+'</dd></div>'
     + '<div><dt>料金目安</dt><dd>'+esc(c.fee)+'</dd></div>'
-    + '<div><dt>営業期間</dt><dd>'+esc(c.season)+'</dd></div>'
+    + '<div><dt>営業期間</dt><dd>'+esc(c.season)+(isYearRound(c) ? ' <span class="chip">通年営業</span>' : '')+'</dd></div>'
     + '<div><dt>温泉・入浴</dt><dd>'+esc(c.onsen)+'</dd></div>'
     + '<div><dt>特徴</dt><dd>'+esc(c.feat)+'</dd></div></div>'
     + bookingHTML(c)
@@ -560,6 +782,7 @@ function openDetail(id){
     + '<a class="btn line" href="'+directionsUrl(c)+'" target="_blank" rel="noopener">Googleマップで経路案内</a>'
     + '</div></section></div></div>';
   document.getElementById("detail-back").addEventListener("click", function(){ root.innerHTML=""; });
+  wireGalleries(root);
   root.querySelector(".detail").scrollTop = 0;
   window.scrollTo(0,0);
 }
@@ -574,9 +797,83 @@ function setFiltersOpen(open){
 document.getElementById("kw").addEventListener("input", function(e){ state.kw = e.target.value; render(); });
 document.getElementById("kw").addEventListener("keydown", function(e){ if(e.key==="Enter"){ setFiltersOpen(false); } });
 prefSel.addEventListener("change", function(e){ state.pref = e.target.value; render(); });
-document.getElementById("sort").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
-document.getElementById("bath").addEventListener("change", function(e){ state.bath = e.target.checked; render(); });
-document.getElementById("year").addEventListener("change", function(e){ state.year = e.target.checked; render(); });
+document.getElementById("sort").addEventListener("change", function(e){
+  if(e.target.value === "distance" && !state.userPos){ requestLocation(); e.target.value = state.sort; return; }
+  state.sort = e.target.value; render();
+});
+document.getElementById("photo-only").addEventListener("change", function(e){ state.photoOnly = e.target.checked; render(); });
+document.getElementById("booking-only").addEventListener("change", function(e){ state.bookingOnly = e.target.checked; render(); });
+/* 条件チップ（料金上限・スコア下限・特徴）は JS で生成し、押下状態を state と同期する。 */
+function buildChips(containerId, items, isOn, onToggle){
+  const box = document.getElementById(containerId);
+  items.forEach(function(it){
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "fchip"; b.textContent = it.label;
+    b.setAttribute("aria-pressed", isOn(it) ? "true" : "false");
+    b.addEventListener("click", function(){ onToggle(it); b.setAttribute("aria-pressed", isOn(it) ? "true" : "false"); render(); });
+    box.appendChild(b);
+  });
+}
+const FEE_ITEMS = [{ value:"free", label:"無料" }].concat(FEE_CAPS.map(function(v){ return { value:v, label:"〜"+v.toLocaleString()+"円" }; }));
+buildChips("fee-chips", FEE_ITEMS,
+  function(it){ return it.value==="free" ? state.freeOnly : state.feeCap === it.value; },
+  function(it){ if(it.value==="free"){ state.freeOnly = !state.freeOnly; } else { state.feeCap = state.feeCap === it.value ? null : it.value; } syncChips(); });
+buildChips("score-chips", SCORE_MINS.map(function(v){ return { value:v, label:v+"点以上" }; }),
+  function(it){ return state.scoreMin === it.value; },
+  function(it){ state.scoreMin = state.scoreMin === it.value ? null : it.value; syncChips(); });
+buildChips("feat-chips", FEATURE_CHIPS,
+  function(it){ return !!state.feats[it.key]; },
+  function(it){ state.feats[it.key] = !state.feats[it.key]; });
+function syncChips(){
+  /* 単一選択チップ（料金・スコア）は他のチップの押下表示も合わせて直す。 */
+  document.querySelectorAll("#fee-chips .fchip").forEach(function(b, i){ const it = FEE_ITEMS[i]; b.setAttribute("aria-pressed", (it.value==="free" ? state.freeOnly : state.feeCap === it.value) ? "true" : "false"); });
+  document.querySelectorAll("#score-chips .fchip").forEach(function(b, i){ b.setAttribute("aria-pressed", state.scoreMin === SCORE_MINS[i] ? "true" : "false"); });
+  document.querySelectorAll("#feat-chips .fchip").forEach(function(b, i){ b.setAttribute("aria-pressed", state.feats[FEATURE_CHIPS[i].key] ? "true" : "false"); });
+}
+/* 現在地取得：ブラウザ標準の許可ダイアログに任せ、成功したら近い順へ。
+   失敗・拒否のときは短く伝えて通常の並び順に戻す。 */
+const geoBtn = document.getElementById("geo-btn");
+const geoNote = document.getElementById("geo-note");
+const geoErr = document.getElementById("geo-err");
+function requestLocation(){
+  if(!("geolocation" in navigator)){
+    geoErr.textContent = "この端末・ブラウザでは位置情報を取得できませんでした。";
+    geoErr.hidden = false;
+    return;
+  }
+  geoBtn.textContent = "現在地を取得中…";
+  geoBtn.disabled = true;
+  geoErr.hidden = true;
+  navigator.geolocation.getCurrentPosition(function(pos){
+    state.userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+    state.sort = "distance";
+    document.getElementById("sort").value = "distance";
+    geoBtn.textContent = "現在地から近い順（更新）";
+    geoBtn.disabled = false;
+    geoBtn.setAttribute("aria-pressed", "true");
+    geoNote.hidden = false;
+    render();
+  }, function(){
+    geoBtn.textContent = state.userPos ? "現在地から近い順（更新）" : "現在地から近い順";
+    geoBtn.disabled = false;
+    geoErr.textContent = "現在地を取得できませんでした。位置情報の許可を確認してください。";
+    geoErr.hidden = false;
+    if(state.sort === "distance" && !state.userPos){ state.sort = "score"; document.getElementById("sort").value = "score"; render(); }
+  }, { timeout: 10000, maximumAge: 300000 });
+}
+geoBtn.addEventListener("click", requestLocation);
+document.getElementById("reset-btn").addEventListener("click", function(){
+  state.kw = ""; state.pref = "";
+  state.feeCap = null; state.freeOnly = false; state.scoreMin = null; state.feats = {}; state.photoOnly = false; state.bookingOnly = false;
+  state.sort = "score";
+  document.getElementById("kw").value = "";
+  prefSel.value = "";
+  document.getElementById("sort").value = "score";
+  document.getElementById("photo-only").checked = false;
+  document.getElementById("booking-only").checked = false;
+  syncChips();
+  render();
+});
 document.getElementById("collapse-btn").addEventListener("click", function(){ setFiltersOpen(false); });
 document.getElementById("filters-closed").addEventListener("click", function(){ setFiltersOpen(true); });
 document.querySelectorAll(".tabs button").forEach(function(b){
