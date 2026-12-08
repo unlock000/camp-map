@@ -7,7 +7,7 @@
 <meta name="description" content="キャンプ場902件を、口コミの4観点スコア・最安料金・写真で探せる個人用マップ（静的版）。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light dark;
@@ -21,9 +21,9 @@
     --ember:#fb8c4a; --star:#fbbf24; }
 }
 *{box-sizing:border-box}
-body{margin:0;color:var(--text);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
-.font-display{font-family:"Kaisei Decol","Zen Kaku Gothic New",sans-serif;letter-spacing:.02em}
-.font-sign{font-family:"Kaisei Decol","Zen Kaku Gothic New",sans-serif}
+body{margin:0;color:var(--text);font-family:"M PLUS Rounded 1c","Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+.font-display{font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;font-weight:900;letter-spacing:.02em}
+.font-sign{font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;font-weight:900}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 a{color:var(--accent)}
 .wrap{max-width:48rem;margin:0 auto;padding:0 1rem}
@@ -49,8 +49,8 @@ a{color:var(--accent)}
 }
 /* ---- Header: ロゴ画像（スペース版と同一） ---- */
 /* ロゴは透過PNG（assets/campmap-logo.png、タイトル文字は Kaisei Decol）を幅最大380pxで中央表示し、「全902件」チップはロゴの下に残置。配色は緑系 */
-/* フォント統一（スペース版と同一）：見出し系（.font-display＝施設名・見出し・順位バッジ・スコア数字・料金表示）／タブ／スコアタグ／採点基準の見出しは Kaisei Decol 系スタック。本文は Zen Kaku Gothic New */
-/* 施設名の視認性（スペース版と同一）：フォントは Kaisei Decol のまま、施設名は全表示箇所で最太ウェイト800。サイズはマスタ20px、詳細見出し24px、ランキングカードは名前ごとの自動サイズ調整（12〜20px） */
+/* フォント統一（スペース版と同一）：見出し系（.font-display＝施設名・見出し・順位バッジ・スコア数字・料金表示）／タブ／採点基準の見出しは Zen Maru Gothic のウェイト900（Black）、スコアタグは同フォントの700。本文は M PLUS Rounded 1c */
+/* 施設名の視認性（スペース版と同一）：施設名は全表示箇所で Zen Maru Gothic の最太ウェイト900。サイズはマスタ20px、詳細見出し24px、ランキングカードは名前ごとの自動サイズ調整（12〜20px） */
 header.site-head{margin:0 auto;width:100%;max-width:48rem;padding:1rem 1rem 0;text-align:center}
 .site-logo-wrap{margin:0}
 .site-logo-img{display:block;margin:0 auto;width:100%;max-width:380px;height:auto}
@@ -58,26 +58,30 @@ header.site-head{margin:0 auto;width:100%;max-width:48rem;padding:1rem 1rem 0;te
 .logo-chip{border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);padding:.25rem .75rem;font-size:.75rem;line-height:1rem;font-weight:700;color:var(--accent-strong)}
 p.site-sub{margin:.6rem 0 0;font-size:.75rem;color:var(--dim);text-align:center}
 /* ---- Sticky tab/filter bar ---- */
-header.top{position:sticky;top:0;z-index:30;margin-top:1rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(247,239,219,.92);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(59,42,16,.08);padding-top:env(safe-area-inset-top)}
+header.top{position:sticky;top:0;z-index:30;margin-top:1rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(247,239,219,.92);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(59,42,16,.08);padding-top:env(safe-area-inset-top);max-height:100dvh;display:flex;flex-direction:column}
+header.top .wrap{display:flex;flex-direction:column;min-height:0;flex:1;width:100%}
 @media (prefers-color-scheme: dark){header.top{background:rgba(22,36,22,.92)}}
-.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:.25rem;background:color-mix(in srgb,var(--surface-alt) 80%,transparent);border:1px solid var(--border);border-radius:999px;padding:.25rem;margin:.6rem 0 .5rem}
-.tabs button{padding:.5rem;border-radius:999px;font-weight:700;font-size:.9rem;min-height:2rem;font-family:"Kaisei Decol","Zen Kaku Gothic New",sans-serif}
-.tabs button[aria-selected="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(59,42,16,.18)}
-.filters{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:.75rem;margin-bottom:.75rem}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:.25rem;background:color-mix(in srgb,var(--surface-alt) 80%,transparent);border:1px solid var(--border);border-radius:999px;padding:.25rem;margin:.5rem 0 .4rem;flex-shrink:0}
+.tabs button{padding:.4rem;border-radius:999px;font-weight:900;font-size:.9rem;min-height:2rem;font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif}
+.tabs button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(59,42,16,.18)}
+.filters{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:0 .6rem .6rem;margin-bottom:.6rem;max-height:calc(100dvh - 6.5rem);overflow-y:auto;overscroll-behavior:contain}
+.filters-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 -.6rem;padding:.3rem .6rem;background:var(--surface);border-bottom:1px solid var(--border)}
+.filters-title{font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;font-size:.9rem;font-weight:900;color:var(--accent-strong)}
+.close-filters-top{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:96px;padding:.6rem 1rem;border:1px solid var(--border);background:var(--surface);border-radius:999px;font-size:.85rem;font-weight:700;color:var(--accent)}
 .filters label{font-size:.8rem;font-weight:700;color:var(--dim);display:block;margin:.5rem 0 .25rem}
 .filters input[type="search"],.filters select{width:100%;padding:.55rem .6rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:1rem;min-height:2rem}
 .filters .checks{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.6rem}
 .filters .checks label{display:flex;align-items:center;gap:.35rem;font-size:.9rem;color:var(--text);margin:0;font-weight:600}
 .filters .row2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
-.filter-summary{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:.7rem .8rem;margin-bottom:.75rem}
+.filter-summary{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:.7rem .8rem;margin-bottom:.6rem;flex-shrink:0;min-height:44px}
 .filter-summary .sum{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}
 .filter-summary .cnt{font-size:.75rem;color:var(--dim);font-weight:600}
 .filter-summary .open{font-size:.8rem;font-weight:700;color:var(--accent)}
-.close-filters{margin-top:.6rem;font-size:.8rem;font-weight:700;color:var(--accent)}
+.close-filters{margin-top:.5rem;font-size:.85rem;font-weight:700;color:var(--accent);min-height:44px;min-width:96px;padding:.6rem 1rem;border:1px solid var(--border);background:var(--surface);border-radius:999px}
 /* 条件ミックス検索＋現在地（スペース版と同一仕様） */
-.flabel{font-size:.75rem;font-weight:700;color:var(--dim);margin:.7rem 0 .1rem}
-.fchips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem}
-.fchip{border:1px solid var(--border);background:var(--surface);color:var(--dim);border-radius:999px;padding:.35rem .8rem;font-size:.85rem;font-weight:600;min-height:2rem}
+.flabel{font-size:.75rem;font-weight:700;color:var(--dim);margin:.5rem 0 .1rem}
+.fchips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.25rem}
+.fchip{border:1px solid var(--border);background:var(--surface);color:var(--dim);border-radius:999px;padding:.25rem .7rem;font-size:.85rem;font-weight:600;min-height:2rem}
 .fchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .fchip.geo{border-color:var(--ember);color:var(--ember);font-weight:700}
 .fchip.geo[aria-pressed="true"]{background:var(--ember);border-color:var(--ember);color:#fff}
@@ -104,7 +108,7 @@ ul.master{gap:.75rem}
 .ph.detail{height:auto;aspect-ratio:16/9;width:100%;border-radius:var(--radius);font-size:.95rem}
 .ph svg{opacity:.9}
 .rank-body{display:block;padding:.75rem 1rem;container-type:inline-size}
-.rank-name{font-size:1rem;font-weight:800;line-height:1.35;word-break:break-word}
+.rank-name{font-size:1rem;font-weight:900;line-height:1.35;word-break:break-word}
 ul.master .rank-name{font-size:1.25rem}
 .meta{font-size:.75rem;color:var(--dim);margin-top:.15rem;display:flex;flex-wrap:wrap;gap:.3rem .5rem;align-items:center}
 .loc1{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -123,15 +127,15 @@ ul.master .rank-name{font-size:1.25rem}
 .unrated{font-size:.75rem;color:var(--dim)}
 .fee-box{display:block;margin-top:.35rem;text-align:left}
 .fee-box .lab{display:inline-block;margin-right:.5rem;font-size:11px;font-weight:700;color:var(--dim);vertical-align:middle}
-.fee-big{font-size:2rem;font-weight:700;line-height:1}
+.fee-big{font-size:2rem;font-weight:900;line-height:1}
 .fee-big .tilde{font-size:.45em}
 .fee-note{display:block;word-break:break-word;text-align:left;font-size:.875rem;font-weight:700;line-height:1.3;color:var(--dim)}
 .score-block{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
-.score-num{font-size:1.875rem;font-weight:700;line-height:1}
+.score-num{font-size:1.875rem;font-weight:900;line-height:1}
 .score-num.large{font-size:3rem}
-.score-tag{margin-top:.25rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);padding:.1rem .5rem;font-size:11px;font-weight:700;font-family:"Kaisei Decol","Zen Kaku Gothic New",sans-serif}
+.score-tag{margin-top:.25rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);padding:.1rem .5rem;font-size:11px;font-weight:700;font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif}
 /* ---- Overall rank badge (スペース版 theme.css と同一) ---- */
-.rank-badge{display:inline-flex;align-items:center;gap:.3rem;border-radius:999px;background:linear-gradient(180deg,var(--accent-strong),var(--accent));color:#fff8e2;border:1px solid rgba(30,64,40,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 3px rgba(30,50,25,.25);font-weight:800;white-space:nowrap;padding:.25rem .625rem;font-size:.75rem;line-height:1.25}
+.rank-badge{display:inline-flex;align-items:center;gap:.3rem;border-radius:999px;background:linear-gradient(180deg,var(--accent-strong),var(--accent));color:#fff8e2;border:1px solid rgba(30,64,40,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 3px rgba(30,50,25,.25);font-weight:900;white-space:nowrap;padding:.25rem .625rem;font-size:.75rem;line-height:1.25}
 .rank-badge svg{width:.875rem;height:.875rem;flex-shrink:0}
 .rank-badge .tot{font-weight:700;opacity:.8;margin-left:.25rem}
 .rank-badge.sm{padding:.125rem .5rem;font-size:11px}
@@ -186,7 +190,7 @@ section.blk h3{font-size:1rem;margin:0 0 .5rem}
 .note-fold p{margin:0;border-top:1px solid var(--border);padding:.75rem 1rem;font-size:.9rem;line-height:1.6}
 /* ---- Scoring guide (スペース版 ScoringGuide と同一文言・初期状態は閉) ---- */
 .scoring-guide{max-width:48rem;margin:.75rem auto 0;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
-.scoring-guide summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;list-style:none;cursor:pointer;padding:.7rem .9rem;font-weight:700;font-size:.92rem;font-family:"Kaisei Decol","Zen Kaku Gothic New",sans-serif}
+.scoring-guide summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;list-style:none;cursor:pointer;padding:.7rem .9rem;font-weight:900;font-size:.92rem;font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif}
 .scoring-guide summary::-webkit-details-marker{display:none}
 .scoring-guide summary .toggle{font-size:.8rem;font-weight:700;color:var(--accent);white-space:nowrap}
 .scoring-guide summary .toggle .close{display:none}
@@ -210,11 +214,34 @@ section.blk h3{font-size:1rem;margin:0 0 .5rem}
 .booking-box .bk-other{margin:.25rem 0 0;font-size:.875rem;line-height:1.6}
 footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.25rem 0 2.5rem;font-size:.78rem;color:var(--dim);line-height:1.7}
 .badge{display:inline-flex;align-items:center;vertical-align:middle}
+/* ---- 遊び心エフェクト（スペース版 theme.css と同一。動きを減らす設定では弱めるだけで止めない）。全面の星空・木漏れ日レイヤーは 2026-12-07 にユーザー指示で撤去済み（残るのはロゴの焚き火とシールのキラキラのみ） ---- */
+:root{--fx-travel:1}
+@media (prefers-reduced-motion:reduce){:root{--fx-travel:.35}}
+.site-logo-wrap{position:relative}
+.logo-sparks{position:absolute;left:50%;bottom:30%;width:0;height:0;pointer-events:none;transform:translateX(-102px)}
+.logo-flame-glow{position:absolute;left:0;bottom:0;width:56px;height:56px;border-radius:999px;transform:translate(-50%,42%);background:radial-gradient(circle,rgba(255,190,70,.3) 0%,rgba(251,140,74,.18) 42%,rgba(232,93,31,.05) 62%,rgba(232,93,31,0) 74%);opacity:.38;animation:flame-flicker 2.1s ease-in-out infinite;pointer-events:none}
+.logo-flame-glow::after{content:"";position:absolute;inset:15px;border-radius:999px;background:radial-gradient(circle,rgba(255,224,130,.5) 0%,rgba(255,170,60,.22) 55%,rgba(251,140,74,0) 78%);animation:flame-flicker-core 1.35s ease-in-out infinite reverse}
+@keyframes flame-flicker{0%,100%{opacity:.34;transform:translate(-50%,42%) scale(.96)}18%{opacity:.48;transform:translate(-50%,41%) scale(1.05)}34%{opacity:.3;transform:translate(-50%,43%) scale(.93)}52%{opacity:.44;transform:translate(-50%,42%) scale(1.1)}67%{opacity:.36;transform:translate(-50%,42%) scale(.99)}83%{opacity:.46;transform:translate(-50%,41.5%) scale(1.06)}}
+@keyframes flame-flicker-core{0%,100%{opacity:.35;transform:scale(.9)}22%{opacity:.6;transform:scale(1.12)}41%{opacity:.32;transform:scale(.86)}63%{opacity:.55;transform:scale(1.06)}79%{opacity:.4;transform:scale(.95)}}
+.logo-spark{position:absolute;bottom:0;border-radius:999px;background:radial-gradient(circle,#ffe98a 0%,#ffb03a 42%,#fb8c4a 62%,rgba(232,93,31,0) 80%);opacity:0;animation:spark-rise 3.1s ease-in infinite;will-change:transform,opacity}
+@keyframes spark-rise{0%{transform:translate(0,0) scale(1);opacity:0}10%{opacity:var(--peak,.9)}30%{transform:translate(calc(var(--sway,6px) * .55 * var(--fx-travel)),calc(var(--rise,52px) * -.34 * var(--fx-travel))) scale(.85);opacity:calc(var(--peak,.9) * .92)}55%{transform:translate(calc(var(--sway,6px) * var(--fx-travel)),calc(var(--rise,52px) * -.62 * var(--fx-travel))) scale(.64);opacity:calc(var(--peak,.9) * .72)}78%{transform:translate(calc(var(--sway2,-8px) * var(--fx-travel)),calc(var(--rise,52px) * -.85 * var(--fx-travel))) scale(.44);opacity:calc(var(--peak,.9) * .42)}100%{transform:translate(calc(var(--sway3,var(--sway2,-8px)) * var(--fx-travel)),calc(var(--rise,52px) * -1 * var(--fx-travel))) scale(.22);opacity:0}}
+.logo-spark--pop{background:radial-gradient(circle,#fff3b0 0%,#ffd94d 38%,#fb8c4a 62%,rgba(232,93,31,0) 80%);box-shadow:0 0 10px 3px rgba(255,180,60,.55);animation-name:spark-pop}
+@keyframes spark-pop{0%,58%{transform:translate(0,0) scale(.4);opacity:0}63%{transform:translate(calc(var(--sway,8px) * .3 * var(--fx-travel)),calc(-14px * var(--fx-travel))) scale(1.55);opacity:1}74%{transform:translate(calc(var(--sway,8px) * .7 * var(--fx-travel)),calc(var(--rise,74px) * -.55 * var(--fx-travel))) scale(.9);opacity:.85}88%{transform:translate(calc(var(--sway2,-6px) * var(--fx-travel)),calc(var(--rise,74px) * -.9 * var(--fx-travel))) scale(.4);opacity:.3}100%{transform:translate(calc(var(--sway2,-6px) * var(--fx-travel)),calc(var(--rise,74px) * -1 * var(--fx-travel))) scale(.25);opacity:0}}
+@media (prefers-reduced-motion:reduce){.logo-flame-glow{animation-duration:3.6s}.logo-flame-glow::after{animation-duration:2.4s}}
+.badge{position:relative}
+.seal-glow{animation:seal-glow 2.4s ease-in-out infinite}
+@keyframes seal-glow{0%,100%{filter:drop-shadow(0 0 2px rgba(232,93,31,.45))}50%{filter:drop-shadow(0 0 8px rgba(255,170,60,.9))}}
+.seal-shine{position:absolute;inset:0;overflow:hidden;border-radius:999px;pointer-events:none}
+.seal-shine::before{content:"";position:absolute;top:-25%;bottom:-25%;left:-50%;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-18deg);animation:seal-shine 2.8s ease-in-out infinite}
+@keyframes seal-shine{0%,52%{left:-50%}82%,100%{left:118%}}
+.seal-star{position:absolute;line-height:1;color:#ffd94d;text-shadow:0 0 6px rgba(255,200,60,.95),0 0 2px rgba(255,255,255,.8);pointer-events:none;animation:seal-twinkle 1.6s ease-in-out infinite}
+@keyframes seal-twinkle{0%,100%{transform:scale(.5) rotate(0deg);opacity:.3}50%{transform:scale(1.2) rotate(28deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.seal-glow{animation-duration:4s}.seal-shine::before{animation-duration:5s}.seal-star{animation-duration:3s}}
 </style>
 </head>
 <body class="forest-bg">
 <header class="site-head">
-  <h1 class="site-logo-wrap"><img class="site-logo-img" src="assets/campmap-logo.png" alt="キャンプ場マップ"></h1>
+  <h1 class="site-logo-wrap"><img class="site-logo-img" src="assets/campmap-logo.png" alt="キャンプ場マップ"><span class="logo-sparks" id="logo-sparks" aria-hidden="true"><span class="logo-flame-glow"></span></span></h1>
   <div class="logo-chips"><span class="logo-chip" id="logo-total">全902件</span></div>
 </header>
 <div class="wrap" style="padding-top:.5rem">
@@ -227,6 +254,7 @@ footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.25rem 0 2.5r
         <li>各観点は、なっぷ・Googleなど各種サイトの口コミを根拠に<b>★5（0.5刻み）</b>で付けています。根拠は各施設の詳細にあるスコアノートに記載しています。</li>
         <li><b>総合スコアは100点満点</b>で、順位は総合点の高い順→同点ならGoogle評価の高い順→id順で決まります。</li>
         <li>材料がない観点は推測で埋めず<b>「未評価」</b>として、計算から外しています。</li>
+        <li>総合スコア自体が付いていない施設は<b>順位を付けず</b>、ランキング表示では採点済みの施設の後にそのまま掲載しています。</li>
         <li>本人の個人評価と「おすすめ」マークは、<b>点数・順位には影響しません</b>。</li>
       </ol>
       <p class="fn">※総合点の較正は追加した時期（バッチ）によって異なります。後期バッチは「40＋8.7×採点済み観点の平均」で較正していますが、初期バッチにはGoogle評価などを見た手動調整が入っており、全バッチ一律の計算式ではありません。</p>
@@ -235,11 +263,15 @@ footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.25rem 0 2.5r
 </div>
 <header class="top">
   <div class="wrap">
-    <div class="tabs" role="tablist" aria-label="表示切り替え">
-      <button type="button" role="tab" data-tab="ranking" aria-selected="true">ランキング</button>
-      <button type="button" role="tab" data-tab="list" aria-selected="false">マスタ</button>
+    <div class="tabs" role="group" aria-label="表示切替">
+      <button type="button" data-view="ranking" aria-pressed="true">ランキング表示</button>
+      <button type="button" data-view="all" aria-pressed="false">全表示</button>
     </div>
     <div id="filters-open" class="filters">
+      <div class="filters-head">
+        <span class="filters-title">検索・絞り込み</span>
+        <button type="button" class="close-filters-top" id="collapse-btn-top" aria-label="検索・絞り込みを閉じる">閉じる ▲</button>
+      </div>
       <label for="kw">キーワード</label>
       <input type="search" id="kw" placeholder="施設名・エリア・特徴で検索" autocomplete="off">
       <div class="row2">
@@ -305,7 +337,7 @@ const PHOTOS = window.CAMP_PHOTOS || {};
 const POINTS = window.CAMP_POINTS || {};
 const BOOKING = window.CAMP_BOOKING || {};
 const PREF_ORDER = ["東京都","神奈川県","千葉県","埼玉県","茨城県","栃木県","群馬県","長野県","山梨県","静岡県","新潟県"];
-const state = { tab:"ranking", kw:"", pref:"", sort:"score", filtersOpen:true, feeCap:null, freeOnly:false, scoreMin:null, feats:{}, photoOnly:false, bookingOnly:false, userPos:null };
+const state = { view:"ranking", kw:"", pref:"", sort:"score", filtersOpen:true, feeCap:null, freeOnly:false, scoreMin:null, feats:{}, photoOnly:false, bookingOnly:false, userPos:null };
 
 /* 現在地から近い順＋条件ミックス検索（スペース版 App.tsx と同一仕様・同一チップ）。
    特徴チップはカタログの実テキスト（feat/onsen/type/おすすめポイント）に
@@ -485,9 +517,9 @@ function campNameHTML(name, maxUnits){
 }
 /* ランキングカードの施設名：名前ごとの自動サイズ調整（スペース版 RankingName と同一実装）。
    フォントサイズは、カード本文の幅（.rank-body の container-type による 100cqw）を
-   名前の表示幅（fitNameUnits：Kaisei Decol の実測グリフ幅ベースの em 単位）で割り、
+   名前の表示幅（fitNameUnits：実測グリフ幅ベースの em 単位。全角1.0emは Zen Maru Gothic でも同一のためモデルは不変）で割り、
    下限12px・上限20px にクランプする。これにより短い名前は最大20pxまで大きく、
-   長い名前は1行に収まるまで自動で小さくなる（最太800は維持）。
+   長い名前は1行に収まるまで自動で小さくなる（最太900＝Zen Maru Gothic Black）。
    括弧のある名前は従来どおり括弧の手前で改行して括弧から2行目にし、より長い行に合わせてサイズを決める。
    12pxでも1行に収まらない名前（全902件中6件）だけは、従来のキリの良い区切りでの2行分割にフォールバックする。 */
 function fitNameUnits(line){
@@ -529,7 +561,7 @@ function starsHTML(value, big){
   return '<span class="stars'+(big?" big":"")+'"><span class="base">★★★★★</span><span class="fill" style="width:'+pct+'%">★★★★★</span></span><span class="val'+(big?" big":"")+'">'+value.toFixed(1)+'</span>';
 }
 function badgeHTML(){
-  return '<span class="badge" role="img" aria-label="おすすめ"><svg viewBox="0 0 110 54" width="72" height="35" aria-hidden="true"><polygon points="55.0,0.0 66.0,5.1 78.9,2.7 85.9,9.4 98.0,10.2 99.6,17.2 108.6,21.0 104.5,27.0 108.6,33.0 99.6,36.8 98.0,43.8 85.9,44.6 78.9,51.3 66.0,48.9 55.0,54.0 44.0,48.9 31.1,51.3 24.1,44.6 12.0,43.8 10.4,36.8 1.4,33.0 5.5,27.0 1.4,21.0 10.4,17.2 12.0,10.2 24.1,9.4 31.1,2.7 44.0,5.1" fill="#e85d1f" stroke="#fff" stroke-width="2"/><text x="55" y="32" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">おすすめ！</text></svg></span>';
+  return '<span class="badge" role="img" aria-label="おすすめ"><svg class="seal-glow" viewBox="0 0 110 54" width="72" height="35" aria-hidden="true"><polygon points="55.0,0.0 66.0,5.1 78.9,2.7 85.9,9.4 98.0,10.2 99.6,17.2 108.6,21.0 104.5,27.0 108.6,33.0 99.6,36.8 98.0,43.8 85.9,44.6 78.9,51.3 66.0,48.9 55.0,54.0 44.0,48.9 31.1,51.3 24.1,44.6 12.0,43.8 10.4,36.8 1.4,33.0 5.5,27.0 1.4,21.0 10.4,17.2 12.0,10.2 24.1,9.4 31.1,2.7 44.0,5.1" fill="#e85d1f" stroke="#fff" stroke-width="2"/><text x="55" y="32" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">おすすめ！</text></svg><span class="seal-shine"></span><span class="seal-star" style="top:-7px;left:6px;font-size:12px">✦</span><span class="seal-star" style="top:-3px;right:3px;font-size:10px;animation-delay:.55s">✦</span><span class="seal-star" style="bottom:-6px;left:42%;font-size:11px;animation-delay:1.05s">✦</span><span class="seal-star" style="top:38%;right:-8px;font-size:9px;animation-delay:.85s">✦</span></span>';
 }
 /* 総合順位：全件（絞り込みなし）をスペース版と同一の並び
    （総合スコア降順 → Google評価降順 → id昇順）で固定算出する。
@@ -539,7 +571,10 @@ const TOTAL = CAMPS.length;
 const logoTotal = document.getElementById("logo-total");
 if(logoTotal) logoTotal.textContent = "全" + TOTAL + "件";
 const GLOBAL_RANK = {};
-[...CAMPS].sort(byScore).forEach(function(c, i){ GLOBAL_RANK[c.id] = i + 1; });
+/* 総合スコア未採点の施設（scoreOverall == null）には順位を付けない
+   （スペース版と同一仕様・2026-12-08）：掲載自体は残し、スコア順では
+   採点済み施設の後に並ぶが、カード・詳細とも順位バッジは出ない。 */
+[...CAMPS].filter(function(c){ return c.scoreOverall != null; }).sort(byScore).forEach(function(c, i){ GLOBAL_RANK[c.id] = i + 1; });
 function rankBadgeHTML(c, size){
   const rank = GLOBAL_RANK[c.id];
   if(rank == null || TOTAL <= 0) return '';
@@ -624,7 +659,7 @@ function filtered(){
     }
     return true;
   });
-  /* 並び順はランキング／マスタ両タブに効く（以前はランキングタブが
+  /* 並び順はランキング表示／全表示の両方に効く（以前はランキングが
      常にスコア順で固定され、料金が安い順を選んでも変わらなかった）。
      総合順位バッジは GLOBAL_RANK の固定順位なので並び替えの影響なし。
      近い順は座標のある施設を距離昇順にし、座標のない施設は
@@ -645,7 +680,7 @@ function renderRanking(list){
   let html = '<div style="padding-top:1rem"><ol class="rank">';
   list.forEach(function(c){
     const rank = GLOBAL_RANK[c.id];
-    html += '<li><button type="button" class="card" data-open="'+c.id+'" aria-label="（総合'+rank+'位） '+esc(c.name)+'の詳細を開く">'
+    html += '<li><button type="button" class="card" data-open="'+c.id+'" aria-label="'+(rank != null ? '（総合'+rank+'位） ' : '')+esc(c.name)+'の詳細を開く">'
       + '<span class="photo-wrap">' + photoHTML(c, "rank-photo") + rankBadgeHTML(c) + '</span>'
       + '<span class="rank-body">'
       + '<span style="display:block;min-width:0">'+rankingNameHTML(c.name)
@@ -675,7 +710,12 @@ function renderList(list){
   return html + '</ul>';
 }
 function render(){
-  const list = filtered();
+  let list = filtered();
+  /* 表示切替（旧「マスタ」タブは廃止し、ランキング内の切替にした）:
+     「全表示」は登録順（id 昇順＝マスタ順）。ただし並び替えが既定の
+     総合スコア順以外に選ばれている場合は、その順序が全表示でも
+     効く（スペース版と同一仕様）。 */
+  if(state.view==="all" && state.sort==="score"){ list = list.slice().sort(function(a,b){ return a.id-b.id; }); }
   document.getElementById("filter-cnt").textContent = list.length + "件";
   const parts = [];
   if(state.kw.trim()) parts.push("「"+state.kw.trim()+"」");
@@ -689,7 +729,7 @@ function render(){
   if(state.sort==="distance" && state.userPos) parts.push("現在地から近い順");
   document.getElementById("filter-sum-text").textContent = parts.length ? parts.join("・") : "絞り込みなし";
   const main = document.getElementById("main");
-  main.innerHTML = state.tab==="ranking" ? renderRanking(list) : renderList(list);
+  main.innerHTML = state.view==="ranking" ? renderRanking(list) : renderList(list);
   main.querySelectorAll("[data-open]").forEach(function(el){ el.addEventListener("click", function(){ openDetail(Number(el.getAttribute("data-open"))); }); });
   wireGalleries(main);
 }
@@ -781,7 +821,8 @@ function openDetail(id){
     + (c.introUrl ? '<a class="btn line" href="'+esc(c.introUrl)+'" target="_blank" rel="noopener">紹介ページ</a>' : '')
     + '<a class="btn line" href="'+directionsUrl(c)+'" target="_blank" rel="noopener">Googleマップで経路案内</a>'
     + '</div></section></div></div>';
-  document.getElementById("detail-back").addEventListener("click", function(){ root.innerHTML=""; });
+  document.getElementById("detail-back").addEventListener("click", function(){ if (window.setDetailFx) window.setDetailFx(false); root.innerHTML=""; });
+  if (window.setDetailFx) window.setDetailFx(true);
   wireGalleries(root);
   root.querySelector(".detail").scrollTop = 0;
   window.scrollTo(0,0);
@@ -875,14 +916,47 @@ document.getElementById("reset-btn").addEventListener("click", function(){
   render();
 });
 document.getElementById("collapse-btn").addEventListener("click", function(){ setFiltersOpen(false); });
+document.getElementById("collapse-btn-top").addEventListener("click", function(){ setFiltersOpen(false); });
 document.getElementById("filters-closed").addEventListener("click", function(){ setFiltersOpen(true); });
 document.querySelectorAll(".tabs button").forEach(function(b){
   b.addEventListener("click", function(){
-    state.tab = b.getAttribute("data-tab");
-    document.querySelectorAll(".tabs button").forEach(function(x){ x.setAttribute("aria-selected", x===b ? "true" : "false"); });
+    state.view = b.getAttribute("data-view");
+    document.querySelectorAll(".tabs button").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
     render();
   });
 });
+/* ---- 遊び心エフェクト（スペース版 App.tsx と同一） ----
+   残るのはロゴの焚き火グロー＋火の粉と、おすすめシールの
+   キラキラだけ。全面の星空・木漏れ日・時間帯連動レイヤーは
+   2026-12-07 にユーザー指示（「画面のボツボツが気持ち悪い」）
+   で両版とも撤去済み。再追加しないこと。 */
+(function initFx(){
+  var fxTimer;
+  window.addEventListener("scroll", function(){
+    document.documentElement.classList.add("fx-scroll");
+    if (fxTimer) window.clearTimeout(fxTimer);
+    fxTimer = window.setTimeout(function(){ document.documentElement.classList.remove("fx-scroll"); }, 250);
+  }, { passive: true, capture: true });
+  var ls = document.getElementById("logo-sparks");
+  if (ls) {
+    // [left, size, delay, dur, sway, sway2, sway3, rise, peak, pop]
+    [[-14,6,0,3.4,10,-8,4,58,0.95,0],[-7,4,0.6,2.6,-7,6,-3,44,0.7,0],[2,7,1.3,3.9,13,3,10,64,1,0],[10,4,1.9,2.9,-11,-4,-9,48,0.75,0],[-11,3,2.4,2.3,6,10,5,40,0.6,0],[6,5,0.35,3.1,-5,-12,-6,54,0.85,0],[0,3.5,1.7,2.5,8,7,12,46,0.65,0],[-4,5.5,2.8,4.3,-13,-2,-8,66,0.9,0],[13,3,0.9,2.2,5,12,8,38,0.55,0],[-17,4.5,3.3,3.6,-4,-10,-14,60,0.8,0],[8,6.5,2.2,4.7,11,14,9,70,0.95,0],[-2,3,4,2.8,-9,2,-5,50,0.6,0],[4,4,1.05,3.2,7,-6,2,52,0.75,0],[-5,10,1.2,6.8,12,-8,-8,74,1,1],[7,8.5,4.4,7.6,-10,9,9,70,1,1]].forEach(function(s){
+      var sp = document.createElement("span");
+      sp.className = s[9] ? "logo-spark logo-spark--pop" : "logo-spark";
+      sp.style.left = s[0] + "px";
+      sp.style.width = s[1] + "px";
+      sp.style.height = s[1] + "px";
+      sp.style.animationDelay = s[2] + "s";
+      sp.style.animationDuration = s[3] + "s";
+      sp.style.setProperty("--sway", s[4] + "px");
+      sp.style.setProperty("--sway2", s[5] + "px");
+      sp.style.setProperty("--sway3", s[6] + "px");
+      sp.style.setProperty("--rise", s[7] + "px");
+      sp.style.setProperty("--peak", s[8]);
+      ls.appendChild(sp);
+    });
+  }
+})();
 render();
 </script>
 </body>
