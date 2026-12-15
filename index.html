@@ -86,6 +86,10 @@ header.top .wrap{width:100%}
 .fchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .fchip.geo{border-color:var(--ember);color:var(--ember);font-weight:700}
 .fchip.geo[aria-pressed="true"]{background:var(--ember);border-color:var(--ember);color:#fff}
+/* こだわり条件パネル（2026-12-15 スペース側最終形）: 見出し14px bold、チップは1行4個・タイル40px・文字13px・間隔6px */
+#filters-open .flabel{font-size:14px;font-weight:700;color:var(--text);margin:.7rem 0 .3rem}
+#filters-open .fchips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:0}
+#filters-open .fchip{display:flex;align-items:center;justify-content:center;text-align:center;min-height:40px;padding:.3rem .2rem;font-size:13px;line-height:1.2;border-radius:12px;word-break:break-all}
 .geo-note{font-size:.75rem;color:var(--dim);margin-left:.4rem}
 .geo-err{font-size:.75rem;font-weight:700;color:var(--ember);margin-left:.4rem}
 /* 操作パネル（2026-12-09 視認性改善・スペース版と同一）: 都県／並び替え／現在地の3操作を淡い緑の帯にまとめる */
@@ -128,6 +132,32 @@ header.top .wrap{width:100%}
 .diag-back{margin-top:.75rem;min-height:44px;padding:.5rem .75rem;border:none;background:none;color:var(--accent);font-weight:700;cursor:pointer;font-size:.9rem}
 .diag-actions{display:flex;flex-direction:column;gap:.5rem;margin-top:1.25rem}
 .diag-actions .btn{min-height:52px;display:flex;align-items:center;justify-content:center;width:100%}
+/* 診断結果（2026-12-15 8問化）: タイプ名＋回答サマリー＋理由チップ＋回答変更パネル */
+.diag-type{margin-top:1rem;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:1rem;box-shadow:0 1px 2px rgba(59,42,16,.07)}
+.diag-type .tlabel{font-size:.75rem;font-weight:700;color:var(--dim)}
+.diag-type .tname{font-size:1.3rem;font-weight:900;line-height:1.4;color:var(--accent-strong);margin-top:.15rem}
+.diag-summary{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem}
+.diag-summary .schip{border:1px solid var(--border);background:var(--accent-soft);color:var(--accent-strong);border-radius:999px;padding:.2rem .6rem;font-size:.75rem;font-weight:700}
+.diag-rank{display:inline-block;background:var(--ember);color:#fff;border-radius:999px;padding:.15rem .65rem;font-size:.8rem;font-weight:900;margin-bottom:.35rem}
+.diag-reason-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
+.diag-reason-chips .rchip{border-radius:999px;background:var(--accent-soft);color:var(--accent-strong);padding:.25rem .65rem;font-size:.75rem;font-weight:700;line-height:1.4}
+.diag-edit{margin-top:1rem;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);overflow:hidden}
+.diag-edit summary{list-style:none;cursor:pointer;padding:.8rem 1rem;font-weight:900;font-size:.92rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.diag-edit summary::-webkit-details-marker{display:none}
+.diag-edit summary .toggle{font-size:.75rem;font-weight:700;color:var(--dim);white-space:nowrap}
+.diag-edit summary .toggle .close{display:none}
+.diag-edit[open ] summary .toggle .open{display:none}
+.diag-edit[open ] summary .toggle .close{display:inline}
+.diag-edit-body{border-top:1px solid var(--border);padding:.75rem 1rem;display:flex;flex-direction:column;gap:.7rem}
+.diag-edit-row .qlab{font-size:.8rem;font-weight:900;color:var(--dim);margin-bottom:.3rem}
+.diag-edit-opts{display:flex;flex-wrap:wrap;gap:.35rem}
+.diag-edit-opt{border:1px solid var(--border);background:var(--surface);color:var(--dim);border-radius:999px;padding:.35rem .75rem;font-size:.82rem;font-weight:700;min-height:40px}
+.diag-edit-opt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.diag-list{list-style:none;margin:.5rem 0 0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.diag-list .card{padding:.75rem 1rem}
+.diag-list-row{display:flex;align-items:flex-start;gap:.75rem}
+.diag-list-row .thumb,.diag-list-row .ph.small{height:56px;width:80px}
+.diag-list-main{flex:1;min-width:0}
 .dist{font-weight:700;color:var(--ember)}
 .chip.distc{background:#ffead9;color:#c24e12;border:none}
 @media (prefers-color-scheme: dark){.chip.distc{background:#3a2618;color:#fb8c4a}}
@@ -199,7 +229,9 @@ ul.master .rank-name{font-size:1.25rem}
 .fbadge.onsenb{background:rgba(107,66,38,.12);color:#3e2716;border:2px solid #6b4226}
 .fbadge.kashikirib{background:var(--star);color:#2b2114;border:1px solid rgba(138,97,8,.6)}
 .fbadge.powerb{background:var(--text);color:var(--bg);border:1px solid rgba(43,33,20,.6)}
-.fbadge.nearbyb{background:var(--accent-soft);color:var(--accent-strong);border:2px solid var(--accent)}
+.fbadge.nearbyb{background:#eef6e9;color:var(--accent-strong);border:1.5px solid #9dbf8e;padding-left:.3rem;box-shadow:none}
+.fbadge .near-chip{display:inline-flex;align-items:center;justify-content:center;background:var(--ember);color:#fff;border-radius:999px;padding:.05rem .38rem;font-size:.68rem;font-weight:900;line-height:1.3}
+@media (prefers-color-scheme: dark){.fbadge.nearbyb{background:rgba(143,212,154,.12);border-color:rgba(143,212,154,.55)}}
 .fbadge.md{padding:.3rem .75rem;font-size:.82rem}
 @media (prefers-color-scheme: dark){.fbadge.bathb{background:rgba(124,192,245,.16);color:#7cc0f5;border-color:#7cc0f5}.fbadge.saunab{background:#3a2618;color:#fb8c4a;border-color:rgba(251,140,74,.7)}.fbadge.onsenb{background:rgba(201,154,103,.16);color:#e8d5b5;border-color:#c99a67}}
 /* 近隣施設セクション（詳細・スペース版と同一） */
@@ -265,24 +297,24 @@ section.blk h3{font-size:1rem;margin:0 0 .5rem}
 .note-fold[open ] summary .toggle .close{display:inline}
 .note-fold p{margin:0;border-top:1px solid var(--border);padding:.75rem 1rem;font-size:.9rem;line-height:1.6}
 /* ---- 総合スコアの根拠プルダウン（詳細最下部・初期は閉、2026-12-09） ---- */
-.basis-fold{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow:hidden}
-.basis-fold summary{display:flex;align-items:center;justify-content:space-between;gap:.5rem;list-style:none;cursor:pointer;padding:.8rem 1rem;font-weight:900;font-size:1rem}
+.basis-fold{border:none;background:none}
+.basis-fold summary{display:inline-flex;align-items:center;gap:.4rem;list-style:none;cursor:pointer;padding:.25rem 0;font-weight:400;font-size:12px;color:var(--dim);text-decoration:underline dotted;text-underline-offset:3px}
 .basis-fold summary::-webkit-details-marker{display:none}
-.basis-fold summary .toggle{font-size:.75rem;font-weight:700;color:var(--dim);white-space:nowrap}
+.basis-fold summary .toggle{font-size:12px;font-weight:400;color:var(--dim);white-space:nowrap}
 .basis-fold summary .toggle .close{display:none}
 .basis-fold[open ] summary .toggle .open{display:none}
 .basis-fold[open ] summary .toggle .close{display:inline}
-.basis-fold .basis-body{border-top:1px solid var(--border);padding:.75rem 1rem}
+.basis-fold .basis-body{padding:.5rem 0}
 .basis-fold .basis-body p{margin:0}
 /* ---- Scoring guide (スペース版 ScoringGuide と同一文言・初期状態は閉) ---- */
-.scoring-guide{max-width:48rem;margin:.75rem auto 0;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
-.scoring-guide summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;list-style:none;cursor:pointer;padding:.7rem .9rem;font-weight:900;font-size:.92rem;font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif}
+.scoring-guide{max-width:48rem;margin:.5rem auto 0;border:none;background:none}
+.scoring-guide summary{display:inline-flex;align-items:center;gap:.4rem;list-style:none;cursor:pointer;padding:.25rem 0;font-weight:400;font-size:12px;color:var(--dim);text-decoration:underline dotted;text-underline-offset:3px}
 .scoring-guide summary::-webkit-details-marker{display:none}
-.scoring-guide summary .toggle{font-size:.8rem;font-weight:700;color:var(--accent);white-space:nowrap}
+.scoring-guide summary .toggle{font-size:12px;font-weight:400;color:var(--dim);white-space:nowrap}
 .scoring-guide summary .toggle .close{display:none}
 .scoring-guide[open ] summary .toggle .open{display:none}
 .scoring-guide[open ] summary .toggle .close{display:inline}
-.scoring-guide .guide-body{border-top:1px solid var(--border);padding:.75rem .9rem .9rem;font-size:.9rem;line-height:1.7}
+.scoring-guide .guide-body{padding:.5rem 0 .25rem;font-size:.88rem;line-height:1.7}
 .scoring-guide .guide-body ol{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.5rem}
 .scoring-guide .guide-body .fn{margin:.6rem 0 0;font-size:.78rem;color:var(--dim);line-height:1.6}
 .btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
@@ -351,7 +383,7 @@ footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.25rem 0 2.5r
   </details>
 </div>
 <div class="wrap">
-  <button type="button" id="diag-open" class="diag-btn" aria-label="おすすめ診断を開く"><span class="t">おすすめ診断</span><span class="s">5つの質問に答えるだけで、ぴったりのキャンプ場を提案します</span></button>
+  <button type="button" id="diag-open" class="diag-btn" aria-label="おすすめ診断を開く"><span class="t">おすすめ診断</span><span class="s">8つの質問に答えるだけで、ぴったりのキャンプ場を提案します</span></button>
 </div>
 <header class="top">
   <div class="wrap">
@@ -400,6 +432,8 @@ footer{border-top:1px solid var(--border);margin-top:2rem;padding:1.25rem 0 2.5r
       <div class="fchips" id="score-chips"></div>
       <p class="flabel">特徴</p>
       <div class="fchips" id="feat-chips"></div>
+      <p class="flabel">近隣施設</p>
+      <div class="fchips" id="nearby-chips"></div>
       <div class="checks">
         <label><input type="checkbox" id="photo-only"> 写真ありのみ</label>
         <label><input type="checkbox" id="booking-only"> 予約できるところのみ</label>
@@ -507,18 +541,20 @@ function bathSaunaKind(c){
   if(sauna) return "sauna";
   return null;
 }
-/* 施設バッジ（2026-12-09・スペース版と同一判定・同一件数。全6種＋近隣）:
-   グランピング 76件／温泉 229件／貸切 34件／風呂 269件／サウナ 121件／
-   電源 183件（全1,230件中）。優先順は グランピング→温泉→貸切→風呂→
-   サウナ→電源→近隣あり。カードは最大4つ、詳細は全部出す。
+/* 施設バッジ（2026-12-09・スペース版と同一判定・同一件数。自設備6種＋
+   近隣カテゴリ5種）: グランピング 76件／温泉 229件／貸切 34件／
+   風呂 269件／サウナ 121件／電源 183件（全1,230件中）。優先順は
+   グランピング→温泉→貸切→風呂→サウナ→電源→近隣カテゴリ
+   （スパ銭→スーパー→コンビニ→百均→ご飯）。カードは全体で最大6つ、
+   詳細は全部出す（2026-12-14〜15）。
    風呂・サウナは bathSaunaKind（施設自身の設備のみ）から個別に導出し、
    両方ある施設は両方のバッジを並べる。温泉は特徴チップ「温泉あり」と
    同一判定、電源はチップ「電源サイト」と同一判定、貸切は空き具合の
    再採点の CROWD_KASHIKIRI_IDS（34件）と同一根拠。グランピングは
    施設名／type／feat／おすすめポイントに「グランピング」または
    GLAMPING／GLAMP の明記がある施設のみ（英語表記のみは 408 の1件）。
-   近隣ありは専用データ nearby.js（CAMP_NEARBY）がある施設のみで、
-   2026-12-09 時点では収集中のため 0件。 */
+   近隣カテゴリバッジは専用データ nearby.js（CAMP_NEARBY）にその
+   カテゴリが1件以上ある施設のみ。 */
 function hasOwnBath(c){ const k = bathSaunaKind(c); return k === "both" || k === "bath"; }
 function hasOwnSauna(c){ const k = bathSaunaKind(c); return k === "both" || k === "sauna"; }
 function isGlamping(c){
@@ -545,11 +581,74 @@ function nearbyOf(c){
     return (items || []).filter(function(it){ return it && typeof it.name === "string" && it.name !== ""; })
       .map(function(it){ return { name: it.name, distance: formatNearbyDistance(it.distance) }; });
   }
-  const out = { super: norm(n.super), conveni: norm(n.conveni), onsen: norm(n.onsen), hyakkin: norm(n.hyakkin), restaurant: norm(n.restaurant) };
-  const total = out.super.length + out.conveni.length + out.onsen.length + out.hyakkin.length + out.restaurant.length;
+  /* nearby.js のご飯カテゴリのキーは food（旧コードは restaurant と
+     読み違えてご飯が一切表示されなかったため、food を正として読む。
+     restaurant キーが来ても拾えるよう両方を合算する）。 */
+  const out = { super: norm(n.super), conveni: norm(n.conveni), onsen: norm(n.onsen), hyakkin: norm(n.hyakkin), food: norm(n.food).concat(norm(n.restaurant)) };
+  const total = out.super.length + out.conveni.length + out.onsen.length + out.hyakkin.length + out.food.length;
   return total > 0 ? out : null;
 }
 function hasNearby(c){ return nearbyOf(c) != null; }
+/* 近隣カテゴリ（2026-12-14〜15 スペース側仕様）: バッジ・絞り込み・診断で共通。
+   並びは スパ銭→スーパー→コンビニ→百均→ご飯。判定は nearby.js の表示データに
+   そのカテゴリが1件以上あること。 */
+const NEARBY_CATS = [
+  { key:"onsen", label:"スパ銭", filterLabel:"近隣にスパ銭あり" },
+  { key:"super", label:"スーパー", filterLabel:"近隣にスーパーあり" },
+  { key:"conveni", label:"コンビニ", filterLabel:"近隣にコンビニあり" },
+  { key:"hyakkin", label:"百均", filterLabel:"近隣に百均あり" },
+  { key:"food", label:"ご飯", filterLabel:"近隣にご飯あり" }
+];
+function nearbyItemsOf(c, key){
+  const n = nearbyOf(c);
+  return n ? (n[key] || []) : [];
+}
+function hasNearbyCat(c, key){ return nearbyItemsOf(c, key).length > 0; }
+/* 近隣施設までの近さを「分相当」に換算する（診断の採点用）。
+   距離表記は nearby.js 実データの形式（車で約○分／徒歩約○分／約○m／
+   約○km／近隣／隣接／徒歩圏内）に合わせ、読めない表記は null。 */
+function nearbyMinutesOf(distance){
+  const d = String(distance || "");
+  if(d.includes("隣接")) return 1;
+  if(d.includes("近隣")) return 3;
+  if(d.includes("徒歩圏内")) return 5;
+  let m = d.match(/(\d+)時間(\d+)分/);
+  if(m) return Number(m[1]) * 60 + Number(m[2]);
+  m = d.match(/約\s*([\d.]+)\s*分/);
+  if(m) return Number(m[1]);
+  m = d.match(/約\s*([\d.]+)\s*km/);
+  if(m) return Number(m[1]) * 4;
+  m = d.match(/約\s*([\d,]+)\s*m/);
+  if(m) return Number(m[1].replace(/,/g, "")) / 80;
+  return null;
+}
+function nearestNearby(c, keys){
+  let best = null;
+  keys.forEach(function(key){
+    nearbyItemsOf(c, key).forEach(function(it){
+      const min = nearbyMinutesOf(it.distance);
+      const cand = { key:key, item:it, minutes:min };
+      if(!best || (min != null && (best.minutes == null || min < best.minutes))) best = cand;
+    });
+  });
+  return best;
+}
+/* 近さの採点: 一番近い施設の分相当で段階化。データが無ければ0点
+   （推測で加点しない）。距離が読めない場合は中程度に評価する。 */
+function nearbyClosenessScore(c, keys, maxScore){
+  const best = nearestNearby(c, keys);
+  if(!best) return { score:0, best:null };
+  const min = best.minutes;
+  let ratio;
+  if(min == null) ratio = 0.5;
+  else if(min <= 5) ratio = 1;
+  else if(min <= 10) ratio = 0.85;
+  else if(min <= 15) ratio = 0.7;
+  else if(min <= 20) ratio = 0.55;
+  else if(min <= 30) ratio = 0.4;
+  else ratio = 0.25;
+  return { score:maxScore * ratio, best:best };
+}
 const ICON_TENT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 12 8.5 20h7L12 12z"/></svg>';
 const ICON_DROP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.7 12 2.7z"/></svg>';
 const ICON_HEAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 20c-1.2-2.2 1.2-3.4 0-5.6M12 20c-1.2-2.2 1.2-3.4 0-5.6M17 20c-1.2-2.2 1.2-3.4 0-5.6"/></svg>';
@@ -566,14 +665,19 @@ function facilityBadgesHTML(c, md, max){
   if(hasOwnBath(c)) all.push('<span class="'+cls+' bathb">'+ICON_DROP+'風呂</span>');
   if(hasOwnSauna(c)) all.push('<span class="'+cls+' saunab">'+ICON_HEAT+'サウナ</span>');
   if(hasPowerSite(c)) all.push('<span class="'+cls+' powerb">'+ICON_PLUG+'電源</span>');
-  if(hasNearby(c)) all.push('<span class="'+cls+' nearbyb">'+ICON_WALK+'近隣あり</span>');
+  /* 近隣はカテゴリ別バッジ（淡い緑の輪郭ピル＋オレンジの「近」チップ）を
+     自設備バッジの後に スパ銭→スーパー→コンビニ→百均→ご飯 の順で並べる。
+     旧「近隣あり」まとめバッジは廃止（2026-12-14〜15）。 */
+  NEARBY_CATS.forEach(function(cat){
+    if(hasNearbyCat(c, cat.key)) all.push('<span class="'+cls+' nearbyb"><span class="near-chip">近</span>'+cat.label+'</span>');
+  });
   const shown = (max != null) ? all.slice(0, max) : all;
   return shown.length ? '<span class="badge-row">'+shown.join("")+'</span>' : "";
 }
 function nearbySectionHTML(c){
   const n = nearbyOf(c);
   if(!n) return "";
-  const cats = [["温浴施設", n.onsen], ["スーパー・コンビニ", n.super.concat(n.conveni)], ["ご飯", n.restaurant], ["100均", n.hyakkin]];
+  const cats = [["温浴施設", n.onsen], ["スーパー・コンビニ", n.super.concat(n.conveni)], ["ご飯", n.food], ["100均", n.hyakkin]];
   let h = '<section class="blk" aria-label="近隣施設"><h3 class="font-display">近隣施設</h3><div class="nearby-folds">';
   cats.forEach(function(cat){
     if(!cat[1].length) return;
@@ -603,6 +707,12 @@ const FEATURE_CHIPS = [
   { key:"stars", label:"星空", test:function(c){ return campText(c).includes("星空"); } },
   { key:"tebura", label:"手ぶらOK", test:function(c){ return campText(c).includes("手ぶら"); } }
 ];
+/* 近隣カテゴリ別絞り込みチップ（こだわり条件・2026-12-14〜15）。
+   既存の特徴チップと同じ state.feats で AND 条件・件数表示に乗せる。 */
+const NEARBY_CHIPS = NEARBY_CATS.map(function(cat){
+  return { key:"nearby-"+cat.key, label:cat.filterLabel, test:function(c){ return hasNearbyCat(c, cat.key); } };
+});
+const ALL_FILTER_CHIPS = FEATURE_CHIPS.concat(NEARBY_CHIPS);
 const FEE_CAPS = [2000, 3000, 5000];
 const SCORE_MINS = [75, 80, 85];
 function haversineKm(a, b){
@@ -808,10 +918,37 @@ const VP = [["空き具合","scoreCrowd"],["景色","scoreView"],["値段","scor
 function vpRows(c, big){
   return VP.map(function(v){ return '<span class="vp"><span class="lab">'+v[0]+'</span>'+starsHTML(c[v[1]], big)+'</span>'; }).join("");
 }
+/* うろ覚え検索の正規化（2026-12-14〜15 スペース側仕様）:
+   施設名側・検索ワード側の両方に同じ正規化をかけて照合する。
+   NFKC → ひらがな→カタカナ → 小さいカナ拡大 → ヂ→ジ／ヅ→ズ →
+   長音除去 → 空白除去（英字は小文字化）。例:「ニューブリッジ」で
+   「ニューブリッヂキャンプ場」がヒットする。 */
+function normalizeSearchText(str){
+  let t = String(str == null ? "" : str).normalize("NFKC");
+  t = t.replace(/[\u3041-\u3096]/g, function(ch){ return String.fromCharCode(ch.charCodeAt(0) + 0x60); });
+  const SMALL = { "ァ":"ア", "ィ":"イ", "ゥ":"ウ", "ェ":"エ", "ォ":"オ", "ッ":"ツ", "ャ":"ヤ", "ュ":"ユ", "ョ":"ヨ", "ヮ":"ワ", "ヵ":"カ", "ヶ":"ケ" };
+  t = t.replace(/[ァィゥェォッャュョヮヵヶ]/g, function(ch){ return SMALL[ch]; });
+  t = t.split("ヂ").join("ジ").split("ヅ").join("ズ");
+  t = t.split("ー").join("");
+  t = t.replace(/[\s　]+/g, "");
+  return t.toLowerCase();
+}
+const SEARCH_NORM_CACHE = {};
+function campSearchText(c){
+  return c.name+" "+c.pref+" "+c.area+" "+c.addr+" "+c.feat+" "+c.type+" "+(POINTS[c.id] || []).join(" ");
+}
+function campSearchTextNorm(c){
+  if(!(c.id in SEARCH_NORM_CACHE)) SEARCH_NORM_CACHE[c.id] = normalizeSearchText(campSearchText(c));
+  return SEARCH_NORM_CACHE[c.id];
+}
 function filtered(){
   /* キーワードは空白（半角・全角）区切りの複数語AND検索：
-     全ての語が施設テキストのどこかに含まれるものだけ残す。 */
+     全ての語が施設テキストのどこかに含まれるものだけ残す。
+     照合は原文一致とうろ覚え（正規化）一致の両方で行い、
+     原文で全語一致した施設を優先表示する（下の並び替え後段）。 */
   const kwTokens = state.kw.trim().split(/[\s　]+/).filter(function(t){ return t.length > 0; });
+  const kwTokensNorm = kwTokens.map(normalizeSearchText);
+  const kwTier = {};
   const list = CAMPS.filter(function(c){
     if(state.pref && c.pref!==state.pref) return false;
     /* 料金上限は最安料金が判明していて上限以内の施設だけ通す。 */
@@ -819,12 +956,18 @@ function filtered(){
     /* 無料のみ：最安料金がちょうど0円の施設だけ通す。 */
     if(state.freeOnly && c.feeMin!==0) return false;
     if(state.scoreMin!=null && (c.scoreOverall ?? -1)<state.scoreMin) return false;
-    for(const f of FEATURE_CHIPS){ if(state.feats[f.key] && !f.test(c)) return false; }
+    for(const f of ALL_FILTER_CHIPS){ if(state.feats[f.key] && !f.test(c)) return false; }
     if(state.photoOnly && !(PHOTOS[c.id] && PHOTOS[c.id].length)) return false;
     if(state.bookingOnly && !BOOKING[c.id]) return false;
     if(kwTokens.length){
-      const hay = c.name+" "+c.pref+" "+c.area+" "+c.addr+" "+c.feat+" "+c.type+" "+(POINTS[c.id] || []).join(" ");
-      if(!kwTokens.every(function(t){ return hay.includes(t); })) return false;
+      const hay = campSearchText(c);
+      if(kwTokens.every(function(t){ return hay.includes(t); })){
+        kwTier[c.id] = 0;
+      } else {
+        const hayNorm = campSearchTextNorm(c);
+        if(!kwTokensNorm.every(function(t){ return t === "" || hayNorm.includes(t); })) return false;
+        kwTier[c.id] = 1;
+      }
     }
     return true;
   });
@@ -842,27 +985,40 @@ function filtered(){
   else if(state.sort==="fee"){ list.sort(function(a,b){ return (a.feeMin ?? Number.MAX_SAFE_INTEGER)-(b.feeMin ?? Number.MAX_SAFE_INTEGER) || byScore(a,b); }); }
   else if(state.sort==="google"){ list.sort(function(a,b){ return (b.googleRating ?? -1)-(a.googleRating ?? -1) || byScore(a,b); }); }
   else if(state.sort==="distance" && state.userPos){ list.sort(function(a,b){ return (distOf(a) ?? Number.MAX_SAFE_INTEGER)-(distOf(b) ?? Number.MAX_SAFE_INTEGER) || byScore(a,b); }); }
+  else if(state.view==="all" && state.sort==="score"){ list.sort(function(a,b){ return a.id-b.id; }); }
   else { list.sort(byScore); }
+  /* 原文一致を優先表示: 選んだ並び順を保ったまま（安定ソート）、
+     原文で全語一致した施設を、うろ覚え一致だけの施設より前に出す。 */
+  if(kwTokens.length){ list.sort(function(a,b){ return (kwTier[a.id] || 0) - (kwTier[b.id] || 0); }); }
   return list;
 }
 function hasActiveFilters(){
-  return !!(state.kw.trim() || state.pref || state.feeCap!=null || state.freeOnly || state.scoreMin!=null || FEATURE_CHIPS.some(function(f){ return state.feats[f.key]; }) || state.photoOnly || state.bookingOnly);
+  return !!(state.kw.trim() || state.pref || state.feeCap!=null || state.freeOnly || state.scoreMin!=null || ALL_FILTER_CHIPS.some(function(f){ return state.feats[f.key]; }) || state.photoOnly || state.bookingOnly);
 }
-function renderRanking(list, reasons){
+/* 診断の理由表示: 配列なら理由チップ、文字列なら従来の一言表示。 */
+function diagReasonHTML(reason){
+  if(!reason) return '';
+  if(Array.isArray(reason)){
+    if(!reason.length) return '';
+    return '<span class="diag-reason-chips">'+reason.map(function(r){ return '<span class="rchip">'+esc(r)+'</span>'; }).join("")+'</span>';
+  }
+  return '<span class="diag-reason">'+esc(reason)+'</span>';
+}
+function renderRanking(list, reasons, diagStart){
   if(!list.length) return '<p class="empty">条件に合うキャンプ場がありません。</p>';
   /* 見出し・注釈・スコア帯セクションは置かず、カードが一続きに並ぶフラットなリスト（スペース版と同一）。
      「表示順」の数字列は置かず、全体順位は写真上のバッジのみ。 */
   let html = '<div style="padding-top:1rem"><ol class="rank">';
-  list.forEach(function(c){
+  list.forEach(function(c, idx){
     const rank = GLOBAL_RANK[c.id];
     html += '<li><button type="button" class="card" data-open="'+c.id+'" aria-label="'+(rank != null ? '（総合'+rank+'位） ' : '')+esc(c.name)+'の詳細を開く">'
       + '<span class="photo-wrap">' + photoHTML(c, "rank-photo") + rankBadgeHTML(c) + '</span>'
       + '<span class="rank-body">'
-      + '<span style="display:block;min-width:0">'+rankingNameHTML(c.name)
+      + '<span style="display:block;min-width:0">'+(diagStart != null ? '<span class="diag-rank">診断'+(diagStart+idx)+'位</span>' : '')+rankingNameHTML(c.name)
       + '<span class="fee-box"><span class="lab">最安</span>'+bigFee(c)+'</span>'
       + '<span class="meta"><span class="loc1">'+esc(c.pref)+'・'+esc(c.area)+'</span>'+(c.recommended ? badgeHTML() : '')+(isDayCampOnly(c) ? '<span class="dayonly">デイキャンプのみ</span>' : '')+distMetaHTML(c)+'</span>'
-      + facilityBadgesHTML(c, false, 4)
-      + '<span class="stars-grid">'+vpRows(c, false)+'</span>'+(reasons && reasons[c.id] ? '<span class="diag-reason">'+esc(reasons[c.id])+'</span>' : '')+'</span></span></button></li>';
+      + facilityBadgesHTML(c, false, 6)
+      + '<span class="stars-grid">'+vpRows(c, false)+'</span>'+diagReasonHTML(reasons ? reasons[c.id] : null)+'</span></span></button></li>';
   });
   return html + '</ol></div>';
 }
@@ -876,7 +1032,7 @@ function renderList(list){
       + '<span style="flex:1;min-width:0;word-break:break-word" class="rank-name font-display" >'+campNameHTML(c.name)+'</span>' + scoreBlock(c,false) + '</span>'
       + '<span class="meta" style="margin-top:.6rem"><span class="chip">'+esc(c.pref)+'</span>'+rankBadgeHTML(c, "sm")+(c.recommended ? badgeHTML() : '')+'<span class="loc1">'+esc(c.area)+'</span>'
       + (isYearRound(c) ? '<span class="chip">通年営業</span>' : '') + (isDayCampOnly(c) ? '<span class="chip dayonly">デイキャンプのみ</span>' : '') + distChipHTML(c) + '</span>'
-      + facilityBadgesHTML(c, false, 4)
+      + facilityBadgesHTML(c, false, 6)
       + '<span class="fee-line" style="display:block"><b>料金　</b>'+esc(c.fee)+'</span>'
       + (c.googleRating != null ? '<span class="g-line" style="display:block"><b>Google評価　</b>'+c.googleRating.toFixed(1)+(c.googleReviews != null ? '（'+c.googleReviews.toLocaleString()+'件）' : '')+'</span>' : '')
       + (c.napRating != null ? '<span class="g-line" style="display:block"><b>なっぷ評価　</b>'+c.napRating.toFixed(1)+(c.napReviews != null ? '（'+c.napReviews.toLocaleString()+'件）' : '')+'</span>' : '')
@@ -892,9 +1048,9 @@ function render(){
      「全表示」は登録順（id 昇順＝マスタ順）。ただし並び替えが既定の
      総合スコア順以外に選ばれている場合は、その順序が全表示でも
      効く（スペース版と同一仕様）。 */
-  if(state.view==="all" && state.sort==="score"){ list = list.slice().sort(function(a,b){ return a.id-b.id; }); }
+  if(state.view==="all" && state.sort==="score" && !state.kw.trim()){ list = list.slice().sort(function(a,b){ return a.id-b.id; }); }
   document.getElementById("filter-cnt").textContent = list.length + "件";
-  const pickyN = FEATURE_CHIPS.filter(function(f){ return state.feats[f.key]; }).length + (state.feeCap!=null?1:0) + (state.freeOnly?1:0) + (state.scoreMin!=null?1:0) + (state.photoOnly?1:0) + (state.bookingOnly?1:0);
+  const pickyN = ALL_FILTER_CHIPS.filter(function(f){ return state.feats[f.key]; }).length + (state.feeCap!=null?1:0) + (state.freeOnly?1:0) + (state.scoreMin!=null?1:0) + (state.photoOnly?1:0) + (state.bookingOnly?1:0);
   document.getElementById("picky-count").textContent = pickyN ? "（"+pickyN+"件設定中）" : "";
   const parts = [];
   if(state.kw.trim()) parts.push("「"+state.kw.trim()+"」");
@@ -902,7 +1058,7 @@ function render(){
   if(state.feeCap!=null) parts.push("〜"+state.feeCap.toLocaleString()+"円");
   if(state.freeOnly) parts.push("無料");
   if(state.scoreMin!=null) parts.push(state.scoreMin+"点以上");
-  FEATURE_CHIPS.forEach(function(f){ if(state.feats[f.key]) parts.push(f.label); });
+  ALL_FILTER_CHIPS.forEach(function(f){ if(state.feats[f.key]) parts.push(f.label); });
   if(state.photoOnly) parts.push("写真あり");
   if(state.bookingOnly) parts.push("予約可");
   if(state.sort==="distance" && state.userPos) parts.push("現在地から近い順");
@@ -1038,7 +1194,7 @@ function openDetail(id){
      （2026-12-09 ユーザー指定、スペース版 App.tsx と同一配置）。
      Google・なっぷ両方の評価が無い施設（スコアなし）では出さない。 */
   const scoreBasisHTML = (c.googleRating != null || c.napRating != null)
-    ? '<section class="blk" aria-label="総合スコアの根拠"><details class="basis-fold"><summary><span class="font-display">総合スコアの根拠</span><span class="toggle"><span class="open">開く ▼</span><span class="close">閉じる ▲</span></span></summary><div class="basis-body"><div class="dl-box">'
+    ? '<section class="blk" style="margin-top:.75rem" aria-label="総合スコアの根拠"><details class="basis-fold"><summary><span>総合スコアの根拠</span><span class="toggle"><span class="open">開く ▼</span><span class="close">閉じる ▲</span></span></summary><div class="basis-body"><div class="dl-box">'
       + '<div class="row"><dt>Google評価</dt><dd>'+(c.googleRating != null ? '<b>'+c.googleRating.toFixed(1)+'</b>'+(c.googleReviews != null ? '（口コミ'+c.googleReviews.toLocaleString()+'件）' : '') : '未確認')+'</dd></div>'
       + '<div class="row"><dt>なっぷ評価</dt><dd>'+(c.napRating != null ? '<b>'+c.napRating.toFixed(1)+'</b>'+(c.napReviews != null ? '（口コミ'+c.napReviews.toLocaleString()+'件）' : '') : '未確認')+'</dd></div>'
       + '</div>'
@@ -1126,11 +1282,15 @@ buildChips("score-chips", SCORE_MINS.map(function(v){ return { value:v, label:v+
 buildChips("feat-chips", FEATURE_CHIPS,
   function(it){ return !!state.feats[it.key]; },
   function(it){ state.feats[it.key] = !state.feats[it.key]; });
+buildChips("nearby-chips", NEARBY_CHIPS,
+  function(it){ return !!state.feats[it.key]; },
+  function(it){ state.feats[it.key] = !state.feats[it.key]; });
 function syncChips(){
   /* 単一選択チップ（料金・スコア）は他のチップの押下表示も合わせて直す。 */
   document.querySelectorAll("#fee-chips .fchip").forEach(function(b, i){ const it = FEE_ITEMS[i]; b.setAttribute("aria-pressed", (it.value==="free" ? state.freeOnly : state.feeCap === it.value) ? "true" : "false"); });
   document.querySelectorAll("#score-chips .fchip").forEach(function(b, i){ b.setAttribute("aria-pressed", state.scoreMin === SCORE_MINS[i] ? "true" : "false"); });
   document.querySelectorAll("#feat-chips .fchip").forEach(function(b, i){ b.setAttribute("aria-pressed", state.feats[FEATURE_CHIPS[i].key] ? "true" : "false"); });
+  document.querySelectorAll("#nearby-chips .fchip").forEach(function(b, i){ b.setAttribute("aria-pressed", state.feats[NEARBY_CHIPS[i].key] ? "true" : "false"); });
 }
 /* 現在地取得：ブラウザ標準の許可ダイアログに任せ、成功したら近い順へ。
    失敗・拒否のときは短く伝えて通常の並び順に戻す。 */
@@ -1185,26 +1345,36 @@ document.querySelectorAll(".tabs button").forEach(function(b){
     render();
   });
 });
-/* ---- おすすめ診断（2026-12-09 追加・スペース版 App.tsx と同一仕様） ----
-   検索・絞り込みとは独立：5つの質問にタップで答えると、全施設を
-   回答への合致度でスコアリング（加点方式）して上位8件を通常
-   カード＋理由一言で提案する。未評価の観点は0点（推測で加点
-   しない）。同点は総合スコア→登録順。 */
+/* ---- おすすめ診断（2026-12-09 追加、2026-12-14〜15 に8問化） ----
+   検索・絞り込みとは独立：8つの質問にタップで答えると、全施設を
+   回答への合致度でスコアリング（加点方式）して上位8件を提案する
+   （上位3件は写真付き大カード＋理由チップ、4位以下はリスト）。
+   未評価の観点・近隣データのない施設は0点（推測で加点しない）。
+   同点は総合スコア→登録順。結果画面では診断タイプ名＋回答
+   サマリーを出し、回答を1つ変えて即再診断できる。 */
 const DIAG_QUESTIONS = [
-  { key:"scenery", question:"どんな景色がいい？", options:[
+  { key:"scenery", short:"景色", question:"どんな景色がいい？", options:[
     { value:"mountain", label:"山・高原" }, { value:"lake", label:"湖" },
     { value:"river", label:"川" }, { value:"sea", label:"海" } ] },
-  { key:"bath", question:"風呂・サウナは？", options:[
-    { value:"both", label:"両方ほしい" }, { value:"bath", label:"風呂があれば" },
-    { value:"sauna", label:"サウナがあれば" }, { value:"none", label:"なくてよい" } ] },
-  { key:"crowd", question:"人の少なさは？", options:[
+  { key:"bath", short:"風呂・サウナ", question:"風呂・サウナは？", options:[
+    { value:"onsite", label:"場内にあるのがいい" },
+    { value:"nearby-ok", label:"近くに温泉・スパ銭があればOK" },
+    { value:"none", label:"こだわりなし" } ] },
+  { key:"crowd", short:"人の少なさ", question:"人の少なさは？", options:[
     { value:"quiet", label:"とにかく空いてる所" }, { value:"normal", label:"普通でいい" },
     { value:"lively", label:"にぎやかでもOK" } ] },
-  { key:"budget", question:"予算は？", options:[
+  { key:"budget", short:"予算", question:"予算は？", options:[
     { value:"2000", label:"〜2,000円" }, { value:"3000", label:"〜3,000円" },
     { value:"5000", label:"〜5,000円" } ] },
-  { key:"facility", question:"施設の充実度は？", options:[
+  { key:"facility", short:"施設の充実度", question:"施設の充実度は？", options:[
     { value:"rich", label:"設備が充実した所" }, { value:"minimal", label:"最低限でいい" } ] },
+  { key:"shopping", short:"買い物の便利さ", question:"買い物の便利さは？", options:[
+    { value:"important", label:"近くにほしい" }, { value:"nice", label:"あれば便利" } ] },
+  { key:"onsen-return", short:"帰りの温泉", question:"帰りの温泉は？", options:[
+    { value:"important", label:"近くにほしい" }, { value:"nice", label:"あればうれしい" } ] },
+  { key:"style", short:"キャンプスタイル", question:"キャンプスタイルは？", options:[
+    { value:"pet", label:"ペット可" }, { value:"jikabi", label:"直火OK" },
+    { value:"waterside", label:"湖畔・川沿い" } ] },
 ];
 const DIAG_SCENERY_MATCH = {
   mountain:{ re:/高原|標高|山麓|山並み|岳|峠/, label:"山・高原のロケーション" },
@@ -1212,6 +1382,16 @@ const DIAG_SCENERY_MATCH = {
   river:{ re:/川沿い|渓流|河原|清流|川辺|沢沿い/, label:"川沿いのロケーション" },
   sea:{ re:/海|海岸|シーサイド|オーシャン|ビーチ/, label:"海辺のロケーション" },
 };
+/* 問8のスタイル判定は既存の特徴チップ判定（FEATURE_CHIPS）をそのまま使う。 */
+function diagStyleTest(c, value){
+  const chip = FEATURE_CHIPS.find(function(f){ return f.key === value; });
+  return chip ? chip.test(c) : false;
+}
+function diagNearbyReason(prefix, best){
+  if(!best) return null;
+  const d = best.item.distance;
+  return prefix + (d ? "（"+d+"）" : "");
+}
 function diagEvaluate(c, a){
   let score = 0; const parts = [];
   if(a.scenery){
@@ -1221,17 +1401,24 @@ function diagEvaluate(c, a){
       score += 6; parts.push(m.label);
     }
   }
-  if(a.bath && a.bath !== "none"){
+  if(a.bath === "onsite"){
     const kind = bathSaunaKind(c);
-    if(a.bath === "both"){
-      if(kind === "both"){ score += 10; parts.push("風呂・サウナ両方あり"); }
-      else if(kind){ score += 3; }
-    } else if(a.bath === "bath"){
-      if(kind === "both"){ score += 8; parts.push("風呂・サウナあり"); }
-      else if(kind === "bath"){ score += 8; parts.push("風呂あり"); }
-    } else if(a.bath === "sauna"){
-      if(kind === "both"){ score += 8; parts.push("風呂・サウナあり"); }
-      else if(kind === "sauna"){ score += 8; parts.push("サウナあり"); }
+    if(kind === "both"){ score += 10; parts.push("場内に風呂・サウナあり"); }
+    else if(kind === "bath"){ score += 8; parts.push("場内に風呂あり"); }
+    else if(kind === "sauna"){ score += 8; parts.push("場内にサウナあり"); }
+  } else if(a.bath === "nearby-ok"){
+    /* 「近くでOK」は近隣温浴データの近さで採点し、場内に設備が
+       ある施設も高い方で評価する（両方ある場合は高い方を採る）。 */
+    const kind = bathSaunaKind(c);
+    const onsiteScore = kind === "both" ? 10 : (kind ? 8 : 0);
+    const near = nearbyClosenessScore(c, ["onsen"], 9);
+    if(onsiteScore >= near.score && onsiteScore > 0){
+      score += onsiteScore;
+      parts.push(kind === "both" ? "場内に風呂・サウナあり" : (kind === "bath" ? "場内に風呂あり" : "場内にサウナあり"));
+    } else if(near.score > 0){
+      score += near.score;
+      const r = diagNearbyReason("近隣に温泉・スパ銭あり", near.best);
+      if(r) parts.push(r);
     }
   }
   if(a.crowd === "quiet"){
@@ -1253,28 +1440,119 @@ function diagEvaluate(c, a){
   } else if(a.facility === "minimal"){
     score += (c.scoreFacility ?? 0) * 0.5;
   }
-  const reason = parts.slice(0, 3).join("・") || (POINTS[c.id] || [])[0] || "";
-  return { score:score, reason:reason };
+  if(a.shopping === "important" || a.shopping === "nice"){
+    const near = nearbyClosenessScore(c, ["super", "conveni"], a.shopping === "important" ? 10 : 5);
+    if(near.score > 0){
+      score += near.score;
+      const cat = NEARBY_CATS.find(function(x){ return x.key === near.best.key; });
+      const r = diagNearbyReason("近隣に"+(cat ? cat.label : "買い物先")+"あり", near.best);
+      if(r) parts.push(r);
+    }
+  }
+  if(a["onsen-return"] === "important" || a["onsen-return"] === "nice"){
+    const near = nearbyClosenessScore(c, ["onsen"], a["onsen-return"] === "important" ? 10 : 5);
+    if(near.score > 0){
+      score += near.score;
+      const r = diagNearbyReason("帰りに寄れる近隣温浴あり", near.best);
+      if(r) parts.push(r);
+    }
+  }
+  if(a.style && diagStyleTest(c, a.style)){
+    score += 10;
+    const q = DIAG_QUESTIONS.find(function(x){ return x.key === "style"; });
+    const opt = q.options.find(function(o){ return o.value === a.style; });
+    if(opt) parts.push(opt.label);
+  }
+  const reasons = parts.slice(0, 4);
+  const reason = reasons.slice(0, 3).join("・") || (POINTS[c.id] || [])[0] || "";
+  return { score:score, reason:reason, reasons:reasons.length ? reasons : (reason ? [reason] : []) };
+}
+/* 診断タイプ名（ルールベース）: 一番強いこだわりを前半に、景色を後半に。
+   例: 静けさ重視の山キャンプタイプ／風呂・サウナ充実の山キャンプタイプ */
+function diagTypeName(a){
+  const signals = [];
+  if(a.crowd === "quiet") signals.push({ w:3, label:"静けさ重視" });
+  if(a.bath === "onsite") signals.push({ w:3, label:"風呂・サウナ充実" });
+  if(a["onsen-return"] === "important") signals.push({ w:2.5, label:"帰り温泉重視" });
+  if(a.style === "pet") signals.push({ w:2.5, label:"ペットと一緒" });
+  if(a.style === "jikabi") signals.push({ w:2.5, label:"直火を楽しむ" });
+  if(a.style === "waterside") signals.push({ w:2.5, label:"水辺で過ごす" });
+  if(a.bath === "nearby-ok") signals.push({ w:2, label:"温泉寄り道" });
+  if(a.shopping === "important") signals.push({ w:2, label:"買い物便利" });
+  if(a.budget === "2000") signals.push({ w:2, label:"コスパ重視" });
+  if(a.facility === "rich") signals.push({ w:2, label:"設備充実" });
+  signals.sort(function(x, y){ return y.w - x.w; });
+  const sceneryLabel = { mountain:"山キャンプ", lake:"湖畔キャンプ", river:"川沿いキャンプ", sea:"海辺キャンプ" }[a.scenery] || "キャンプ";
+  const prefix = signals.length ? signals[0].label : "のんびり";
+  return prefix + "の" + sceneryLabel + "タイプ";
+}
+function diagAnswerLabel(q, value){
+  if(!value || value === "none") return "こだわりなし";
+  const opt = q.options.find(function(o){ return o.value === value; });
+  return opt ? opt.label : "こだわりなし";
 }
 let diagStep = 0;
 const diagAnswers = {};
 function closeDiag(){ document.getElementById("diag-root").innerHTML = ""; }
-function renderDiag(){
+/* 回答を1つ変えて即再診断できるパネル（結果画面用）。
+   選択肢は各質問の選択肢＋こだわりなし。押すとその場で再診断し、
+   結果の見出し位置までスクロールする。 */
+function diagEditPanelHTML(){
+  let h = '<details class="diag-edit" open><summary><span>回答を変えて再診断</span><span class="toggle"><span class="open">開く ▼</span><span class="close">閉じる ▲</span></span></summary><div class="diag-edit-body">';
+  DIAG_QUESTIONS.forEach(function(q){
+    const cur = diagAnswers[q.key] || "";
+    h += '<div class="diag-edit-row"><div class="qlab">'+esc(q.short)+'</div><div class="diag-edit-opts">'
+      + q.options.map(function(o){
+          const on = cur === o.value;
+          return '<button type="button" class="diag-edit-opt" data-diag-edit="'+q.key+'" data-diag-value="'+o.value+'" aria-pressed="'+(on ? "true" : "false")+'" aria-label="'+esc(q.short)+'を'+esc(o.label)+'に変えて再診断">'+esc(o.label)+'</button>';
+        }).join("")
+      + (q.options.some(function(o){ return o.value === "none"; }) ? '' :
+          '<button type="button" class="diag-edit-opt" data-diag-edit="'+q.key+'" data-diag-value="" aria-pressed="'+(!cur ? "true" : "false")+'" aria-label="'+esc(q.short)+'をこだわりなしに変えて再診断">こだわりなし</button>')
+      + '</div></div>';
+  });
+  return h + '</div></details>';
+}
+/* 診断4位以下のリスト表示（計8件のうち4〜8位）。 */
+function diagListHTML(items){
+  if(!items.length) return '';
+  let h = '<ol class="diag-list">';
+  items.forEach(function(r, i){
+    const c = r.c;
+    h += '<li><button type="button" class="card" data-open="'+c.id+'" aria-label="診断'+(i+4)+'位 '+esc(c.name)+'の詳細を開く">'
+      + '<span class="diag-list-row">' + photoHTML(c, "thumb", "ph small", true)
+      + '<span class="diag-list-main"><span class="diag-rank">診断'+(i+4)+'位</span>'
+      + '<span class="rank-name font-display" style="display:block">'+esc(c.name)+'</span>'
+      + '<span class="meta"><span class="loc1">'+esc(c.pref)+'・'+esc(c.area)+'</span>'+rankBadgeHTML(c, "sm")+'</span>'
+      + '<span class="fee-box"><span class="lab">最安</span>'+bigFee(c)+'</span>'
+      + diagReasonHTML(r.reasons)
+      + '</span></span></button></li>';
+  });
+  return h + '</ol>';
+}
+function renderDiag(scrollToResults){
   const root = document.getElementById("diag-root");
   const head = function(stepLabel, progress){
     return '<div class="bar"><div class="diag-head"><button type="button" class="back-btn" id="diag-close">← 閉じる</button><span class="diag-title">おすすめ診断</span><span class="diag-step">'+stepLabel+'</span></div>'
       + (progress != null ? '<div class="diag-progress"><i style="width:'+progress+'%"></i></div>' : '') + '</div>';
   };
   if(diagStep >= DIAG_QUESTIONS.length){
-    const scored = CAMPS.map(function(c){ const r = diagEvaluate(c, diagAnswers); return { c:c, score:r.score, reason:r.reason }; });
+    const scored = CAMPS.map(function(c){ const r = diagEvaluate(c, diagAnswers); return { c:c, score:r.score, reason:r.reason, reasons:r.reasons }; });
     scored.sort(function(x, y){ return y.score - x.score || (y.c.scoreOverall ?? -1) - (x.c.scoreOverall ?? -1) || x.c.id - y.c.id; });
     const top = scored.slice(0, 8);
     const reasons = {};
-    top.forEach(function(r){ reasons[r.c.id] = r.reason; });
+    top.forEach(function(r){ reasons[r.c.id] = r.reasons; });
+    const summary = DIAG_QUESTIONS.map(function(q){
+      return '<span class="schip">'+esc(q.short)+'：'+esc(diagAnswerLabel(q, diagAnswers[q.key]))+'</span>';
+    }).join("");
     root.innerHTML = '<div class="diag forest-bg" role="dialog" aria-modal="true" aria-label="おすすめ診断"><div class="wrap" style="padding-bottom:3rem">'
       + head("結果", null)
-      + '<h2 class="font-display" style="font-size:1.25rem;font-weight:900;margin:1rem 0 0">あなたにおすすめのキャンプ場</h2>'
-      + renderRanking(top.map(function(r){ return r.c; }), reasons)
+      + '<div class="diag-type"><div class="tlabel">あなたの診断タイプ</div>'
+      + '<div class="tname font-display">'+esc(diagTypeName(diagAnswers))+'</div>'
+      + '<div class="diag-summary" aria-label="回答サマリー">'+summary+'</div></div>'
+      + diagEditPanelHTML()
+      + '<h2 class="font-display" id="diag-results-head" style="font-size:1.25rem;font-weight:900;margin:1.25rem 0 0">あなたにおすすめのキャンプ場</h2>'
+      + renderRanking(top.slice(0, 3).map(function(r){ return r.c; }), reasons, 1)
+      + diagListHTML(top.slice(3))
       + '<div class="diag-actions"><button type="button" class="btn primary" id="diag-restart">もう一度診断する</button><button type="button" class="btn line" id="diag-close2">閉じる</button></div>'
       + '</div></div>';
     root.querySelectorAll("[data-open]").forEach(function(el){ el.addEventListener("click", function(){ openDetail(Number(el.getAttribute("data-open"))); }); });
@@ -1286,13 +1564,20 @@ function renderDiag(){
       for(const k in diagAnswers) delete diagAnswers[k];
       renderDiag();
     });
+    root.querySelectorAll("[data-diag-edit]").forEach(function(b){
+      b.addEventListener("click", function(){
+        diagAnswers[b.getAttribute("data-diag-edit")] = b.getAttribute("data-diag-value");
+        renderDiag(true);
+      });
+    });
   } else {
     const q = DIAG_QUESTIONS[diagStep];
+    const hasNone = q.options.some(function(o){ return o.value === "none"; });
     root.innerHTML = '<div class="diag forest-bg" role="dialog" aria-modal="true" aria-label="おすすめ診断"><div class="wrap" style="padding-bottom:3rem">'
       + head("質問 "+(diagStep+1)+" / "+DIAG_QUESTIONS.length, diagStep / DIAG_QUESTIONS.length * 100)
       + '<div class="diag-qbox"><h2 class="font-display">'+q.question+'</h2><div class="diag-opts">'
       + q.options.map(function(o){ return '<button type="button" class="diag-opt" data-diag-opt="'+o.value+'" aria-label="'+q.question+'に'+o.label+'と答える">'+o.label+'</button>'; }).join("")
-      + '<button type="button" class="diag-opt skip" data-diag-skip="1" aria-label="'+q.question+'はこだわりなし">こだわりなし（スキップ）</button>'
+      + (hasNone ? '' : '<button type="button" class="diag-opt skip" data-diag-skip="1" aria-label="'+q.question+'はこだわりなし">こだわりなし（スキップ）</button>')
       + '</div></div>'
       + (diagStep > 0 ? '<button type="button" class="diag-back" id="diag-back">← 前の質問に戻る</button>' : '')
       + '</div></div>';
@@ -1300,12 +1585,20 @@ function renderDiag(){
     root.querySelectorAll("[data-diag-opt]").forEach(function(b){
       b.addEventListener("click", function(){ diagAnswers[q.key] = b.getAttribute("data-diag-opt"); diagStep++; renderDiag(); });
     });
-    root.querySelector("[data-diag-skip]").addEventListener("click", function(){ diagAnswers[q.key] = ""; diagStep++; renderDiag(); });
+    const skip = root.querySelector("[data-diag-skip]");
+    if(skip) skip.addEventListener("click", function(){ diagAnswers[q.key] = ""; diagStep++; renderDiag(); });
     const back = document.getElementById("diag-back");
     if(back) back.addEventListener("click", function(){ diagStep--; renderDiag(); });
   }
   const d = root.querySelector(".diag");
-  if(d) d.scrollTop = 0;
+  if(d){
+    if(scrollToResults){
+      const rh = root.querySelector("#diag-results-head");
+      d.scrollTop = rh ? Math.max(0, rh.offsetTop - 72) : 0;
+    } else {
+      d.scrollTop = 0;
+    }
+  }
 }
 document.getElementById("diag-open").addEventListener("click", function(){
   diagStep = 0;
